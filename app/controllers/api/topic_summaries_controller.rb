@@ -2,11 +2,8 @@
 
 module Api
   class TopicSummariesController < JsonApiKit::BaseController
-    resource :topic_summaries
+    include ForumApiAccess
 
-    before_action do
-      raise Discourse::InvalidAccess if SiteSetting.login_required? && !current_user
-      response.headers["Cache-Control"] = "private, no-store"
-    end
+    resource :topic_summaries
   end
 end

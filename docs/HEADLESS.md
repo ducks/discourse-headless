@@ -43,6 +43,27 @@ The starter sends these headers for `client.request("api/topic-summaries")`. Eac
 
 Follow `links.next` for cursor pagination (30 per page by default, up to 50). Keep requests on the configured forum origin. Use `filter[categoryId]=5` to select a category, `fields[topic-summaries]=title,categoryId` to select fields and `sort=-likeCount` to rank by likes.
 
+### Versioned discussion reads
+
+Use the same version and media type for a discussion. Pass `include=posts` to load the opening post and replies with the topic.
+
+```js
+const { data, included, meta } = await client.request(
+  "api/discussions/123?include=posts"
+);
+const posts = included.toSorted(
+  (a, b) => a.attributes.postNumber - b.attributes.postNumber
+);
+const canReply = data.attributes.canReply === true;
+const positions = { [`/topic/${data.id}`]: meta.messageBusLastId };
+```
+
+Return `positions` from the subscription's initial load callback. Rails samples the topic channel before reading posts so events during the request can be replayed. Treat the absence of `canReply` as read-only.
+
+The first page contains up to 20 visible regular posts ordered by post number. For the next page, apply the query string from `data.relationships.posts.links.next` to `/api/discussions/123/posts` to get full post resources. The relationship link itself returns identifiers. Continue with the collection's `links.next` until it is empty. Fetch a single post at `/api/discussion-posts/:id`.
+
+The discussion and post routes use the same listed topics as the feed. Hidden posts, deleted posts and whispers are excluded. The body is cooked HTML. Relay renders its text content. Replies and likes still use the existing write routes.
+
 ### Existing JSON routes
 
 Requests below are relative to the forum base path. Use the JSON suffix and check the HTTP status and response body. The server still applies site visibility, permissions and rate limits.

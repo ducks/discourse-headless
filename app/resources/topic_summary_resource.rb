@@ -5,27 +5,10 @@ class TopicSummaryResource < JsonApiKit::Resource
   type "topic-summaries"
 
   scope do |guardian|
-    latest =
-      TopicQuery.new(guardian.user, guardian: guardian).latest_results(
-        limit: false,
-        skip_ordering: true,
-        visible: true,
-        no_definitions: true,
-      )
-    topics =
-      Topic
-        .where(id: latest.select(:id))
-        .joins(:first_post)
-        .where(posts: { hidden: false, post_type: Post.types[:regular] })
-        .preload(first_post: :user)
+    topics = DiscussionResource.scope_for(guardian).preload(first_post: :user)
 
     if guardian.authenticated?
-      likes =
-        PostAction.where(
-          user_id: guardian.user.id,
-          post_action_type_id: PostActionType.types[:like],
-        ).where("post_actions.post_id = posts.id")
-      topics.select("topics.*", likes.arel.exists.as("op_liked"))
+      topics.select("topics.*", DiscussionPostResource.liked_by(guardian.user).as("op_liked"))
     else
       topics
     end
