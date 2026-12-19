@@ -2173,6 +2173,7 @@ Discourse::Application.routes.draw do
     end
 
     namespace :api do
+      get "sessions/current" => "sessions#show"
       resources :topic_summaries, path: "topic-summaries", only: %i[index show]
       resources :discussions, only: %i[show create] do
         member do

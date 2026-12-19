@@ -23,9 +23,13 @@ export class ForumError extends Error {
   }
 }
 
-export function createClient(root, { key, clientId } = {}) {
+export function createClient(
+  root,
+  { key, clientId, versionedSession = false } = {}
+) {
   const base = new URL(root);
   if (!base.pathname.endsWith("/")) base.pathname += "/";
+  const sessionPath = "api/sessions/current";
 
   let loggedIn = false;
 
@@ -47,9 +51,17 @@ export function createClient(root, { key, clientId } = {}) {
       headers["User-Api-Key"] = key;
       if (clientId) headers["User-Api-Client-Id"] = clientId;
     } else if (!poll && !["GET", "HEAD"].includes(method)) {
-      headers["X-CSRF-Token"] = (
-        await request("session/csrf", "GET", undefined, signal)
-      ).csrf;
+      const token = await request(
+        versionedSession
+          ? sessionPath + "?fields[sessions]=csrfToken"
+          : "session/csrf",
+        "GET",
+        undefined,
+        signal
+      );
+      headers["X-CSRF-Token"] = versionedSession
+        ? token.data.attributes.csrfToken
+        : token.csrf;
     }
     if (loggedIn && !key) headers["Discourse-Logged-In"] = "true";
     if (poll) headers["Dont-Chunk"] = "true";
@@ -95,7 +107,13 @@ export function createClient(root, { key, clientId } = {}) {
     ) {
       throw new ForumError(response, result);
     }
-    if (url.pathname === base.pathname + "site/bootstrap.json") {
+    if (
+      url.pathname === base.pathname + sessionPath &&
+      result?.data?.attributes &&
+      "currentUser" in result.data.attributes
+    ) {
+      loggedIn = Boolean(result.data.attributes.currentUser);
+    } else if (url.pathname === base.pathname + "site/bootstrap.json") {
       loggedIn = Boolean(result?.data?.currentUser);
     } else if (
       method === "DELETE" &&
@@ -121,18 +139,25 @@ export function createClient(root, { key, clientId } = {}) {
       try {
         if (!positions) {
           const snapshot = await request(
-            "site/bootstrap",
+            versionedSession ? sessionPath : "site/bootstrap",
             "GET",
             undefined,
             signal
           );
           if (signal.aborted) return;
           const extra = await onSnapshot(snapshot);
-          const { currentUser, topicTrackingStateMeta } = snapshot.data;
-          positions = { ...topicTrackingStateMeta, ...extra };
-          if (currentUser) {
-            positions["/notification/" + currentUser.id] =
-              currentUser.notification_channel_position;
+          if (versionedSession) {
+            const { currentUser, loginRequired, channelPositions } =
+              snapshot.data.attributes;
+            if (loginRequired && !currentUser) return;
+            positions = { ...channelPositions, ...extra };
+          } else {
+            const { currentUser, topicTrackingStateMeta } = snapshot.data;
+            positions = { ...topicTrackingStateMeta, ...extra };
+            if (currentUser) {
+              positions["/notification/" + currentUser.id] =
+                currentUser.notification_channel_position;
+            }
           }
         }
         const events = await request(

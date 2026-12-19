@@ -102,3 +102,43 @@ test("versioned resources use JSON:API paths, headers and error details", async 
     accept: "application/json",
   });
 });
+
+test("a versioned session keeps the viewer across sparse token reads and stops on expiry", async (t) => {
+  const seen = [];
+  let expired = false;
+  const server = createServer((req, res) => {
+    const url = new URL(req.url, "http://forum.test");
+    const token = url.searchParams.get("fields[sessions]") === "csrfToken";
+    seen.push([
+      req.method,
+      url.pathname,
+      req.headers["discourse-logged-in"],
+      req.headers["x-csrf-token"],
+    ]);
+    res.setHeader("Content-Type", "application/vnd.api+json");
+    if (expired) res.setHeader("Discourse-Logged-Out", "1");
+    const attributes = token
+      ? { csrfToken: "fresh" }
+      : { currentUser: { id: 1 } };
+    res.end(JSON.stringify({ data: { attributes } }));
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const client = createClient(
+    "http://127.0.0.1:" + server.address().port + "/forum",
+    { versionedSession: true }
+  );
+  await client.request("api/sessions/current");
+  await client.request("api/discussion-posts/4/like", "POST");
+  expired = true;
+  await assert.rejects(
+    client.request("api/discussion-posts/4/like", "DELETE"),
+    { loggedOut: true }
+  );
+  assert.deepEqual(seen, [
+    ["GET", "/forum/api/sessions/current", undefined, undefined],
+    ["GET", "/forum/api/sessions/current", "true", undefined],
+    ["POST", "/forum/api/discussion-posts/4/like", "true", "fresh"],
+    ["GET", "/forum/api/sessions/current", "true", undefined],
+  ]);
+});

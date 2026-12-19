@@ -30,6 +30,25 @@ Keep the server-hosted login, callback and consent pages when building a separat
 
 ## Use the API
 
+### Versioned session bootstrap
+
+Use `GET /api/sessions/current` with `Api-Version: 2026-08-31` and `Accept: application/vnd.api+json`. The resource always has ID `current`. Read the viewer's ID and username from `data.attributes.currentUser`, which is null for guests. Never cache this response across viewers.
+
+```js
+const client = createClient(new URL("/forum/", location.href), {
+  versionedSession: true,
+});
+const { data } = await client.request("api/sessions/current");
+const { currentUser, categories, loginRequired, localLoginEnabled } =
+  data.attributes;
+```
+
+When subscribing, use the document passed to the first callback instead of making a separate startup request. The client uses `channelPositions` to start MessageBus polling. On a login-required site, guests receive empty categories and positions. Show a sign-in screen and start a new subscription after login. If `localLoginEnabled` is false, send the visitor to the forum's login page.
+
+Each category includes `id`, `name`, `color`, `topicCount` and `canCreateTopic`. The list follows Discourse's initial category visibility and lazy-loading rules. The server checks permissions again on writes.
+
+With `versionedSession` enabled, cookie clients request `?fields[sessions]=csrfToken` on the session endpoint before writes. API keys receive no usable CSRF token. Login and logout still use the forum's session handlers. Existing clients default to `/site/bootstrap.json` and `/session/csrf.json`.
+
 ### Versioned JSON:API feed
 
 Use `GET /api/topic-summaries` for feed cards and `GET /api/topic-summaries/:id` for one card. Both routes use the viewer's latest feed permissions and exclude unlisted topics, private messages and hidden opening posts. A login-required site requires authentication. The feed defaults to descending activity without pin promotion.
