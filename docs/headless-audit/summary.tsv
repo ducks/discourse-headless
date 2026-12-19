@@ -1,0 +1,6 @@
+scope	call sites	unique normalized operations	Rails candidates	with rswag match	without rswag match	no Rails match	unresolved sites
+core	453	312	308	39	269	4	72
+admin	243	192	191	15	176	1	25
+plugins	405	282	273	5	268	9	59
+themes	25	20	20	6	14	0	0
+combined	1126	775	761	59	702	14	156

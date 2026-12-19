@@ -96,10 +96,11 @@ RSpec.describe Hijack do
     expected = {
       "Access-Control-Allow-Origin" => "www.rainbows.com",
       "Access-Control-Allow-Headers" =>
-        "Content-Type, Cache-Control, X-Requested-With, X-CSRF-Token, Discourse-Present, User-Api-Key, User-Api-Client-Id, Authorization",
+        "Content-Type, Cache-Control, X-Requested-With, X-CSRF-Token, Discourse-Present, Discourse-Logged-In, User-Api-Key, User-Api-Client-Id, Authorization, Api-Version",
       "Access-Control-Allow-Credentials" => "true",
-      "Access-Control-Allow-Methods" => "POST, PUT, GET, OPTIONS, DELETE",
+      "Access-Control-Allow-Methods" => "POST, PUT, PATCH, GET, HEAD, OPTIONS, DELETE",
       "Access-Control-Max-Age" => "7200",
+      "Vary" => "Origin",
     }
 
     expect(headers).to eq(expected)
@@ -131,10 +132,11 @@ RSpec.describe Hijack do
     expected = {
       "Access-Control-Allow-Origin" => "https://www.rainbows.com",
       "Access-Control-Allow-Headers" =>
-        "Content-Type, Cache-Control, X-Requested-With, X-CSRF-Token, Discourse-Present, User-Api-Key, User-Api-Client-Id, Authorization",
+        "Content-Type, Cache-Control, X-Requested-With, X-CSRF-Token, Discourse-Present, Discourse-Logged-In, User-Api-Key, User-Api-Client-Id, Authorization, Api-Version",
       "Access-Control-Allow-Credentials" => "true",
-      "Access-Control-Allow-Methods" => "POST, PUT, GET, OPTIONS, DELETE",
+      "Access-Control-Allow-Methods" => "POST, PUT, PATCH, GET, HEAD, OPTIONS, DELETE",
       "Access-Control-Max-Age" => "7200",
+      "Vary" => "Origin",
     }
 
     expect(headers).to eq(expected)

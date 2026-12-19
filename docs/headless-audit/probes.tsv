@@ -1,0 +1,119 @@
+role	request	status	type	shape
+guest	/site/basic-info.json	200	application/json	logo_url,logo_small_url,apple_touch_icon_url,favicon_url
+guest	/site.json	200	application/json	default_archetype,notification_types,post_types,trust_levels
+guest	/site/settings.json	200	application/json	default_locale,title,short_site_description,contact_email
+guest	/site/emoji.json	200	application/json	array
+guest	/site/banner.json	200	application/json	scalar/empty
+guest	/session/current.json	404	text/plain	empty
+guest	/session/current	200	text/html	starter shell
+guest	/session/current XHR	404	text/plain	empty
+guest	/session/current AcceptJSON	404	text/plain	empty
+guest	/session/csrf.json	200	application/json	csrf
+guest	/session/hp.json	200	application/json	value,challenge,expires_in
+guest	/latest.json	200	application/json	users,primary_groups,flair_groups,topic_list
+guest	/latest	200	text/html	starter shell
+guest	/latest XHR	200	text/html	starter shell
+guest	/latest AcceptJSON	200	application/json	users,primary_groups,flair_groups,topic_list
+guest	/categories.json	200	application/json	category_list
+guest	/tags.json	200	application/json	tags,extras
+guest	/groups.json	200	application/json	groups,extras,total_rows_groups,load_more_groups
+guest	/badges.json	200	application/json	badge_types,badge_groupings,badges
+guest	/directory_items.json?period=weekly&order=likes_received	200	application/json	directory_items,meta
+guest	/search.json?q=standalone	200	application/json	posts,topics,users,categories
+guest	/t/:id.json	200	application/json	post_stream,timeline_lookup,suggested_topics,tags
+guest	/u/:user.json	200	application/json	user_badges,user
+guest	/u/:user/topic-tracking-state.json	403	application/json	errors,error_type
+guest	/u/:user/private-message-topic-tracking-state.json	403	application/json	errors,error_type
+guest	/u/:user/user-menu-bookmarks.json	403	application/json	errors,error_type
+guest	/session/2fa.json	400	application/json	errors
+guest	/site/custom_html.json	200	application/json	top,footer
+guest	/notifications.json	403	application/json	errors,error_type
+guest	/drafts.json	403	application/json	errors,error_type
+guest	/u/:user/bookmarks.json	403	application/json	errors,error_type
+guest	/topics/private-messages/:user.json	403	application/json	errors,error_type
+guest	/user_actions.json?username=:user	200	application/json	user_actions
+guest	/review.json	403	application/json	errors,error_type
+guest	/admin/site_settings.json	404	text/html	other
+guest	/admin/users/list/active.json	404	text/html	other
+guest	/chat/api/me/channels.json	200	application/json	public_channels,direct_message_channels,tracking,meta
+guest	/about.json	200	application/json	users,about
+guest	/login.json	404	application/json	errors,error_type
+guest	/login	200	text/html	starter shell
+guest	/login XHR	200	text/html	other
+guest	/login AcceptJSON	404	application/json	errors,error_type
+guest	/signup.json	200	application/json	empty
+guest	/signup	200	text/html	starter shell
+guest	/signup XHR	200	text/html	starter shell
+guest	/signup AcceptJSON	200	application/json	empty
+guest	/password-reset.json	200	application/json	empty
+guest	/password-reset	200	text/html	starter shell
+guest	/password-reset XHR	200	text/html	starter shell
+guest	/password-reset AcceptJSON	200	application/json	empty
+guest	/user-api-key/activate.json	302	text/html	empty
+guest	/user-api-key/activate	302	text/html	empty
+guest	/user-api-key/activate XHR	302	text/html	empty
+guest	/user-api-key/activate AcceptJSON	302	text/html	empty
+guest	/user-api-key/new.json	400	application/json	errors
+guest	/missing-audit-page.json	404	text/html	other
+guest	/missing-audit-page	404	text/html	other
+guest	/missing-audit-page XHR	404	text/plain	other
+guest	/missing-audit-page AcceptJSON	404	text/html	other
+member	/site/basic-info.json	200	application/json	logo_url,logo_small_url,apple_touch_icon_url,favicon_url
+member	/site.json	200	application/json	default_archetype,notification_types,post_types,trust_levels
+member	/site/settings.json	200	application/json	default_locale,title,short_site_description,contact_email
+member	/site/emoji.json	200	application/json	array
+member	/site/banner.json	200	application/json	scalar/empty
+member	/session/current.json	200	application/json	current_user
+member	/session/current	200	text/html	starter shell
+member	/session/current XHR	200	application/json	current_user
+member	/session/current AcceptJSON	200	application/json	current_user
+member	/session/csrf.json	200	application/json	csrf
+member	/session/hp.json	200	application/json	value,challenge,expires_in
+member	/latest.json	200	application/json	users,primary_groups,flair_groups,topic_list
+member	/latest	200	text/html	starter shell
+member	/latest XHR	200	text/html	starter shell
+member	/latest AcceptJSON	200	application/json	users,primary_groups,flair_groups,topic_list
+member	/categories.json	200	application/json	category_list
+member	/tags.json	200	application/json	tags,extras
+member	/groups.json	200	application/json	groups,extras,total_rows_groups,load_more_groups
+member	/badges.json	200	application/json	badge_types,badge_groupings,badges
+member	/directory_items.json?period=weekly&order=likes_received	200	application/json	directory_items,meta
+member	/search.json?q=standalone	200	application/json	posts,topics,users,categories
+member	/t/:id.json	200	application/json	post_stream,timeline_lookup,suggested_topics,tags
+member	/u/:user.json	200	application/json	user_badges,user
+member	/u/:user/topic-tracking-state.json	200	application/json	array
+member	/u/:user/private-message-topic-tracking-state.json	200	application/json	array
+member	/u/:user/user-menu-bookmarks.json	200	application/json	notifications,bookmarks
+member	/session/2fa.json	400	application/json	errors
+member	/site/custom_html.json	200	application/json	top,footer
+member	/notifications.json	200	application/json	notifications,seen_notification_id
+member	/drafts.json	200	application/json	drafts
+member	/u/:user/bookmarks.json	200	application/json	bookmarks
+member	/topics/private-messages/:user.json	200	application/json	topic_list
+member	/user_actions.json?username=:user	200	application/json	user_actions
+member	/review.json	403	application/json	errors,error_type
+member	/admin/site_settings.json	404	text/html	other
+member	/admin/users/list/active.json	404	text/html	other
+member	/chat/api/me/channels.json	200	application/json	public_channels,direct_message_channels,tracking,meta
+member	/about.json	200	application/json	users,about
+member	/login.json	302	text/html	empty
+member	/login	302	text/html	empty
+member	/login XHR	302	text/html	empty
+member	/login AcceptJSON	302	text/html	empty
+member	/signup.json	302	text/html	empty
+member	/signup	302	text/html	empty
+member	/signup XHR	302	text/html	empty
+member	/signup AcceptJSON	302	text/html	empty
+member	/password-reset.json	200	application/json	empty
+member	/password-reset	200	text/html	starter shell
+member	/password-reset XHR	200	text/html	starter shell
+member	/password-reset AcceptJSON	200	application/json	empty
+member	/user-api-key/activate.json	200	application/json	state
+member	/user-api-key/activate	200	text/html	starter shell
+member	/user-api-key/activate XHR	200	text/html	starter shell
+member	/user-api-key/activate AcceptJSON	200	application/json	state
+member	/user-api-key/new.json	400	application/json	errors
+member	/missing-audit-page.json	404	text/html	other
+member	/missing-audit-page	404	text/html	other
+member	/missing-audit-page XHR	404	text/plain	other
+member	/missing-audit-page AcceptJSON	404	text/html	other

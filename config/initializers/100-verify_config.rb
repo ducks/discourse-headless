@@ -2,7 +2,9 @@
 
 # Check that the app is configured correctly. Raise some helpful errors if something is wrong.
 
-if defined?(Rails::Server) && Rails.env.production? # Only run these checks when starting up a production server
+Rails.application.config.after_initialize do
+  next unless defined?(Rails::Server) && Rails.env.production?
+
   if %w[localhost production.localhost].include?(Discourse.current_hostname)
     puts <<~TEXT
 
@@ -17,7 +19,8 @@ if defined?(Rails::Server) && Rails.env.production? # Only run these checks when
     raise "Invalid host_names in database.yml"
   end
 
-  if !Dir.glob(Rails.public_path.join("assets/application*.js").to_s).present?
+  if !GlobalSetting.headless &&
+       !Dir.glob(Rails.public_path.join("assets/application*.js").to_s).present?
     puts <<~TEXT
 
       Assets have not been precompiled. Please run the following command

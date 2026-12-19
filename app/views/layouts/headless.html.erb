@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="<%= html_lang %>" dir="<%= rtl? ? "rtl" : "ltr" %>">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= SiteSetting.title %></title>
+    <link rel="stylesheet" href="<%= Discourse.base_path %>/headless/style.css">
+    <script type="module" nonce="<%= csp_nonce_placeholder %>" src="<%= Discourse.base_path %>/headless/app.js"></script>
+  </head>
+  <body data-labels="<%= t("headless").to_json %>" data-auth="<%= authentication_data %>">
+    <header><a href="<%= Discourse.base_path %>/"><%= SiteSetting.title %></a></header>
+    <% if current_user %>
+      <form id="logout" data-id="<%= current_user.id %>" data-user="<%= current_user.username %>">
+        <%= current_user.username %>
+        <button><%= t("headless.logout") %></button>
+      </form>
+    <% else %>
+      <section id="access">
+        <% if SiteSetting.enable_discourse_connect %>
+          <a href="<%= Discourse.base_path %>/session/sso"><%= t("headless.login") %></a>
+        <% else %>
+          <% if SiteSetting.enable_local_logins %>
+            <form id="login" method="post" action="<%= Discourse.base_path %>/session">
+              <label><%= t("headless.username") %> <input name="login" autocomplete="username" required></label>
+              <label><%= t("headless.password") %> <input type="password" name="password" autocomplete="current-password" required></label>
+              <button><%= t("headless.login") %></button>
+            </form>
+            <a href="<%= Discourse.base_path %>/password-reset"><%= t("headless.reset") %></a>
+            <% if SiteSetting.allow_new_registrations && !SiteSetting.invite_only %>
+                <a href="<%= Discourse.base_path %>/signup"><%= t("headless.signup") %></a>
+          <% end %>
+          <% end %>
+          <% if SiteSetting.enable_local_logins_via_email %>
+            <% if UpcomingChanges.enabled_for_user?(:enable_local_logins_via_code, current_user) %>
+              <button id="login-code"><%= t("headless.email_code") %></button>
+            <% end %>
+            <button id="email-login"><%= t("headless.email_login") %></button>
+          <% end %>
+          <% if SiteSetting.enable_passkeys %>
+            <button id="passkey"><%= t("headless.passkey") %></button>
+          <% end %>
+          <% Discourse.enabled_auth_providers.each do |provider| %>
+            <% if provider.custom_url.present? %>
+              <a href="<%= provider.custom_url %>"><%= provider.name %></a>
+            <% else %>
+              <form class="provider" method="post" action="<%= Discourse.base_path %>/auth/<%= provider.name %>">
+                <button><%= provider.name %></button>
+              </form>
+            <% end %>
+          <% end %>
+        <% end %>
+      </section>
+      <section id="registration" hidden
+               data-invite="<%= SiteSetting.require_invite_code %>"
+               data-name="<%= Site.full_name_visible_in_signup %>"
+               data-required="<%= Site.full_name_required_for_signup %>"
+               data-fields="<%= ActiveModel::ArraySerializer.new(UserField.includes(:user_field_options).where(show_on_signup: true).order(:position), each_serializer: UserFieldSerializer).to_json %>"></section>
+    <% end %>
+    <p role="alert"></p>
+    <main aria-live="polite">
+      <h1><%= t("headless.latest") %></h1>
+      <p id="loading"><%= t("headless.loading") %></p>
+      <p id="empty" hidden><%= t("headless.empty") %></p>
+      <section id="results"></section>
+    </main>
+    <% if current_user %>
+      <p id="queued" role="status" hidden><%= t("headless.queued") %></p>
+      <form id="reply" hidden>
+        <textarea name="raw" aria-label="<%= t("headless.reply") %>" required></textarea>
+        <button><%= t("headless.reply") %></button>
+      </form>
+    <% end %>
+  </body>
+</html>

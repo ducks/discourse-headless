@@ -359,7 +359,7 @@ module SystemHelpers
   #    <your system test code here>
   #  end
   #
-  def with_security_key(user)
+  def with_security_key(user, passkey: false)
     # The public and private keys are complicated to generate programmatically, so we generate it by running the
     # `spec/user_preferences/security_keys_spec.rb` test and uncommenting the lines that print the keys.
     public_key_base64 =
@@ -370,14 +370,23 @@ module SystemHelpers
     credential_id_bytes = Base64.urlsafe_decode64(credential_id_base64)
     private_key_bytes = Base64.urlsafe_decode64(private_key_base64)
 
-    with_virtual_authenticator do |cdp_client, authenticator_id|
+    options =
+      passkey ? { hasResidentKey: true, hasUserVerification: true, isUserVerified: true } : {}
+    with_virtual_authenticator(options) do |cdp_client, authenticator_id|
       cdp_client.send_message(
         "WebAuthn.addCredential",
         params: {
           authenticatorId: authenticator_id,
           credential: {
             credentialId: Base64.strict_encode64(credential_id_bytes),
-            isResidentCredential: false,
+            isResidentCredential: passkey,
+            **(
+              if passkey
+                { userHandle: Base64.strict_encode64(user.create_or_fetch_secure_identifier) }
+              else
+                {}
+              end
+            ),
             rpId: DiscourseWebauthn.rp_id,
             privateKey: Base64.strict_encode64(private_key_bytes),
             signCount: 1,
@@ -388,6 +397,7 @@ module SystemHelpers
       Fabricate(
         :user_security_key,
         user:,
+        factor_type: UserSecurityKey.factor_types[passkey ? :first_factor : :second_factor],
         public_key: public_key_base64,
         credential_id: credential_id_base64,
         name: "First Key",

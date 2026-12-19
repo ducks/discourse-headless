@@ -1,6 +1,117 @@
 # frozen_string_literal: true
 
 RSpec.describe SiteController do
+  describe "#bootstrap" do
+    it "returns typed public data without user state or shared caching" do
+      get "/site/bootstrap.json"
+      expect(response.status).to eq(200)
+      expect(response.headers["Cache-Control"]).to include("no-store")
+      expect(response.parsed_body).to include("version" => 1, "base_path" => Discourse.base_path)
+      data = response.parsed_body.fetch("data")
+      expect(data.fetch("siteSettings").fetch("title")).to eq(SiteSetting.title)
+      expect(data.fetch("site")).to be_a(Hash)
+      expect(data.fetch("isReadOnly")).to eq(false)
+      expect(data.fetch("topicTrackingStateMeta").keys).to include("/latest")
+      expect(data.fetch("topicTrackingStateMeta").keys).not_to include("/unread")
+      expect(data.keys & %w[currentUser topicTrackingStates customHTML visiblePlugins]).to be_empty
+    end
+
+    it "signals a lost browser session without returning member data" do
+      get "/site/bootstrap.json", headers: { "Discourse-Logged-In" => "true" }
+      expect(response.headers["Discourse-Logged-Out"]).to eq("1")
+      expect(response.parsed_body.fetch("data")).not_to have_key("currentUser")
+    end
+
+    it "respects user key scopes and revocation" do
+      limited = Fabricate(:bookmarks_calendar_user_api_key)
+      get "/site/bootstrap.json", headers: { HTTP_USER_API_KEY: limited.key }
+      expect(response.status).to eq(403)
+
+      key = Fabricate(:readonly_user_api_key)
+      headers = { HTTP_USER_API_KEY: key.key }
+      get "/site/bootstrap.json", headers: headers
+      expect(response.parsed_body.dig("data", "currentUser", "id")).to eq(key.user_id)
+      post "/message-bus/client/poll?dlp=t", headers: headers
+      expect(response.status).to eq(403)
+      key.update!(revoked_at: Time.zone.now)
+      get "/site/bootstrap.json", headers: headers
+      expect(response.status).to eq(403)
+    end
+
+    it "protects login-required forums" do
+      SiteSetting.login_required = true
+      get "/site/bootstrap.json"
+      expect(response.status).to eq(403)
+      expect(response.parsed_body).not_to have_key("data")
+    end
+
+    it "lets a member resume from the snapshot without exposing private updates to others" do
+      user = Fabricate(:user)
+      sign_in(user)
+      get "/site/bootstrap.json"
+      expect(response.status).to eq(200)
+      data = response.parsed_body.fetch("data")
+      expect(data.fetch("currentUser")).to include("id" => user.id)
+      expect(data.fetch("topicTrackingStates")).to be_an(Array)
+      expect(data).not_to have_key("visiblePlugins")
+      channel = TopicTrackingState.unread_channel_key(user.id)
+      position = data.fetch("topicTrackingStateMeta").fetch(channel)
+      notifications = "/notification/#{user.id}"
+      cursor = data.fetch("currentUser").fetch("notification_channel_position")
+      notice = { "unread_notifications" => 3 }
+      MessageBus.publish(notifications, notice, user_ids: [user.id])
+      event = { "topic_id" => 456, "message_type" => "unread" }
+      id = MessageBus.publish(channel, event, user_ids: [user.id])
+
+      post "/message-bus/#{SecureRandom.hex}/poll?dlp=t",
+           params: {
+             channel => position,
+             notifications => cursor,
+           }
+      expect(response.parsed_body).to include(
+        include("channel" => notifications, "data" => notice),
+        include("channel" => channel, "message_id" => id, "data" => event),
+      )
+
+      sign_in(Fabricate(:user))
+      post "/message-bus/#{SecureRandom.hex}/poll?dlp=t",
+           params: {
+             channel => position,
+             notifications => cursor,
+           }
+      expect(response.parsed_body.pluck("data")).not_to include(event)
+      expect(response.parsed_body.pluck("data")).not_to include(notice)
+    end
+
+    it "negotiates browser API requests for trusted origins only" do
+      global_setting :enable_cors, true
+      global_setting :cors_origin, "https://app.example.org/, https://reader.example.org"
+      headers = {
+        "Origin" => "https://app.example.org",
+        "Access-Control-Request-Method" => "PATCH",
+        "Access-Control-Request-Headers" => "Api-Version, Discourse-Logged-In",
+      }
+      options "/site/bootstrap.json", headers: headers
+      expect(response.headers["Access-Control-Allow-Origin"]).to eq(headers["Origin"])
+      expect(response.headers["Access-Control-Allow-Methods"]).to include("PATCH")
+      expect(response.headers["Access-Control-Allow-Headers"]).to include(
+        "Api-Version",
+        "Discourse-Logged-In",
+      )
+      expect(response.headers["Vary"]).to include("Origin")
+
+      get "/site/bootstrap.json", headers: { "Origin" => "https://reader.example.org" }
+      expect(response.headers["Access-Control-Expose-Headers"]).to include(
+        "Discourse-Logged-Out",
+        "Discourse-Readonly",
+        "Discourse-Xhr-Redirect",
+      )
+      options "/site/bootstrap.json",
+              headers: headers.merge("Origin" => "https://untrusted.example.org")
+      expect(response.headers["Access-Control-Allow-Origin"]).to be_nil
+    end
+  end
+
   describe "#site" do
     fab!(:staff_group) { Group[:staff] }
     fab!(:private_category) { Fabricate(:private_category, group: staff_group) }

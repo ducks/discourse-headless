@@ -23,13 +23,16 @@ class ApplicationLayoutPreloader
   end
 
   def preloaded_data
+    # Capture positions first. An overlapping event can be replayed, a skipped one cannot.
+    positions =
+      TopicTrackingStateSerializer.channel_positions(@guardian.user) if @guardian.authenticated?
     preload_anonymous_data
 
     preload_upcoming_change_data(@guardian.user)
 
     if @guardian.authenticated?
       @guardian.user.sync_notification_channel_position
-      preload_current_user_data
+      preload_current_user_data(positions)
     end
 
     DiscoursePluginRegistry.preloaded_data_callbacks.each do |registration|
@@ -87,7 +90,7 @@ class ApplicationLayoutPreloader
 
   private
 
-  def preload_current_user_data
+  def preload_current_user_data(positions)
     @preloaded["currentUser"] = MultiJson.dump(
       CurrentUserSerializer.new(
         @guardian.user,
@@ -99,10 +102,8 @@ class ApplicationLayoutPreloader
 
     report = TopicTrackingState.report(@guardian.user)
     serializer = TopicTrackingStateSerializer.new(report, scope: @guardian, root: false)
-    hash = serializer.as_json
-
-    @preloaded["topicTrackingStates"] = MultiJson.dump(hash[:data])
-    @preloaded["topicTrackingStateMeta"] = MultiJson.dump(hash[:meta])
+    @preloaded["topicTrackingStates"] = MultiJson.dump(serializer.data)
+    @preloaded["topicTrackingStateMeta"] = MultiJson.dump(positions)
 
     if @guardian.is_admin?
       # This is used in the wizard so we can preload fonts using the FontMap JS API.

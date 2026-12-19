@@ -127,6 +127,8 @@ class ApplicationController < ActionController::Base
   end
 
   def set_layout
+    return "headless" if GlobalSetting.headless
+
     case request.headers["Discourse-Render"]
     when "desktop"
       return "application"
@@ -1011,7 +1013,7 @@ class ApplicationController < ActionController::Base
   end
 
   def build_not_found_page(opts = {})
-    if SiteSetting.bootstrap_error_pages?
+    if SiteSetting.bootstrap_error_pages? && !GlobalSetting.headless
       initialize_application_layout_preloader
       opts[:layout] = "application" if opts[:layout] == "no_ember"
     end

@@ -1,0 +1,479 @@
+area	kind	expression	source
+admin	persistence	this.args.badge.save(data)	frontend/discourse/admin/components/admin-badges-show.gjs:197
+admin	persistence	this.store.createRecord("api-key").save(payload)	frontend/discourse/admin/components/admin-config-areas/api-keys-new.gjs:147
+admin	store	this.store.createRecord("api-key")	frontend/discourse/admin/components/admin-config-areas/api-keys-new.gjs:147
+admin	persistence	key.destroyRecord()	frontend/discourse/admin/components/admin-config-areas/api-keys-show.gjs:64
+admin	persistence	this.args.apiKey.save({ description: this.newDescription })	frontend/discourse/admin/components/admin-config-areas/api-keys-show.gjs:87
+admin	persistence	key.save({ allowed_ips: allowedIps })	frontend/discourse/admin/components/admin-config-areas/api-keys-show.gjs:149
+admin	persistence	this.args.colorPalette.save({ saveNameOnly: this.saveNameOnly, forceSave: true, })	frontend/discourse/admin/components/admin-config-areas/color-palette.gjs:104
+admin	persistence	copy.save()	frontend/discourse/admin/components/admin-config-areas/color-palette.gjs:181
+admin	persistence	this.save({ enabled: !this.enabled })	frontend/discourse/admin/components/admin-config-areas/components.gjs:392
+admin	persistence	this.save({ remote_check: true })	frontend/discourse/admin/components/admin-config-areas/components.gjs:404
+admin	persistence	this.save({ remote_update: true })	frontend/discourse/admin/components/admin-config-areas/components.gjs:438
+admin	persistence	field.destroyRecord()	frontend/discourse/admin/components/admin-config-areas/user-fields-list-reorderable.gjs:73
+admin	persistence	field.destroyRecord()	frontend/discourse/admin/components/admin-config-areas/user-fields-list.gjs:65
+admin	persistence	this.webhook.save()	frontend/discourse/admin/components/admin-config-areas/webhooks-form.gjs:76
+admin	store	this.store.findAll("web-hook")	frontend/discourse/admin/components/admin-config-areas/webhooks-form.gjs:92
+admin	persistence	webhook.destroyRecord()	frontend/discourse/admin/components/admin-config-areas/webhooks-list.gjs:21
+admin	store	this.store.createRecord("embeddable-host")	frontend/discourse/admin/components/admin-embedding-host-form.gjs:46
+admin	persistence	host.save({ ...data, user: data.user?.at(0), category_id: data.category, tags: data)	frontend/discourse/admin/components/admin-embedding-host-form.gjs:49
+admin	persistence	this.store.createRecord("permalink").save({ url: data.url, permalink_type: data.permalinkType, permalink_type_value: this.v)	frontend/discourse/admin/components/admin-permalink-form.gjs:84
+admin	store	this.store.createRecord("permalink")	frontend/discourse/admin/components/admin-permalink-form.gjs:84
+admin	persistence	this.siteSettingChangeTracker.save()	frontend/discourse/admin/components/admin-site-settings-changes-banner.gjs:37
+admin	subscription	this.messageBus.subscribe(EXPORT_PROGRESS_CHANNEL)	frontend/discourse/admin/components/admin-user-exports-table.gjs:27
+admin	persistence	this.args.userField.save(data)	frontend/discourse/admin/components/admin-user-fields-form.gjs:91
+admin	subscription	this.messageBus.subscribe(BULK_DELETE_CHANNEL)	frontend/discourse/admin/components/bulk-user-delete-confirmation.gjs:28
+admin	subscription	this.messageBus.subscribe(BULK_SUSPEND_CHANNEL)	frontend/discourse/admin/components/bulk-user-suspend-confirmation.gjs:35
+admin	persistence	this.host.destroyRecord()	frontend/discourse/admin/components/embeddable-host.gjs:42
+admin	store	this.store.createRecord("badge-grouping")	frontend/discourse/admin/components/modal/edit-badge-groupings-reorderable.gjs:25
+admin	store	this.store.createRecord("badge-grouping")	frontend/discourse/admin/components/modal/edit-badge-groupings-reorderable.gjs:52
+admin	store	this.store.createRecord("badge-grouping")	frontend/discourse/admin/components/modal/edit-badge-groupings-reorderable.gjs:71
+admin	store	this.store.createRecord("badge-grouping")	frontend/discourse/admin/components/modal/edit-badge-groupings.gjs:19
+admin	store	this.store.createRecord("badge-grouping")	frontend/discourse/admin/components/modal/edit-badge-groupings.gjs:39
+admin	store	this.store.createRecord("badge-grouping")	frontend/discourse/admin/components/modal/edit-badge-groupings.gjs:58
+admin	store	this.store.createRecord(this.recordType)	frontend/discourse/admin/components/modal/install-theme.gjs:284
+admin	store	this.store.createRecord(this.recordType)	frontend/discourse/admin/components/modal/install-theme.gjs:313
+admin	persistence	theme.save({ name: this.name, component: this.component })	frontend/discourse/admin/components/modal/install-theme.gjs:315
+admin	subscription	this.messageBus.subscribe("/merge_user")	frontend/discourse/admin/components/modal/merge-users-progress.gjs:16
+admin	persistence	screenedIpAddress .save()	frontend/discourse/admin/components/screened-ip-address-form.gjs:76
+admin	subscription	this.messageBus.subscribe(`/site_setting/${this.setting.setting}/process`)	frontend/discourse/admin/components/site-setting.gjs:100
+admin	persistence	this.save(dirtySettings)	frontend/discourse/admin/components/site-setting.gjs:544
+admin	store	this.store.find("post")	frontend/discourse/admin/components/staff-actions.gjs:16
+admin	persistence	this.args.model.save({ [this.args.setting.setting]: this.convertNamesToIds(), })	frontend/discourse/admin/components/theme-setting-relatives-selector.js:22
+admin	persistence	this.args.theme.destroyRecord()	frontend/discourse/admin/components/themes-grid-card.gjs:171
+admin	persistence	watchedWord .save()	frontend/discourse/admin/components/watched-word-form.gjs:122
+admin	store	this.store.findAll("web-hook-event")	frontend/discourse/admin/components/webhook-events.gjs:71
+admin	subscription	this.messageBus.subscribe(channel)	frontend/discourse/admin/components/webhook-events.gjs:96
+admin	store	this.store.createRecord("web-hook-event")	frontend/discourse/admin/components/webhook-events.gjs:114
+admin	persistence	newColorScheme.save()	frontend/discourse/admin/controllers/admin-config/color-palettes/index.js:188
+admin	persistence	newColorScheme.save()	frontend/discourse/admin/controllers/admin-config/color-palettes/show.js:61
+admin	persistence	this.model.save()	frontend/discourse/admin/controllers/admin-config/color-palettes/show.js:67
+admin	persistence	model.destroyRecord()	frontend/discourse/admin/controllers/admin-customize-themes/show.js:95
+admin	store	this.store.findAll("theme")	frontend/discourse/admin/controllers/admin-customize-themes/show/index.js:564
+admin	store	this.store.findAll("theme")	frontend/discourse/admin/controllers/admin-customize-themes/show/index.js:582
+admin	persistence	model.destroyRecord()	frontend/discourse/admin/controllers/admin-customize-themes/show/index.js:593
+admin	persistence	this.emailTemplate .save(buffered.getProperties("subject", "body"))	frontend/discourse/admin/controllers/admin-email-templates/edit.js:130
+admin	store	this.store.findAll("group")	frontend/discourse/admin/controllers/admin-groups/index.js:47
+admin	persistence	record.save()	frontend/discourse/admin/controllers/admin-logs/screened-ip-addresses.js:44
+admin	persistence	record.save()	frontend/discourse/admin/controllers/admin-logs/screened-ip-addresses.js:50
+admin	persistence	record .save()	frontend/discourse/admin/controllers/admin-logs/screened-ip-addresses.js:66
+admin	store	this.store.destroyRecord("permalink")	frontend/discourse/admin/controllers/admin-permalinks/index.js:57
+admin	persistence	this.siteText .save(attrs)	frontend/discourse/admin/controllers/admin-site-text/edit.js:143
+admin	store	this.store.find("site-text")	frontend/discourse/admin/controllers/admin-site-text/index.js:219
+admin	subscription	this.messageBus.subscribe(MESSAGE_BUS_UPLOAD_PATH)	frontend/discourse/admin/controllers/admin-watched-words.js:47
+admin	persistence	this.model.destroyRecord()	frontend/discourse/admin/controllers/admin-web-hooks/show.js:28
+admin	persistence	this.model.save(category_type_ids)	frontend/discourse/admin/controllers/edit-category/tabs.js:432
+admin	persistence	scheme.save({ forceSave: true })	frontend/discourse/admin/lib/color-scheme-manager.js:128
+admin	store	this.store.createRecord("tl3Requirements")	frontend/discourse/admin/models/admin-user.ts:348
+admin	persistence	this.save({ remote_check: true })	frontend/discourse/admin/models/theme.ts:519
+admin	persistence	this.save({ remote_update: true })	frontend/discourse/admin/models/theme.ts:525
+admin	persistence	this.save(hash)	frontend/discourse/admin/models/theme.ts:541
+admin	store	this.store.findAll("api-key")	frontend/discourse/admin/routes/admin-api-keys/index.js:31
+admin	store	this.store.find("api-key")	frontend/discourse/admin/routes/admin-api-keys/show.js:5
+admin	store	this.store.find("email-style")	frontend/discourse/admin/routes/admin-customize-email-style.js:5
+admin	store	this.store.findAll("theme")	frontend/discourse/admin/routes/admin-customize-themes.js:6
+admin	store	this.store.findAll("email-template")	frontend/discourse/admin/routes/admin-email-templates.js:5
+admin	store	this.store.find("embedding")	frontend/discourse/admin/routes/admin-embedding.js:5
+admin	store	this.store.find("embedding")	frontend/discourse/admin/routes/admin-embedding/edit.js:6
+admin	store	this.store.findAll("flagged-post")	frontend/discourse/admin/routes/admin-flags-posts-active.js:5
+admin	store	this.store.findAll("flagged-post")	frontend/discourse/admin/routes/admin-flags-posts-old.js:5
+admin	store	this.store.findAll("flagged-topic")	frontend/discourse/admin/routes/admin-flags-topics-index.js:5
+admin	store	this.store.findAll("group")	frontend/discourse/admin/routes/admin-groups/index.js:18
+admin	store	this.store.find("permalink")	frontend/discourse/admin/routes/admin-permalinks/edit.js:8
+admin	store	this.store.findAll("plugin")	frontend/discourse/admin/routes/admin-plugins.js:7
+admin	store	this.store.createRecord("site-text")	frontend/discourse/admin/routes/admin-site-text/edit.js:15
+admin	store	this.store.find("user-field")	frontend/discourse/admin/routes/admin-user-fields/edit.js:6
+admin	store	this.store.createRecord("user-field")	frontend/discourse/admin/routes/admin-user-fields/new.js:15
+admin	store	this.store.find("web-hook")	frontend/discourse/admin/routes/admin-web-hooks/edit.js:5
+admin	store	this.store.findAll("web-hook")	frontend/discourse/admin/routes/admin-web-hooks/index.js:5
+admin	store	this.store.createRecord("web-hook")	frontend/discourse/admin/routes/admin-web-hooks/new.js:5
+admin	store	this.store.find("web-hook")	frontend/discourse/admin/routes/admin-web-hooks/show.js:5
+admin	subscription	this.messageBus.subscribe(LOG_CHANNEL)	frontend/discourse/admin/routes/admin/backups.js:28
+admin	preload	PreloadStore.getAndRemove("operations_status")	frontend/discourse/admin/routes/admin/backups.js:36
+admin	subscription	this.messageBus.subscribe("/admin/backups")	frontend/discourse/admin/routes/admin/backups/index.js:8
+admin	preload	PreloadStore.getAndRemove("logs").then(function (preloadedLogs) { if (preloadedLogs && preloadedLogs.length) { // we need to filte)	frontend/discourse/admin/routes/admin/backups/logs.js:12
+admin	preload	PreloadStore.getAndRemove("logs")	frontend/discourse/admin/routes/admin/backups/logs.js:12
+admin	store	this.store.createRecord("category")	frontend/discourse/admin/routes/new-category.js:33
+admin	preload	PreloadStore.get("visiblePlugins")	frontend/discourse/admin/services/admin-search-data-source.js:311
+admin	store	this.store.findAll("user-field")	frontend/discourse/admin/services/admin-user-fields.js:36
+admin	persistence	this.save()	frontend/discourse/admin/services/site-setting-change-tracker.js:223
+app	preload	PreloadStore.getAndRemove("topic_list")	frontend/discourse/app/adapters/topic-list.js:28
+app	persistence	this.args.save()	frontend/discourse/app/components/ace-editor.gjs:172
+app	subscription	this.messageBus.subscribe(STEP_COMPLETED_CHANNEL)	frontend/discourse/app/components/admin-onboarding/banner.gjs:131
+app	persistence	this.bookmarkManager.save()	frontend/discourse/app/components/bookmark-menu.gjs:205
+app	persistence	this.bookmarkManager.save()	frontend/discourse/app/components/bookmark-menu.gjs:232
+app	store	this.store.createRecord("post")	frontend/discourse/app/components/category-card-contents.gjs:193
+app	store	this.store.findFiltered("topicList")	frontend/discourse/app/components/category-card-contents.gjs:227
+app	persistence	this.save(undefined)	frontend/discourse/app/components/composer-body.js:132
+app	store	this.composer.store.createRecord("composer-message")	frontend/discourse/app/components/composer-messages.gjs:199
+app	store	this.composer.store.createRecord("composer-message")	frontend/discourse/app/components/composer-messages.gjs:254
+app	store	this.composer.store.createRecord("composer-message")	frontend/discourse/app/components/composer-messages.gjs:300
+app	store	this.composer.store.find("similar-topic")	frontend/discourse/app/components/composer-messages.gjs:309
+app	store	this.composer.store.find("composer-message")	frontend/discourse/app/components/composer-messages.gjs:356
+app	persistence	this.designWizard.save()	frontend/discourse/app/components/design-wizard/controls.gjs:150
+app	store	this.store.find("post")	frontend/discourse/app/components/embed-mode-composer.gjs:146
+app	store	this.store.createRecord("post")	frontend/discourse/app/components/embed-mode-composer.gjs:210
+app	persistence	createdPost.save()	frontend/discourse/app/components/embed-mode-composer.gjs:251
+app	persistence	this.save()	frontend/discourse/app/components/fast-edit.gjs:43
+app	persistence	this.args.post.save({ raw: newRaw })	frontend/discourse/app/components/fast-edit.gjs:73
+app	store	this.store.find("group")	frontend/discourse/app/components/group-card-contents.gjs:129
+app	store	this.store.find("group")	frontend/discourse/app/components/group-manage-email-settings.gjs:49
+app	persistence	group.save(opts)	frontend/discourse/app/components/group-manage-save-button.gjs:62
+app	persistence	this.save(updateExistingUsers)	frontend/discourse/app/components/group-manage-save-button.gjs:89
+app	persistence	this.invite.save(data)	frontend/discourse/app/components/modal/create-invite-with-roles.gjs:357
+app	persistence	this.save(submitData)	frontend/discourse/app/components/modal/create-invite-with-roles.gjs:444
+app	persistence	this.save(submitData)	frontend/discourse/app/components/modal/create-invite-with-roles.gjs:471
+app	persistence	this.invite.save(data)	frontend/discourse/app/components/modal/create-invite.gjs:188
+app	persistence	this.save(submitData)	frontend/discourse/app/components/modal/create-invite.gjs:243
+app	persistence	this.save({ max_redemptions_allowed: this.defaultRedemptionsAllowed, expires_at: moment() .add()	frontend/discourse/app/components/modal/create-invite.gjs:296
+app	persistence	this.currentUser.save(["default_calendar"])	frontend/discourse/app/components/modal/download-calendar.gjs:22
+app	store	this.store.createRecord("post")	frontend/discourse/app/components/modal/nested-activity-log.gjs:150
+app	persistence	this.publishedPage .destroyRecord()	frontend/discourse/app/components/modal/publish-page.gjs:129
+app	store	this.store.createRecord("published_page")	frontend/discourse/app/components/modal/publish-page.gjs:160
+app	store	this.store.find("post-reply")	frontend/discourse/app/components/post.gjs:246
+app	store	this.store.createRecord("post")	frontend/discourse/app/components/post.gjs:253
+app	store	this.store.find("post-reply-history")	frontend/discourse/app/components/post.gjs:401
+app	store	this.store.createRecord("post")	frontend/discourse/app/components/post.gjs:406
+app	store	this.store.find("post-reader")	frontend/discourse/app/components/post/menu.gjs:547
+app	store	this.store.createRecord("post")	frontend/discourse/app/components/post/quoted-content.gjs:162
+app	persistence	this.args.model .save(["push_notification_level"])	frontend/discourse/app/components/push-notification-select.gjs:90
+app	store	this.store.createRecord("reviewable-claimed-topic")	frontend/discourse/app/components/reviewable-claimed-topic.gjs:35
+app	persistence	claim.save({ topic_id: this.args.topicId })	frontend/discourse/app/components/reviewable-claimed-topic.gjs:38
+app	store	this.store.find("post")	frontend/discourse/app/components/reviewable-post-edits.gjs:44
+app	subscription	this.messageBus.subscribe("/reviewable_claimed")	frontend/discourse/app/components/reviewable/item.gjs:120
+app	subscription	this.messageBus.subscribe("/reviewable_action")	frontend/discourse/app/components/reviewable/item.gjs:121
+app	store	this.store.find("reviewable")	frontend/discourse/app/components/reviewable/item.gjs:326
+app	store	this.store.find("post")	frontend/discourse/app/components/reviewable/item.gjs:355
+app	store	this.store.find("reviewable")	frontend/discourse/app/components/reviewable/item.gjs:554
+app	store	this.store.createRecord("reviewable-claimed-topic")	frontend/discourse/app/components/reviewable/item.gjs:566
+app	persistence	claim.save({ topic_id: reviewable.topic.id, automatic: true })	frontend/discourse/app/components/reviewable/item.gjs:569
+app	store	this.store.createRecord("user")	frontend/discourse/app/components/reviewable/item.gjs:616
+app	store	this.store.find("reviewable")	frontend/discourse/app/components/reviewable/item.gjs:784
+app	store	this.store.find("reviewable")	frontend/discourse/app/components/reviewable/user.gjs:63
+app	persistence	this.currentUser.save(["sidebar_category_ids"])	frontend/discourse/app/components/sidebar/edit-navigation-menu/categories-modal.gjs:237
+app	persistence	this.currentUser.save(["sidebar_tag_names"])	frontend/discourse/app/components/sidebar/edit-navigation-menu/tags-modal.gjs:125
+app	store	this.store.findAll("listTag")	frontend/discourse/app/components/sidebar/edit-navigation-menu/tags-modal.gjs:158
+app	subscription	this.messageBus.subscribe("/refresh-sidebar-sections")	frontend/discourse/app/components/sidebar/user/custom-sections.gjs:11
+app	subscription	this.messageBus.subscribe("/refresh_client")	frontend/discourse/app/components/software-update-prompt.gjs:24
+app	subscription	this.messageBus.subscribe("/global/asset-version")	frontend/discourse/app/components/software-update-prompt.gjs:25
+app	persistence	this.args.model .save(attrs)	frontend/discourse/app/components/tag-groups-form.gjs:122
+app	persistence	this.args.model.destroyRecord()	frontend/discourse/app/components/tag-groups-form.gjs:133
+app	store	this.store.findAll("tag")	frontend/discourse/app/components/tag-settings.gjs:130
+app	subscription	this.messageBus.subscribe(this.unreadIndicatorChannel)	frontend/discourse/app/components/topic-list/unread-indicator.gjs:12
+app	persistence	this.args.save(undefined)	frontend/discourse/app/components/topic-title.gjs:26
+app	store	this.store.createRecord("topic")	frontend/discourse/app/components/user-menu/messages-list.js:79
+app	persistence	this.currentUser.save(["hide_presence"])	frontend/discourse/app/components/user-menu/profile-tab-content.gjs:96
+app	store	this.store.find("tag-info")	frontend/discourse/app/controllers/discovery/list.js:324
+app	store	this.store.createRecord("tag")	frontend/discourse/app/controllers/discovery/list.js:332
+app	persistence	this.nestedViewCache.save(cacheKey)	frontend/discourse/app/controllers/nested.js:393
+app	subscription	this.messageBus.subscribe(this.#messageBusChannel)	frontend/discourse/app/controllers/nested.js:671
+app	store	this.store.createRecord("topic")	frontend/discourse/app/controllers/nested.js:937
+app	store	this.store.createRecord("post")	frontend/discourse/app/controllers/nested.js:1026
+app	persistence	this.model .save(this.saveAttrNames)	frontend/discourse/app/controllers/preferences/account.js:226
+app	persistence	this.model .save(this.saveAttrNames)	frontend/discourse/app/controllers/preferences/emails.js:103
+app	persistence	this.model .save(this.saveAttrNames)	frontend/discourse/app/controllers/preferences/interface.js:508
+app	persistence	this.model.save(["skip_new_user_tips", "seen_popups"])	frontend/discourse/app/controllers/preferences/interface.js:679
+app	persistence	this.model .save(this.saveAttrNames)	frontend/discourse/app/controllers/preferences/navigation-menu.js:38
+app	persistence	this.model .save(this.saveAttrNames)	frontend/discourse/app/controllers/preferences/notifications.js:43
+app	persistence	this.model .save(this.saveAttrNames)	frontend/discourse/app/controllers/preferences/profile.js:156
+app	persistence	this.model .save(this.saveAttrNames)	frontend/discourse/app/controllers/preferences/tags.js:41
+app	persistence	this.model .save(this.saveAttrNames)	frontend/discourse/app/controllers/preferences/tracking.js:199
+app	persistence	this.model .save(this.saveAttrNames)	frontend/discourse/app/controllers/preferences/users.js:83
+app	subscription	this.messageBus.subscribe(`/topic/${this.get("model.id")}`)	frontend/discourse/app/controllers/topic.js:1682
+app	persistence	super.save(props!)	frontend/discourse/app/data/rest-compat.ts:259
+app	persistence	this.store!.destroyRecord(this.__type)	frontend/discourse/app/data/rest-compat.ts:290
+app	request	store.request(Klass.builders!.save!(this, data) as Parameters<WarpStore["request"]>[0])	frontend/discourse/app/data/warp-rest-model.ts:201
+app	request	warpStore().request(Klass.builders!.delete!(id) as Parameters<WarpStore["request"]>[0])	frontend/discourse/app/data/warp-rest-model.ts:215
+app	request	warpStore().request(request as Parameters<WarpStore["request"]>[0])	frontend/discourse/app/data/warp-rest-model.ts:278
+app	request	warpStore().request(request as Parameters<WarpStore["request"]>[0])	frontend/discourse/app/data/warp-rest-model.ts:297
+app	persistence	this.formData.save()	frontend/discourse/app/form-kit/components/fk/form.gjs:199
+app	persistence	this.formData.save()	frontend/discourse/app/form-kit/components/fk/form.gjs:205
+app	persistence	this.formData.save()	frontend/discourse/app/form-kit/components/fk/form.gjs:288
+app	preload	PreloadStore.get("customHTML")	frontend/discourse/app/helpers/custom-html.js:12
+app	preload	PreloadStore.get("banner")	frontend/discourse/app/instance-initializers/banner.js:14
+app	subscription	this.messageBus.subscribe("/site/banner")	frontend/discourse/app/instance-initializers/banner.js:17
+app	preload	PreloadStore.get("customEmoji")	frontend/discourse/app/instance-initializers/enable-emoji.js:44
+app	subscription	this.messageBus.subscribe("/file-change")	frontend/discourse/app/instance-initializers/live-development.js:37
+app	subscription	this.messageBus.subscribe(`/logout/${this.currentUser.id}`)	frontend/discourse/app/instance-initializers/logout.js:19
+app	subscription	this.messageBus.subscribe("/site/read-only")	frontend/discourse/app/instance-initializers/read-only.js:13
+app	subscription	this.messageBus.subscribe(this.reviewableCountsChannel)	frontend/discourse/app/instance-initializers/subscribe-user-notifications.js:39
+app	subscription	this.messageBus.subscribe(`/notification/${this.currentUser.id}`)	frontend/discourse/app/instance-initializers/subscribe-user-notifications.js:44
+app	subscription	this.messageBus.subscribe(`/user-drafts/${this.currentUser.id}`)	frontend/discourse/app/instance-initializers/subscribe-user-notifications.js:50
+app	subscription	this.messageBus.subscribe(`/do-not-disturb/${this.currentUser.id}`)	frontend/discourse/app/instance-initializers/subscribe-user-notifications.js:55
+app	subscription	this.messageBus.subscribe(`/user-status`)	frontend/discourse/app/instance-initializers/subscribe-user-notifications.js:61
+app	subscription	this.messageBus.subscribe("/categories")	frontend/discourse/app/instance-initializers/subscribe-user-notifications.js:67
+app	subscription	this.messageBus.subscribe("/client_settings")	frontend/discourse/app/instance-initializers/subscribe-user-notifications.js:69
+app	subscription	this.messageBus.subscribe(alertChannel(this.currentUser))	frontend/discourse/app/instance-initializers/subscribe-user-notifications.js:76
+app	persistence	user.save(["composition_mode"])	frontend/discourse/app/lib/composer/composition-mode.js:7
+app	store	this.store.createRecord("post")	frontend/discourse/app/lib/fabricators.js:34
+app	store	this.store.createRecord("tag")	frontend/discourse/app/lib/fabricators.js:41
+app	store	this.store.createRecord("topic")	frontend/discourse/app/lib/fabricators.js:52
+app	store	this.store.createRecord("category")	frontend/discourse/app/lib/fabricators.js:69
+app	store	this.store.createRecord("bookmark")	frontend/discourse/app/lib/fabricators.js:94
+app	store	this.store.createRecord("group")	frontend/discourse/app/lib/fabricators.js:100
+app	store	this.store.createRecord("web-hook")	frontend/discourse/app/lib/fabricators.js:106
+app	store	store.createRecord("topic")	frontend/discourse/app/lib/nested-topic-model.js:127
+app	store	store.createRecord("post")	frontend/discourse/app/lib/nested-topic-model.js:151
+app	preload	PreloadStore.store(key)	frontend/discourse/app/lib/preload-store.js:84
+app	preload	PreloadStore.get(key)	frontend/discourse/app/lib/preload-store.js:88
+app	store	store.createRecord("post")	frontend/discourse/app/lib/process-node.js:28
+app	preload	PreloadStore.get("visiblePlugins")	frontend/discourse/app/lib/sidebar/admin-sidebar.js:298
+app	preload	PreloadStore.get("visiblePlugins")	frontend/discourse/app/lib/sidebar/admin-sidebar.js:375
+app	preload	PreloadStore.get("activatedThemes")	frontend/discourse/app/lib/source-identifier.js:62
+app	request	warpStore().request(bulkBookmarkOperation( bookmarks.map((b) => b.id!), operation ) as Parameters<WarpS)	frontend/discourse/app/models/bookmark.ts:171
+app	request	warpStore().request(togglePinBookmark(this.id!) as Parameters<WarpStore["request"]>[0])	frontend/discourse/app/models/bookmark.ts:318
+app	preload	PreloadStore.getAndRemove("categories_list")	frontend/discourse/app/models/category-list.ts:175
+app	persistence	post.save(props)	frontend/discourse/app/models/composer.ts:1332
+app	store	this.store.createRecord("post")	frontend/discourse/app/models/composer.ts:1387
+app	persistence	createdPost.save()	frontend/discourse/app/models/composer.ts:1451
+app	persistence	Draft.save(this.draftKey!)	frontend/discourse/app/models/composer.ts:1546
+app	store	this.store.createRecord("topic")	frontend/discourse/app/models/composer.ts:1690
+app	store	this.store.find("post")	frontend/discourse/app/models/composer.ts:1698
+app	store	this.store.find("post")	frontend/discourse/app/models/composer.ts:1748
+app	store	this.store.createRecord("post")	frontend/discourse/app/models/post-stream.ts:883
+app	store	this.store.createRecord("post")	frontend/discourse/app/models/post-stream.ts:891
+app	store	this.store.createRecord("post")	frontend/discourse/app/models/post-stream.ts:904
+app	store	this.store.createRecord("post")	frontend/discourse/app/models/post-stream.ts:986
+app	store	this.store.createRecord("post")	frontend/discourse/app/models/post-stream.ts:1021
+app	store	this.store.createRecord("post")	frontend/discourse/app/models/post-stream.ts:1304
+app	store	this.store.createRecord("post")	frontend/discourse/app/models/post-stream.ts:1391
+app	store	this.store.createRecord("post")	frontend/discourse/app/models/post-stream.ts:1462
+app	store	this.store.createRecord("post")	frontend/discourse/app/models/post-stream.ts:1600
+app	store	this.store.createRecord("user")	frontend/discourse/app/models/post-stream.ts:1616
+app	store	this.store.destroyRecord(this.__type)	frontend/discourse/app/models/rest.ts:231
+app	preload	PreloadStore.get("site")	frontend/discourse/app/models/site.ts:317
+app	preload	PreloadStore.get("isReadOnly")	frontend/discourse/app/models/site.ts:318
+app	preload	PreloadStore.get("isStaffWritesOnly")	frontend/discourse/app/models/site.ts:319
+app	store	store.createRecord("site")	frontend/discourse/app/models/site.ts:320
+app	store	result.store.createRecord("category")	frontend/discourse/app/models/site.ts:337
+app	store	this.store.createRecord("category")	frontend/discourse/app/models/site.ts:604
+app	store	this.store.createRecord("tag")	frontend/discourse/app/models/site.ts:614
+app	request	store .request(updateTopicNotificationLevel(id!, level) as Parameters< WarpStore["request"] >[0])	frontend/discourse/app/models/topic-details.ts:274
+app	request	store.request(removeAllowedTopicGroup( this.#effectiveTopicId()!, group.name ) as Parameters<Warp)	frontend/discourse/app/models/topic-details.ts:290
+app	request	store.request(removeAllowedTopicUser(this.#effectiveTopicId()!, username) as Parameters< WarpStore["request"] )	frontend/discourse/app/models/topic-details.ts:304
+app	store	store.createRecord("topic")	frontend/discourse/app/models/topic-list.ts:217
+app	subscription	this.messageBus.subscribe("/latest")	frontend/discourse/app/models/topic-tracking-state.ts:272
+app	subscription	this.messageBus.subscribe("/new")	frontend/discourse/app/models/topic-tracking-state.ts:279
+app	subscription	this.messageBus.subscribe(`/unread`)	frontend/discourse/app/models/topic-tracking-state.ts:285
+app	subscription	this.messageBus.subscribe(`/unread/${this.currentUser.id}`)	frontend/discourse/app/models/topic-tracking-state.ts:291
+app	subscription	this.messageBus.subscribe("/delete")	frontend/discourse/app/models/topic-tracking-state.ts:298
+app	subscription	this.messageBus.subscribe("/recover")	frontend/discourse/app/models/topic-tracking-state.ts:304
+app	subscription	this.messageBus.subscribe("/destroy")	frontend/discourse/app/models/topic-tracking-state.ts:310
+app	preload	PreloadStore.getAndRemove("topicTrackingStates").then((data) => tracking.loadStates(data as TopicTrackingStateRow[] | null))	frontend/discourse/app/models/topic-tracking-state.ts:1287
+app	preload	PreloadStore.getAndRemove("topicTrackingStates")	frontend/discourse/app/models/topic-tracking-state.ts:1287
+app	preload	PreloadStore.getAndRemove("topicTrackingStateMeta").then((meta) => tracking.establishChannels(meta as TopicTrackingChannelCursors | null))	frontend/discourse/app/models/topic-tracking-state.ts:1291
+app	preload	PreloadStore.getAndRemove("topicTrackingStateMeta")	frontend/discourse/app/models/topic-tracking-state.ts:1291
+app	preload	PreloadStore.getAndRemove(`topic_${topic.id}`, () => ajax(jsonUrl, { data }) ).then(async (json: TopicResponse) => { if (isNestedTopicResponse(json)) { topic.set("is_nested_view",)	frontend/discourse/app/models/topic.ts:369
+app	preload	PreloadStore.getAndRemove(`topic_${topic.id}`)	frontend/discourse/app/models/topic.ts:369
+app	store	this.store.createRecord("topicDetails")	frontend/discourse/app/models/topic.ts:759
+app	store	this.store.createRecord("topicDetails")	frontend/discourse/app/models/topic.ts:811
+app	store	this.store.createRecord("postStream")	frontend/discourse/app/models/topic.ts:973
+app	store	this.store.createRecord("published-page")	frontend/discourse/app/models/topic.ts:1398
+app	request	store.request(toggleFavoriteUserBadge(this.id) as Parameters<WarpStore["request"]>[0])	frontend/discourse/app/models/user-badge.ts:238
+app	preload	PreloadStore.get("currentUser")	frontend/discourse/app/models/user.ts:716
+app	store	store.createRecord("user")	frontend/discourse/app/models/user.ts:753
+app	preload	PreloadStore.getAndRemove(`user_${user.get("username")}`, () => { if (options && options.e((json: UserDetailsResponse) => { if (!isEmpty(json.user.stats)) { json.user.stats = User.gr)	frontend/discourse/app/models/user.ts:1796
+app	preload	PreloadStore.getAndRemove(`user_${user.get("username")}`)	frontend/discourse/app/models/user.ts:1796
+app	store	store.createRecord("topic")	frontend/discourse/app/models/user.ts:2020
+app	preload	PreloadStore.get("accountCreated")	frontend/discourse/app/routes/account-created.js:11
+app	preload	PreloadStore.get("badges")	frontend/discourse/app/routes/badges/index.js:8
+app	preload	PreloadStore.getAndRemove("badges").then((json) => Badge.createFromJson(json))	frontend/discourse/app/routes/badges/index.js:9
+app	preload	PreloadStore.getAndRemove("badges")	frontend/discourse/app/routes/badges/index.js:9
+app	preload	PreloadStore.get("badge")	frontend/discourse/app/routes/badges/show.js:19
+app	preload	PreloadStore.getAndRemove("badge").then((json) => Badge.createFromJson(json))	frontend/discourse/app/routes/badges/show.js:20
+app	preload	PreloadStore.getAndRemove("badge")	frontend/discourse/app/routes/badges/show.js:20
+app	preload	PreloadStore.getAndRemove("topic_list")	frontend/discourse/app/routes/build-category-route.js:66
+app	store	this.store.findFiltered("topicList")	frontend/discourse/app/routes/build-group-messages-route.js:20
+app	store	this.store.findFiltered("topicList")	frontend/discourse/app/routes/build-private-messages-group-route.js:49
+app	store	this.store.findFiltered("topicList")	frontend/discourse/app/routes/build-private-messages-route.js:39
+app	store	store.findFiltered("topicList")	frontend/discourse/app/routes/build-topic-route.js:60
+app	preload	PreloadStore.remove("topic_list")	frontend/discourse/app/routes/discovery/categories.js:43
+app	preload	PreloadStore.getAndRemove("categories_list")	frontend/discourse/app/routes/discovery/categories.js:124
+app	preload	PreloadStore.getAndRemove("topic_list")	frontend/discourse/app/routes/discovery/categories.js:125
+app	store	this.store.findFiltered("topicList")	frontend/discourse/app/routes/discovery/filter.js:17
+app	preload	PreloadStore.getAndRemove("search", () => { if (isValidSearchTerm(params.q, this.siteSetti(async (results) => { const model = (results && (await translateResults(results))) || {}; setT)	frontend/discourse/app/routes/full-page-search.js:58
+app	preload	PreloadStore.getAndRemove("search")	frontend/discourse/app/routes/full-page-search.js:58
+app	store	this.store.find("group")	frontend/discourse/app/routes/group.js:9
+app	store	this.store.findFiltered("topicList")	frontend/discourse/app/routes/group/activity/topics.js:10
+app	store	this.store.findAll("group")	frontend/discourse/app/routes/groups/index.js:18
+app	preload	PreloadStore.get("invite_info")	frontend/discourse/app/routes/invites/show.js:16
+app	preload	PreloadStore.getAndRemove("invite_info").then((json) => deepMerge(params, json))	frontend/discourse/app/routes/invites/show.js:17
+app	preload	PreloadStore.getAndRemove("invite_info")	frontend/discourse/app/routes/invites/show.js:17
+app	preload	PreloadStore.get("password_reset")	frontend/discourse/app/routes/password-reset.js:14
+app	preload	PreloadStore.getAndRemove("password_reset").then((json) => deepMerge(params, json))	frontend/discourse/app/routes/password-reset.js:15
+app	preload	PreloadStore.getAndRemove("password_reset")	frontend/discourse/app/routes/password-reset.js:15
+app	store	this.store.find("post")	frontend/discourse/app/routes/post.js:8
+app	store	this.store.findAll("reviewable")	frontend/discourse/app/routes/review/index.js:25
+app	subscription	this.messageBus.subscribe(this._reviewableCountsChannel)	frontend/discourse/app/routes/review/index.js:76
+app	store	this.store.find("reviewable-settings")	frontend/discourse/app/routes/review/settings.js:5
+app	store	this.store.find("reviewable")	frontend/discourse/app/routes/review/show.js:8
+app	store	this.store.findAll("reviewable-topic")	frontend/discourse/app/routes/review/topics.js:5
+app	preload	PreloadStore.data.has("2fa_challenge_data")	frontend/discourse/app/routes/second-factor-auth.js:13
+app	preload	PreloadStore.getAndRemove("2fa_challenge_data")	frontend/discourse/app/routes/second-factor-auth.js:14
+app	store	this.store.findAll("tagGroup")	frontend/discourse/app/routes/tag-groups.js:6
+app	store	this.store.find("tagGroup")	frontend/discourse/app/routes/tag-groups/edit.js:5
+app	store	this.store.createRecord("tagGroup")	frontend/discourse/app/routes/tag-groups/new.js:15
+app	store	this.store.find("tag-settings")	frontend/discourse/app/routes/tag/edit.js:25
+app	store	this.store.createRecord("tag")	frontend/discourse/app/routes/tag/show.js:90
+app	store	this.store.createRecord("tag")	frontend/discourse/app/routes/tag/show.js:103
+app	store	this.store.find("tagNotification")	frontend/discourse/app/routes/tag/show.js:113
+app	preload	PreloadStore.getAndRemove("topic_list")	frontend/discourse/app/routes/tag/show.js:163
+app	store	this.store.findAll("tag")	frontend/discourse/app/routes/tags/index.js:14
+app	store	this.store.createRecord("topic")	frontend/discourse/app/routes/topic.js:331
+app	preload	PreloadStore.get(`nested_topic_${topic.id}`)	frontend/discourse/app/routes/topic/from-params.js:80
+app	preload	PreloadStore.getAndRemove(`nested_topic_${topic.id}`)	frontend/discourse/app/routes/topic/from-params.js:386
+app	preload	PreloadStore.getAndRemove(`nested_topic_${topic.id}`)	frontend/discourse/app/routes/topic/from-params.js:396
+app	store	this.store.findAll("pending-post")	frontend/discourse/app/routes/user-activity/pending.js:14
+app	preload	PreloadStore.data.has("user_api_key_device_activation")	frontend/discourse/app/routes/user-api-key-activate.js:11
+app	preload	PreloadStore.getAndRemove("user_api_key_device_activation")	frontend/discourse/app/routes/user-api-key-activate.js:12
+app	preload	PreloadStore.data.has("user_api_key_authorization")	frontend/discourse/app/routes/user-api-key-new.js:20
+app	preload	PreloadStore.getAndRemove("user_api_key_authorization")	frontend/discourse/app/routes/user-api-key-new.js:21
+app	preload	PreloadStore.data.has("user_api_key_otp")	frontend/discourse/app/routes/user-api-key-otp.js:14
+app	preload	PreloadStore.getAndRemove("user_api_key_otp")	frontend/discourse/app/routes/user-api-key-otp.js:15
+app	preload	PreloadStore.data.has("user_api_key_result")	frontend/discourse/app/routes/user-api-key-result.js:6
+app	preload	PreloadStore.getAndRemove("user_api_key_result")	frontend/discourse/app/routes/user-api-key-result.js:7
+app	store	this.store.find("notification")	frontend/discourse/app/routes/user-notifications.js:22
+app	store	this.store.findFiltered("topicList")	frontend/discourse/app/routes/user-private-messages/tags/show.js:20
+app	subscription	this.messageBus.subscribe(`/u/${user.username_lower}`)	frontend/discourse/app/routes/user.js:68
+app	subscription	this.messageBus.subscribe(`/u/${user.username_lower}/counters`)	frontend/discourse/app/routes/user.js:69
+app	store	store.createRecord("composer")	frontend/discourse/app/services/composer.js:93
+app	store	this.store.find("post")	frontend/discourse/app/services/composer.js:1197
+app	persistence	this.save(false)	frontend/discourse/app/services/composer.js:1206
+app	persistence	this.save(true)	frontend/discourse/app/services/composer.js:1447
+app	persistence	this.save(true)	frontend/discourse/app/services/composer.js:1461
+app	persistence	this.save(true)	frontend/discourse/app/services/composer.js:1467
+app	persistence	composer .save({ imageSizes, editReason: this.editReason })	frontend/discourse/app/services/composer.js:1505
+app	store	this.store.findAll("listTag")	frontend/discourse/app/services/composer.js:1855
+app	store	this.store.createRecord("composer")	frontend/discourse/app/services/composer.js:2109
+app	store	controller.store.createRecord("topic")	frontend/discourse/app/services/keyboard-shortcuts.js:486
+app	subscription	this.messageBus.subscribe("/logs_error_rate_exceeded")	frontend/discourse/app/services/logs-notice.js:37
+app	subscription	this.messageBus.subscribe(this.userChannel())	frontend/discourse/app/services/pm-topic-tracking-state.js:63
+app	subscription	this.messageBus.subscribe(this.groupChannel(group.id))	frontend/discourse/app/services/pm-topic-tracking-state.js:66
+app	subscription	this.presenceService.messageBus.subscribe(`/presence${this.name}`)	frontend/discourse/app/services/presence.js:189
+app	preload	PreloadStore.get("siteSettings")	frontend/discourse/app/services/site-settings.js:87
+app	preload	PreloadStore.get("themeSiteSettingOverrides")	frontend/discourse/app/services/site-settings.js:88
+app	preload	PreloadStore.get("currentUser")	frontend/discourse/app/services/site-settings.js:89
+app	preload	PreloadStore.get("upcomingChanges")	frontend/discourse/app/services/site-settings.js:90
+app	persistence	adapter.destroyRecord(this)	frontend/discourse/app/services/store.ts:534
+app	persistence	this.currentUser.save(["seen_popups"])	frontend/discourse/app/services/user-tips.js:107
+app	persistence	this.currentUser.save(["skip_new_user_tips"])	frontend/discourse/app/services/user-tips.js:119
+app	preload	PreloadStore.get("visiblePlugins")	frontend/discourse/app/static/command-center/providers/admin-nav-index.js:119
+app	preload	PreloadStore.get("visiblePlugins")	frontend/discourse/app/static/command-center/providers/admin-nav-index.js:253
+app	persistence	this.step.save()	frontend/discourse/app/static/wizard/components/wizard-step.gjs:46
+app	persistence	ctx.save()	frontend/discourse/app/static/wizard/lib/preview.js:130
+boards	subscription	this.messageBus.subscribe(channel)	plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:129
+boards	preload	PreloadStore.get("boards:visibility")	plugins/boards/assets/javascripts/discourse/initializers/add-boards-to-community-section.js:28
+chat	store	this.store.createRecord("user")	plugins/chat/assets/javascripts/discourse/components/chat-composer.gjs:679
+chat	subscription	this.messageBus.subscribe(`/chat/${channel.id}`)	plugins/chat/assets/javascripts/discourse/components/chat-pinned-messages-list.gjs:34
+chat	subscription	this.messageBus.subscribe(`/chat/${channel.id}`)	plugins/chat/assets/javascripts/discourse/components/chat-thread-list.gjs:20
+chat	persistence	this.currentUser.save()	plugins/chat/assets/javascripts/discourse/components/chat-thread-title-prompt.js:80
+chat	subscription	this.messageBus.subscribe(key)	plugins/chat/assets/javascripts/discourse/components/chat/pinned-message-bar.gjs:33
+chat	subscription	this.messageBus.subscribe(`/chat/${channel.id}`)	plugins/chat/assets/javascripts/discourse/components/user-threads/index.gjs:64
+chat	subscription	this.messageBus.subscribe(this.messageBusChannel)	plugins/chat/assets/javascripts/discourse/lib/chat-channel-subscription-manager.js:25
+chat	subscription	this.messageBus.subscribe(this.messageBusChannel)	plugins/chat/assets/javascripts/discourse/lib/chat-channel-thread-subscription-manager.js:21
+chat	persistence	this.currentUser.save([fieldName])	plugins/chat/assets/javascripts/discourse/services/chat-channel-list-preferences.js:206
+chat	subscription	this.messageBus.subscribe(this.messageBusChannel)	plugins/chat/assets/javascripts/discourse/services/chat-notification-manager.js:41
+chat	subscription	this.messageBus.subscribe("/chat/channel-archive-status")	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:89
+chat	subscription	this.messageBus.subscribe(`/chat/${channel.id}/new-mentions`)	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:107
+chat	subscription	this.messageBus.subscribe(`/chat/${channel.id}/kick`)	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:115
+chat	subscription	this.messageBus.subscribe(`/chat/${channel.id}/new-messages`)	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:175
+chat	subscription	this.messageBus.subscribe(`/chat/user-tracking-state/${this.currentUser.id}`)	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:323
+chat	subscription	this.messageBus.subscribe(`/chat/bulk-user-tracking-state/${this.currentUser.id}`)	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:328
+chat	subscription	this.messageBus.subscribe(`/chat/user-has-threads/${this.currentUser.id}`)	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:356
+chat	subscription	this.messageBus.subscribe(`/chat/user-channel-mute/${this.currentUser.id}`)	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:379
+chat	subscription	this.messageBus.subscribe("/chat/new-channel")	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:485
+chat	subscription	this.messageBus.subscribe("/chat/channel-metadata")	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:526
+chat	subscription	this.messageBus.subscribe("/chat/channel-edits")	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:534
+chat	subscription	this.messageBus.subscribe("/chat/channel-status")	plugins/chat/assets/javascripts/discourse/services/chat-subscriptions-manager.js:542
+chat	persistence	this.args.model .save(CHAT_ATTRS)	plugins/chat/assets/javascripts/discourse/templates/preferences/chat.gjs:96
+discourse-adplugin	subscription	messageBus.subscribe(houseAdsChannel)	plugins/discourse-adplugin/assets/javascripts/discourse/initializers/initialize-ad-plugin.gjs:20
+discourse-adplugin	subscription	messageBus.subscribe("/site/dfp-category-settings/changed")	plugins/discourse-adplugin/assets/javascripts/discourse/initializers/initialize-ad-plugin.gjs:25
+discourse-ai	store	this.store.createRecord("ai-embedding")	plugins/discourse-ai/assets/javascripts/discourse/admin/models/ai-embedding.js:40
+discourse-ai	store	this.store.createRecord("ai-tool")	plugins/discourse-ai/assets/javascripts/discourse/admin/models/ai-tool.js:49
+discourse-ai	store	this.store.find("post")	plugins/discourse-ai/assets/javascripts/discourse/components/ai-bot-docked-composer.gjs:561
+discourse-ai	persistence	this.args.model.save(this.normalizeData(data))	plugins/discourse-ai/assets/javascripts/discourse/components/ai-mcp-server-editor-form.gjs:231
+discourse-ai	persistence	this.args.model.destroyRecord()	plugins/discourse-ai/assets/javascripts/discourse/components/ai-mcp-server-editor-form.gjs:325
+discourse-ai	subscription	this.messageBus.subscribe(this._progressChannel)	plugins/discourse-ai/assets/javascripts/discourse/components/ai-post-helper-menu.gjs:140
+discourse-ai	persistence	this.args.data.post.save({ raw: newRaw })	plugins/discourse-ai/assets/javascripts/discourse/components/ai-post-helper-menu.gjs:258
+discourse-ai	subscription	this.messageBus.subscribe("/discourse-ai/discoveries")	plugins/discourse-ai/assets/javascripts/discourse/components/ai-search-discoveries.gjs:221
+discourse-ai	persistence	this.args.model.save(dataToSave)	plugins/discourse-ai/assets/javascripts/discourse/components/ai-secret-editor-form.gjs:53
+discourse-ai	persistence	this.args.model .destroyRecord()	plugins/discourse-ai/assets/javascripts/discourse/components/ai-secret-editor-form.gjs:79
+discourse-ai	persistence	this.args.model.save(changes)	plugins/discourse-ai/assets/javascripts/discourse/components/ai-tool-editor-form.gjs:195
+discourse-ai	persistence	this.args.model.destroyRecord()	plugins/discourse-ai/assets/javascripts/discourse/components/ai-tool-editor-form.gjs:235
+discourse-ai	store	this.store.createRecord("ai-tool")	plugins/discourse-ai/assets/javascripts/discourse/components/ai-tool-editor.gjs:21
+discourse-ai	subscription	this.messageBus.subscribe(channel)	plugins/discourse-ai/assets/javascripts/discourse/components/chat-channel-summary-panel.gjs:269
+discourse-ai	subscription	this.messageBus.subscribe(channel)	plugins/discourse-ai/assets/javascripts/discourse/components/chat-channel-summary-panel.gjs:271
+discourse-ai	subscription	this.messageBus.subscribe("/discourse-ai/discoveries")	plugins/discourse-ai/assets/javascripts/discourse/components/legacy-ai-search-discoveries.gjs:126
+discourse-ai	subscription	this.messageBus.subscribe(channel)	plugins/discourse-ai/assets/javascripts/discourse/components/modal/ai-summary-modal.gjs:86
+discourse-ai	subscription	this.messageBus.subscribe(this._progressChannel)	plugins/discourse-ai/assets/javascripts/discourse/components/modal/diff-modal.gjs:95
+discourse-ai	persistence	this.postImageCaptionEditor.save(context)	plugins/discourse-ai/assets/javascripts/discourse/components/modal/image-descriptions.gjs:110
+discourse-ai	subscription	this.messageBus.subscribe(`/discourse-ai/rag/${this.args.upload.id}`)	plugins/discourse-ai/assets/javascripts/discourse/components/rag-upload-progress.gjs:49
+discourse-ai	subscription	this.messageBus.subscribe(`discourse-ai/ai-bot/topic/${this.model.id}`)	plugins/discourse-ai/assets/javascripts/discourse/initializers/ai-bot-replies.js:172
+discourse-ai	store	this.store.createRecord("topic")	plugins/discourse-ai/assets/javascripts/discourse/initializers/related-topics.gjs:52
+discourse-ai	subscription	this.messageBus.subscribe(this.#channel)	plugins/discourse-ai/assets/javascripts/discourse/lib/ai-search-cited-topics.js:30
+discourse-ai	subscription	this.messageBus.subscribe(TITLE_CHANNEL)	plugins/discourse-ai/assets/javascripts/discourse/services/ai-conversations-sidebar-manager.js:320
+discourse-ai	subscription	this.messageBus.subscribe("/discourse-ai/discoveries")	plugins/discourse-ai/assets/javascripts/discourse/services/ai-search-session.js:225
+discourse-ai	persistence	this.currentUser.save(["ai_search_discoveries"])	plugins/discourse-ai/assets/javascripts/discourse/services/legacy-discobot-discoveries.js:70
+discourse-assign	subscription	this.messageBus.subscribe("/staff/topic-assignment")	plugins/discourse-assign/assets/javascripts/discourse/initializers/extend-for-assigns.js:429
+discourse-assign	store	this.store.findFiltered("topicList")	plugins/discourse-assign/assets/javascripts/discourse/routes/group/assigned/show.js:38
+discourse-assign	store	this.store.findFiltered("topicList")	plugins/discourse-assign/assets/javascripts/discourse/routes/user-activity/assigned.js:31
+discourse-cakeday	store	this.store.find(storeName)	plugins/discourse-cakeday/assets/javascripts/discourse/routes/build-cakeday-route.js:11
+discourse-data-explorer	request	this.warpStore.request({ url: related })	plugins/discourse-data-explorer/assets/javascripts/discourse/components/query-groups.gjs:28
+discourse-data-explorer	persistence	this.model.save()	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/edit.js:397
+discourse-data-explorer	store	this.store.find("query")	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/edit.js:472
+discourse-data-explorer	store	this.store.destroyRecord("query")	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/edit.js:498
+discourse-data-explorer	persistence	this.model.save()	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/edit.js:513
+discourse-data-explorer	persistence	this.save()	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/edit.js:553
+discourse-data-explorer	store	this.store.createRecord("query")	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/edit.js:636
+discourse-data-explorer	persistence	record.save()	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/edit.js:637
+discourse-data-explorer	store	this.store.createRecord("query")	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/index.js:246
+discourse-data-explorer	persistence	record.save()	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/index.js:247
+discourse-data-explorer	request	this.warpStore.request(findQueries(this.fetchParams))	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/index.js:277
+discourse-data-explorer	persistence	this.store .createRecord("query", { name: name.trim(), description: ()	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/new.js:166
+discourse-data-explorer	persistence	this.store .createRecord("query", { name: name.trim(), description: ()	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/new.js:286
+discourse-data-explorer	store	this.store.createRecord("bookmark")	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/group/reports/show.js:102
+discourse-data-explorer	store	this.store.createRecord("bookmark")	plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/group/reports/show.js:111
+discourse-data-explorer	subscription	messageBus.subscribe(channel)	plugins/discourse-data-explorer/assets/javascripts/discourse/lib/ai-generation.js:38
+discourse-data-explorer	store	this.store.createRecord("query")	plugins/discourse-data-explorer/assets/javascripts/discourse/routes/admin-plugins/show/explorer/edit.js:39
+discourse-data-explorer	request	this.warpStore.request(findQueries({ ...controller.fetchParams, tags: transition.to.queryParams.tags?.split()	plugins/discourse-data-explorer/assets/javascripts/discourse/routes/admin-plugins/show/explorer/index.js:23
+discourse-events	subscription	this.messageBus.subscribe(path)	plugins/discourse-events/assets/javascripts/discourse/components/discourse-post-event/index.gjs:103
+discourse-events	store	this.store.find("post")	plugins/discourse-events/assets/javascripts/discourse/components/discourse-post-event/more-menu.gjs:171
+discourse-events	persistence	post.save(props)	plugins/discourse-events/assets/javascripts/discourse/components/discourse-post-event/more-menu.gjs:191
+discourse-events	store	this.store.find("post")	plugins/discourse-events/assets/javascripts/discourse/components/discourse-post-event/more-menu.gjs:242
+discourse-events	persistence	post.save(props)	plugins/discourse-events/assets/javascripts/discourse/components/discourse-post-event/more-menu.gjs:263
+discourse-events	subscription	this.messageBus.subscribe(this.messageBusChannel)	plugins/discourse-events/assets/javascripts/discourse/components/livestream/embeddable-chat-channel.gjs:36
+discourse-events	store	this.store.find("post")	plugins/discourse-events/assets/javascripts/discourse/components/modal/post-event-recording.gjs:45
+discourse-events	persistence	user.save(["event_reminder_preference"])	plugins/discourse-events/assets/javascripts/discourse/connectors/calendar-preferences/discourse-events-preferences.gjs:29
+discourse-events	subscription	this.messageBus.subscribe(this.messageBusChannel)	plugins/discourse-events/assets/javascripts/discourse/lib/livestream-rsvp.js:21
+discourse-events	persistence	post.save({ raw, cooked: cooked.string, edit_reason: editReason, })	plugins/discourse-events/assets/javascripts/discourse/lib/save-post-raw.js:6
+discourse-events	store	store.find("post")	plugins/discourse-events/assets/javascripts/discourse/lib/show-post-event-editor.js:13
+discourse-events	store	store.find("post")	plugins/discourse-events/assets/javascripts/discourse/lib/show-post-event-editor.js:22
+discourse-events	store	this.store.createRecord("topic")	plugins/discourse-events/assets/javascripts/discourse/routes/topic-zoom.js:18
+discourse-gamification	subscription	this.messageBus.subscribe("/recalculate_scores")	plugins/discourse-gamification/assets/javascripts/discourse/components/modal/recalculate-scores-form.gjs:41
+discourse-policy	persistence	this.args.model.post.save({ raw: newRaw, cooked: cooked.toString(), edit_reason: i18n("discourse_poli)	plugins/discourse-policy/assets/javascripts/discourse/components/modal/policy-builder.gjs:106
+discourse-rewind	persistence	this.model .save(REWIND_ATTRS)	plugins/discourse-rewind/assets/javascripts/discourse/controllers/preferences/rewind.js:20
+discourse-subscriptions	persistence	subscription.save()	plugins/discourse-subscriptions/assets/javascripts/discourse/controllers/subscribe/show.js:85
+discourse-user-notes	store	this.store.createRecord("user-note")	plugins/discourse-user-notes/assets/javascripts/discourse/components/modal/user-notes.gjs:39
+discourse-user-notes	persistence	note.save(args)	plugins/discourse-user-notes/assets/javascripts/discourse/components/modal/user-notes.gjs:51
+discourse-user-notes	persistence	note .destroyRecord()	plugins/discourse-user-notes/assets/javascripts/discourse/components/modal/user-notes.gjs:65
+discourse-user-notes	store	store.find("user-note")	plugins/discourse-user-notes/assets/javascripts/discourse/lib/user-notes.js:7
+discourse-workflows	subscription	this.messageBus.subscribe(this.channel)	plugins/discourse-workflows/assets/javascripts/discourse/components/workflows-form.gjs:194
+discourse-workflows	subscription	messageBus.subscribe(channel)	plugins/discourse-workflows/assets/javascripts/discourse/initializers/post-button-workflows.gjs:173
+discourse-workflows	subscription	messageBus.subscribe(channel)	plugins/discourse-workflows/assets/javascripts/discourse/initializers/workflows-user-modal.js:45
+documentation	subscription	this.messageBus.subscribe("/categories")	plugins/documentation/assets/javascripts/discourse/services/doc-category-sidebar.js:29
+live	subscription	this.messageBus.subscribe(this.#ringChannel)	plugins/live/assets/javascripts/discourse/app/services/live-calls.js:42
+live	subscription	this.messageBus.subscribe(signalChannel(roomId))	plugins/live/assets/javascripts/discourse/app/services/live-rooms.js:173
+live	subscription	this.messageBus.subscribe("/live/rooms/index")	plugins/live/assets/javascripts/discourse/app/services/live-rooms.js:536
+live	subscription	this.messageBus.subscribe(channel)	plugins/live/assets/javascripts/discourse/app/services/live-rooms.js:565
+live	persistence	Draft.save(key)	plugins/live/assets/javascripts/discourse/app/services/live-webrtc.js:418
+live	persistence	room.save()	plugins/live/assets/javascripts/discourse/components/live-room-form.gjs:122
+live	subscription	this.#messageBus.subscribe(`${this.#roomPath}/chat`)	plugins/live/assets/javascripts/discourse/lib/live/chat-panel-state-sync.js:43
+live	request	locks.request(`${STORAGE_DIRECTORY}:${namespace}`)	plugins/live/assets/javascripts/discourse/lib/live/file-receive-sink.js:22
+poll	subscription	this.messageBus.subscribe(`/polls/${this.model.id}`)	plugins/poll/assets/javascripts/discourse/initializers/extend-for-poll.gjs:74
+styleguide	store	store.createRecord("category")	plugins/styleguide/assets/javascripts/discourse/lib/dummy-data.js:36
+styleguide	store	store.createRecord("user")	plugins/styleguide/assets/javascripts/discourse/lib/dummy-data.js:79
+styleguide	store	store.createRecord("topic")	plugins/styleguide/assets/javascripts/discourse/lib/dummy-data.js:90
+styleguide	store	store.createRecord("post")	plugins/styleguide/assets/javascripts/discourse/lib/dummy-data.js:369
+styleguide	store	store.createRecord("topic")	plugins/styleguide/assets/javascripts/discourse/lib/dummy-data.js:373
+concord	persistence	this.privacy.save(data)	themes/concord/javascripts/discourse/components/modal/channel-privacy.gjs:136
+concord	persistence	this.args.model.save(name.trim())	themes/concord/javascripts/discourse/components/modal/rename.gjs:18

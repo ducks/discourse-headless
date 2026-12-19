@@ -1,6 +1,31 @@
 # frozen_string_literal: true
 
 RSpec.describe "message bus integration" do
+  it "preflights trusted global origins without granting anonymous access to private polls" do
+    global_setting :enable_cors, true
+    global_setting :cors_origin, "https://reader.example.org/"
+    SiteSetting.login_required = true
+    headers = {
+      "Origin" => "https://reader.example.org",
+      "Access-Control-Request-Method" => "POST",
+    }
+    options "/message-bus/client/poll", headers: headers
+    expect(response.status).to eq(200)
+    expect(response.headers["Access-Control-Allow-Origin"]).to eq(headers["Origin"])
+    expect(response.headers["Access-Control-Allow-Credentials"]).to eq("true")
+    expect(response.headers["Access-Control-Allow-Headers"]).to include(
+      "User-Api-Key",
+      "Dont-Chunk",
+    )
+    post "/message-bus/client/poll?dlp=t", headers: headers
+    expect(response.status).to eq(403)
+    expect(response.headers["Access-Control-Allow-Origin"]).to eq(headers["Origin"])
+    sign_in(Fabricate(:user))
+    post "/message-bus/client/poll?dlp=t", headers: headers
+    expect(response.status).to eq(200)
+    expect(response.headers["Access-Control-Allow-Origin"]).to eq(headers["Origin"])
+  end
+
   it "allows anonymous requests to the messagebus" do
     post "/message-bus/poll"
     expect(response.status).to eq(200)

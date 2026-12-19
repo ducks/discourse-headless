@@ -26,21 +26,34 @@ def setup_message_bus_env(env)
 
   host = RailsMultisite::ConnectionManagement.host(env)
   RailsMultisite::ConnectionManagement.with_hostname(host, raise_on_missing: false) do
-    cors_origin = Discourse.base_url_no_prefix
-
-    if GlobalSetting.enable_cors && SiteSetting.cors_origins.present?
-      allowed_origins = SiteSetting.cors_origins_map
-      cors_origin = env["HTTP_ORIGIN"] if allowed_origins.include?(env["HTTP_ORIGIN"])
-    end
-
+    origin = env["HTTP_ORIGIN"]
+    allowed = origin && Discourse::Cors.origins&.include?(origin)
     extra_headers = {
-      "Access-Control-Allow-Origin" => cors_origin,
+      "Access-Control-Allow-Origin" => allowed ? origin : Discourse.base_url_no_prefix,
       "Access-Control-Allow-Methods" => "GET, POST",
       "Access-Control-Allow-Headers" =>
         "X-SILENCE-LOGGER, X-Shared-Session-Key, Dont-Chunk, Discourse-Present",
       "Access-Control-Max-Age" => "7200",
+      "Vary" => "Origin",
     }
+    if allowed
+      extra_headers["Access-Control-Allow-Credentials"] = "true"
+      extra_headers[
+        "Access-Control-Allow-Headers"
+      ] += ", Content-Type, User-Api-Key, User-Api-Client-Id, X-Requested-With, Discourse-Logged-In"
+      extra_headers["Access-Control-Expose-Headers"] = "Discourse-Logged-Out, Retry-After"
+    end
 
+    # Browsers preflight without the session cookie, even for a private site.
+    if env["REQUEST_METHOD"] == "OPTIONS"
+      env["__mb"] = {
+        extra_headers: extra_headers,
+        site_id: RailsMultisite::ConnectionManagement.current_db,
+      }
+      next
+    end
+
+    env["discourse.bus_headers"] = extra_headers
     user = nil
     begin
       user = CurrentUser.lookup_from_env(env)
@@ -55,7 +68,10 @@ def setup_message_bus_env(env)
 
     user_id = user&.id
 
-    raise Discourse::InvalidAccess if !user_id && SiteSetting.login_required
+    extra_headers["Discourse-Logged-Out"] = "1" if env[Auth::DefaultCurrentUserProvider::BAD_TOKEN]
+    if !user_id && (SiteSetting.login_required || env["HTTP_USER_API_KEY"].present?)
+      raise Discourse::InvalidAccess
+    end
 
     is_admin = user&.admin || false
 
@@ -75,8 +91,6 @@ def setup_message_bus_env(env)
       else
         [Group::AUTO_GROUPS[:anonymous_users]]
       end
-
-    extra_headers["Discourse-Logged-Out"] = "1" if env[Auth::DefaultCurrentUserProvider::BAD_TOKEN]
 
     if Rails.env.development?
       # Adding no-transform prevents the expressjs ember-cli proxy buffering/compressing the response
@@ -118,7 +132,7 @@ end
 
 MessageBus.on_middleware_error do |env, e|
   if Discourse::InvalidAccess === e
-    [403, {}, ["Invalid Access"]]
+    [403, env["discourse.bus_headers"] || {}, ["Invalid Access"]]
   elsif RateLimiter::LimitExceeded === e
     [429, { "Retry-After" => e.available_in.to_s }, [e.description]]
   end

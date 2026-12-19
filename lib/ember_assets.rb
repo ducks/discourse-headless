@@ -18,11 +18,15 @@ class EmberAssets < ActiveSupport::CurrentAttributes
   end
 
   def self.assets
+    return [] if GlobalSetting.headless
+
     raise_if_build_error!
     cache[:assets] ||= Dir.glob("**/*.{js,map,txt,css}", base: "#{dist_dir}/assets")
   end
 
   def self.script_chunks(exception: true)
+    return {} if GlobalSetting.headless
+
     raise_if_build_error! if exception
     return cache[:script_chunks] if cache[:script_chunks]
 
@@ -46,6 +50,8 @@ class EmberAssets < ActiveSupport::CurrentAttributes
 
   # Stable chunk names, as chunks import each other, to the content-hashed files on disk.
   def self.import_map
+    return {} if GlobalSetting.headless
+
     raise_if_build_error!
     cache[:import_map] ||= (
       read_manifest!(exception: true)&.dig("importMap") || {}

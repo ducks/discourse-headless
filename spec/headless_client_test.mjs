@@ -1,0 +1,104 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { test } from "node:test";
+import { createClient } from "../public/headless/client.js";
+
+test("client preserves failures and never replays uncertain writes", async (t) => {
+  let writes = 0;
+  const server = createServer((req, res) => {
+    const path = req.url.slice("/forum/".length);
+    if (path === "session/csrf.json") {
+      res.setHeader("Content-Type", "application/json");
+      return res.end('{"csrf":"test-token"}');
+    }
+    if (req.method === "POST") {
+      writes++;
+      if (req.headers["x-csrf-token"] !== "test-token")
+        return res.writeHead(403).end();
+    }
+    const [status, type, body, headers] = {
+      "empty.json": [200, "application/json", ""],
+      "guest.json": [404, "text/plain", ""],
+      "missing.json": [404, "text/html", "<p>Missing</p>"],
+      "expired.json": [
+        403,
+        "text/plain",
+        "BAD CSRF",
+        { "Discourse-Logged-Out": "1" },
+      ],
+      "moved.json": [302, "text/html", "", { Location: "/forum/empty.json" }],
+      "broken.json": [200, "application/json", "{"],
+      "invalid.json": [
+        200,
+        "application/json",
+        '{"success":false,"errors":{"name":["missing"]}}',
+      ],
+      "write.json": [
+        429,
+        "application/json",
+        '{"errors":["slow down"]}',
+        { "Retry-After": "10" },
+      ],
+    }[path];
+    res.writeHead(status, { "Content-Type": type, ...headers }).end(body);
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const { request } = createClient(
+    "http://127.0.0.1:" + server.address().port + "/forum"
+  );
+  assert.equal(await request("empty"), null);
+  for (const path of ["guest", "missing"])
+    await assert.rejects(request(path), { status: 404 });
+  await assert.rejects(request("expired"), { status: 403, loggedOut: true });
+  await assert.rejects(request("moved"), { redirected: true });
+  await assert.rejects(request("broken"), { message: "Invalid JSON" });
+  await assert.rejects(request("invalid"), { message: "missing" });
+  await assert.rejects(request("write", "POST", {}), {
+    status: 429,
+    retryAfter: "10",
+    message: "slow down",
+  });
+  assert.equal(writes, 1);
+  await assert.rejects(request("../elsewhere"), TypeError);
+  await assert.rejects(request("https://example.org/"), TypeError);
+});
+
+test("versioned resources use JSON:API paths, headers and error details", async (t) => {
+  const server = createServer((req, res) => {
+    res.setHeader("Content-Type", "application/vnd.api+json");
+    if (req.url.endsWith("/bad")) {
+      res.writeHead(400);
+      return res.end(
+        JSON.stringify({
+          errors: [{ title: "Bad request", detail: "Unknown sort field" }],
+        })
+      );
+    }
+    res.end(
+      JSON.stringify({
+        path: req.url,
+        accept: req.headers.accept,
+        version: req.headers["api-version"],
+      })
+    );
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const { request } = createClient(
+    "http://127.0.0.1:" + server.address().port + "/forum/"
+  );
+  assert.deepEqual(await request("api/topic-summaries?sort=-createdAt"), {
+    path: "/forum/api/topic-summaries?sort=-createdAt",
+    accept: "application/vnd.api+json",
+    version: "2026-08-31",
+  });
+  await assert.rejects(request("api/bad"), {
+    status: 400,
+    message: "Unknown sort field",
+  });
+  assert.deepEqual(await request("latest"), {
+    path: "/forum/latest.json",
+    accept: "application/json",
+  });
+});

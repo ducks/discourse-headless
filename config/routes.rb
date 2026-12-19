@@ -152,6 +152,7 @@ Discourse::Application.routes.draw do
       get "emoji"
     end
 
+    get "site/bootstrap" => "site#bootstrap", :defaults => { format: :json }
     get "site/basic-info" => "site#basic_info"
     get "site/statistics" => "site#statistics"
 
@@ -2172,6 +2173,7 @@ Discourse::Application.routes.draw do
     end
 
     namespace :api do
+      resources :topic_summaries, path: "topic-summaries", only: %i[index show]
       resources :groups, only: :show
     end
 
