@@ -2174,13 +2174,18 @@ Discourse::Application.routes.draw do
 
     namespace :api do
       resources :topic_summaries, path: "topic-summaries", only: %i[index show]
-      resources :discussions, only: :show do
+      resources :discussions, only: %i[show create] do
         member do
           get "posts" => "discussion_related_posts#index"
           get "relationships/posts" => "discussion_post_links#show"
         end
       end
-      resources :discussion_posts, path: "discussion-posts", only: :show
+      resources :discussion_posts, path: "discussion-posts", only: %i[show create] do
+        member do
+          post "like" => "discussion_posts#like"
+          delete "like" => "discussion_posts#unlike"
+        end
+      end
       resources :groups, only: :show
     end
 

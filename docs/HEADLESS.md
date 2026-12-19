@@ -62,7 +62,36 @@ Return `positions` from the subscription's initial load callback. Rails samples 
 
 The first page contains up to 20 visible regular posts ordered by post number. For the next page, apply the query string from `data.relationships.posts.links.next` to `/api/discussions/123/posts` to get full post resources. The relationship link itself returns identifiers. Continue with the collection's `links.next` until it is empty. Fetch a single post at `/api/discussion-posts/:id`.
 
-The discussion and post routes use the same listed topics as the feed. Hidden posts, deleted posts and whispers are excluded. The body is cooked HTML. Relay renders its text content. Replies and likes still use the existing write routes.
+The discussion and post routes use the same listed topics as the feed. Hidden posts, deleted posts and whispers are excluded. The body is cooked HTML. Relay renders its text content.
+
+### Versioned discussion writes
+
+Sign in before writing. The starter sends the API version, JSON:API media type for request bodies and a CSRF token for session writes. Use numeric category IDs, topic IDs and post numbers in attributes. The top-level resource ID in a response is a string.
+
+| Request | Input | Success |
+| --- | --- | --- |
+| POST /api/discussions | `title`, `categoryId`, `raw` | 201 with the discussion |
+| POST /api/discussion-posts | `topicId`, `raw`, optional `replyToPostNumber` | 201 with the post |
+| POST /api/discussion-posts/:id/like | No body | 204 |
+| DELETE /api/discussion-posts/:id/like | No body | 204 |
+
+Both creation routes accept `typingDurationMsecs`. Measure the elapsed time from the first edit so Discourse can apply its first-post checks. A post awaiting moderation returns 202 with `meta.action` set to `enqueued`. Wait for publication before linking to a resource. A validation failure returns 422 with an `errors` array.
+
+```js
+const result = await client.request("api/discussion-posts", "POST", {
+  data: {
+    type: "discussion-posts",
+    attributes: {
+      topicId: 123,
+      replyToPostNumber: 2,
+      raw: draft,
+      typingDurationMsecs: Math.round(performance.now() - firstEdit),
+    },
+  },
+});
+```
+
+For topic creation use `type: "discussions"`. Likes use the post ID, which can differ from its number within a topic. A successful like or unlike has no response body. Refresh the relevant card or discussion to read its updated count.
 
 ### Existing JSON routes
 
