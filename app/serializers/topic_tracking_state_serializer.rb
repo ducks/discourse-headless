@@ -17,7 +17,7 @@ class TopicTrackingStateSerializer < ApplicationSerializer
     self.class.channel_positions(scope.user)
   end
 
-  def self.channel_positions(user)
+  def self.channels_for(user)
     channels = [
       TopicTrackingState::LATEST_MESSAGE_BUS_CHANNEL,
       TopicTrackingState::RECOVER_MESSAGE_BUS_CHANNEL,
@@ -29,6 +29,10 @@ class TopicTrackingStateSerializer < ApplicationSerializer
       channels << TopicTrackingState::UNREAD_MESSAGE_BUS_CHANNEL <<
         TopicTrackingState.unread_channel_key(user.id)
     end
-    MessageBus.last_ids(*channels)
+    channels
+  end
+
+  def self.channel_positions(user)
+    MessageBus.last_ids(*channels_for(user))
   end
 end

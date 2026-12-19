@@ -4,11 +4,13 @@ class UserApiKeyScope < ActiveRecord::Base
   SCOPES = {
     read: [RouteMatcher.new(methods: :get)],
     write: [RouteMatcher.new(methods: %i[get post patch put delete])],
-    message_bus: [RouteMatcher.new(methods: :post, actions: "message_bus")],
+    message_bus: [
+      RouteMatcher.new(methods: :post, actions: %w[message_bus api/event_polls#create]),
+    ],
     push: [],
     one_time_password: [],
     notifications: [
-      RouteMatcher.new(methods: :post, actions: "message_bus"),
+      RouteMatcher.new(methods: :post, actions: %w[message_bus api/event_polls#create]),
       RouteMatcher.new(methods: :get, actions: "notifications#index"),
       RouteMatcher.new(methods: :get, actions: "notifications#totals"),
       RouteMatcher.new(methods: :put, actions: "notifications#mark_read"),

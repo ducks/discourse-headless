@@ -142,3 +142,62 @@ test("a versioned session keeps the viewer across sparse token reads and stops o
     ["GET", "/forum/api/sessions/current", "true", undefined],
   ]);
 });
+
+test(
+  "versioned polling uses session positions, CSRF and per-topic cursors",
+  { timeout: 5000 },
+  async (t) => {
+    const received = [];
+    const server = createServer(async (req, res) => {
+      res.setHeader("Content-Type", "application/vnd.api+json");
+      if (req.url === "/api/sessions/current") {
+        res.end(
+          JSON.stringify({
+            data: {
+              attributes: {
+                channelPositions: { "/latest": 3 },
+                csrfToken: "session-token",
+              },
+            },
+          })
+        );
+        return;
+      }
+      let body = "";
+      for await (const chunk of req) body += chunk;
+      received.push([
+        req.url,
+        req.headers["x-csrf-token"],
+        JSON.parse(body).data.attributes,
+      ]);
+      res.end(
+        JSON.stringify({
+          data: {
+            attributes: {
+              events: [
+                { channel: "/latest", messageId: 3, data: {} },
+                { channel: "/topic/2", messageId: 5, data: { postId: 12 } },
+              ],
+            },
+          },
+        })
+      );
+    });
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    t.after(() => server.close());
+    const client = createClient("http://127.0.0.1:" + server.address().port, {
+      versionedEvents: true,
+    });
+    const event = await new Promise((resolve, reject) => {
+      const stop = client.subscribe(() => ({ "/topic/2": 4 }), resolve, reject);
+      t.after(stop);
+    });
+    assert.equal(event.data.postId, 12);
+    assert.equal(received.length, 1);
+    const [[path, token, attributes]] = received;
+    assert.equal(path, "/api/event-polls");
+    assert.equal(token, "session-token");
+    assert.match(attributes.clientId, /^[a-f0-9]{32}$/);
+    assert.deepEqual(attributes.positions, { "/latest": 3, "/topic/2": 4 });
+  }
+);

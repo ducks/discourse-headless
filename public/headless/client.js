@@ -25,15 +25,22 @@ export class ForumError extends Error {
 
 export function createClient(
   root,
-  { key, clientId, versionedSession = false } = {}
+  {
+    key,
+    clientId,
+    versionedEvents = false,
+    versionedSession = versionedEvents,
+  } = {}
 ) {
+  if (versionedEvents && !versionedSession)
+    throw new TypeError("Versioned events require a versioned session");
   const base = new URL(root);
   if (!base.pathname.endsWith("/")) base.pathname += "/";
   const sessionPath = "api/sessions/current";
 
   let loggedIn = false;
 
-  async function request(path, method = "GET", data, signal) {
+  async function request(path, method = "GET", data, signal, eventToken) {
     const url = new URL(path, base);
     if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) {
       throw new TypeError("Invalid forum path");
@@ -50,6 +57,8 @@ export function createClient(
     if (key) {
       headers["User-Api-Key"] = key;
       if (clientId) headers["User-Api-Client-Id"] = clientId;
+    } else if (eventToken) {
+      headers["X-CSRF-Token"] = eventToken;
     } else if (!poll && !["GET", "HEAD"].includes(method)) {
       const token = await request(
         versionedSession
@@ -117,7 +126,8 @@ export function createClient(
       loggedIn = Boolean(result?.data?.currentUser);
     } else if (
       method === "DELETE" &&
-      url.pathname.startsWith(base.pathname + "session/")
+      (url.pathname.startsWith(base.pathname + "session/") ||
+        url.pathname === base.pathname + sessionPath)
     ) {
       loggedIn = false;
     }
@@ -132,6 +142,7 @@ export function createClient(
       b.toString(16).padStart(2, "0")
     ).join("");
     let timer,
+      eventToken,
       positions,
       delay = 1000;
 
@@ -150,6 +161,7 @@ export function createClient(
             const { currentUser, loginRequired, channelPositions } =
               snapshot.data.attributes;
             if (loginRequired && !currentUser) return;
+            eventToken = snapshot.data.attributes.csrfToken;
             positions = { ...channelPositions, ...extra };
           } else {
             const { currentUser, topicTrackingStateMeta } = snapshot.data;
@@ -160,13 +172,32 @@ export function createClient(
             }
           }
         }
-        const events = await request(
-          "message-bus/" + id + "/poll",
-          "POST",
-          positions,
-          signal
-        );
+        const response = versionedEvents
+          ? await request(
+              "api/event-polls",
+              "POST",
+              {
+                data: {
+                  type: "event-polls",
+                  attributes: { clientId: id, positions },
+                },
+              },
+              signal,
+              eventToken
+            )
+          : await request(
+              "message-bus/" + id + "/poll",
+              "POST",
+              positions,
+              signal
+            );
+        const events = versionedEvents
+          ? response.data.attributes.events
+          : response;
         for (const event of events) {
+          const messageId = versionedEvents
+            ? event.messageId
+            : event.message_id;
           if (signal.aborted) return;
           if (event.channel === "/__status") {
             for (const [channel, position] of Object.entries(event.data)) {
@@ -177,13 +208,14 @@ export function createClient(
               positions[channel] = position;
             }
             if (!positions) break;
-          } else if (event.message_id > positions[event.channel]) {
+          } else if (messageId > positions[event.channel]) {
             await onEvent(event);
-            positions[event.channel] = event.message_id;
+            positions[event.channel] = messageId;
           }
         }
         delay = 1000;
-        if (!signal.aborted) timer = setTimeout(poll, 1000);
+        if (!signal.aborted)
+          timer = setTimeout(poll, versionedEvents ? 3000 : 1000);
       } catch (error) {
         if (signal.aborted) return;
         positions = null;

@@ -404,7 +404,7 @@ class SessionController < ApplicationController
 
       # If the site requires user approval and the user is not approved yet
       if login_not_approved_for?(user)
-        render json: login_not_approved
+        render_login_failure(login_not_approved)
         return
       end
 
@@ -414,7 +414,7 @@ class SessionController < ApplicationController
 
       # User's password has expired so they need to reset it
       if user.password_expired?(password)
-        render json: { error: "expired", reason: "expired" }
+        render_login_failure(error: "expired", reason: "expired")
         return
       end
     else
@@ -423,13 +423,13 @@ class SessionController < ApplicationController
     end
 
     if payload = login_error_check(user)
-      return render json: payload
+      return render_login_failure(payload)
     end
 
     rate_limit_second_factor_by_account!(user)
 
     second_factor_auth_result = authenticate_second_factor(user)
-    return render(json: @second_factor_failure_payload) if !second_factor_auth_result.ok
+    return render_login_failure(@second_factor_failure_payload) if !second_factor_auth_result.ok
 
     if user.active && user.email_confirmed?
       login(user, second_factor_auth_result: second_factor_auth_result)
@@ -857,11 +857,7 @@ class SessionController < ApplicationController
     reset_session
     log_off_user(push_subscription:)
 
-    if request.xhr?
-      render json: { redirect_url: }
-    else
-      redirect_to redirect_url, allow_other_host: true
-    end
+    render_session_destroyed(redirect_url)
   end
 
   def get_honeypot_value
@@ -909,6 +905,14 @@ class SessionController < ApplicationController
   end
 
   private
+
+  def render_session_destroyed(redirect_url)
+    if request.xhr?
+      render json: { redirect_url: }
+    else
+      redirect_to redirect_url, allow_other_host: true
+    end
+  end
 
   def render_dev_impersonation_disabled
     render plain: <<~TEXT, status: :forbidden
@@ -1537,8 +1541,12 @@ class SessionController < ApplicationController
     ip_error ? { error: ip_error.message } : invalid_login_code
   end
 
+  def render_login_failure(payload)
+    render json: payload
+  end
+
   def invalid_credentials
-    render json: { error: I18n.t("login.incorrect_username_email_or_password") }
+    render_login_failure(error: I18n.t("login.incorrect_username_email_or_password"))
   end
 
   def login_not_approved
@@ -1547,12 +1555,12 @@ class SessionController < ApplicationController
 
   def not_activated(user)
     session[ACTIVATE_USER_KEY] = user.id
-    render json: {
-             error: I18n.t("login.not_activated"),
-             reason: "not_activated",
-             sent_to_email: user.find_email || user.email,
-             current_email: user.email,
-           }
+    render_login_failure(
+      error: I18n.t("login.not_activated"),
+      reason: "not_activated",
+      sent_to_email: user.find_email || user.email,
+      current_email: user.email,
+    )
   end
 
   def not_allowed_from_ip_address(user)
@@ -1584,8 +1592,12 @@ class SessionController < ApplicationController
     elsif redirect_url
       render json: success_json.merge(redirect_url:)
     else
-      render_serialized(user, UserSerializer)
+      render_session_created(user)
     end
+  end
+
+  def render_session_created(user)
+    render_serialized(user, UserSerializer)
   end
 
   def rate_limit_login

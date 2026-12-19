@@ -47,7 +47,29 @@ When subscribing, use the document passed to the first callback instead of makin
 
 Each category includes `id`, `name`, `color`, `topicCount` and `canCreateTopic`. The list follows Discourse's initial category visibility and lazy-loading rules. The server checks permissions again on writes.
 
-With `versionedSession` enabled, cookie clients request `?fields[sessions]=csrfToken` on the session endpoint before writes. API keys receive no usable CSRF token. Login and logout still use the forum's session handlers. Existing clients default to `/site/bootstrap.json` and `/session/csrf.json`.
+With `versionedSession` enabled, cookie clients request `?fields[sessions]=csrfToken` on the session endpoint before writes. API keys receive no usable CSRF token. Existing clients default to `/site/bootstrap.json` and `/session/csrf.json`.
+
+### Browser login and logout
+
+Use `POST /api/sessions` with a session cookie and CSRF token. Put credentials in the request body. Login and logout both return 204 on success. Reload the session snapshot and restart subscriptions after either action.
+
+```js
+await client.request("api/sessions", "POST", {
+  data: { type: "sessions", attributes: { login, password } },
+});
+```
+
+If the response is 403 and `errors[0].meta.secondFactorRequired` is true, ask for a code. Use `totpEnabled` and `backupEnabled` to choose which options to offer. Resubmit the credentials with `secondFactorMethod` set to 1 for an authenticator or 2 for a backup code and `secondFactorToken` set to the code as a string. Use the forum login page for SSO and security keys. The native session handlers enforce account checks, second factors and rate limits across both login routes.
+
+For logout, call `client.request("api/sessions/current", "DELETE")`. Session changes reject API keys. A client using a user API key should use its existing consent and revocation flow.
+
+### Versioned live updates
+
+Pass `{ versionedEvents: true }` to `createClient` to enable both the versioned session and event endpoints. The subscriber reuses the snapshot's CSRF token for event requests. It polls every three seconds after each successful response. This adds regular Rails requests even when the forum is idle. Clients that leave this option off keep the native MessageBus transport.
+
+`POST /api/event-polls` accepts a JSON:API document with type `event-polls`. Set `data.attributes.clientId` to 32 random lowercase hexadecimal characters per subscription. Set `data.attributes.positions` to a map of 1 to 32 channel names and nonnegative integer cursors. Start with `channelPositions` from the session and add `/topic/:id` with the discussion's `meta.messageBusLastId` when viewing a topic.
+
+The response contains `data.attributes.events`. Each event has `channel`, `messageId` and `data`. Advance each cursor after processing its event. A `/__status` event supplies updated positions in `data`. If a cursor moves backwards, reload the snapshot. The server checks discussion access and applies MessageBus audience filters.
 
 ### Versioned JSON:API feed
 
@@ -163,7 +185,7 @@ window.addEventListener("pagehide", stop, { once: true });
 - Public guests receive public channel positions. A member also gets `currentUser`, `topicTrackingStates` and member channels in `topicTrackingStateMeta`. A login-required forum can return 403 before login. Start with `site/basic-info` and send guests to the forum login page.
 - The subscriber tracks the notification and topic tracking cursors automatically. Return any additional channel positions from the snapshot callback. Events can overlap the snapshot. Treat them as invalidations or deduplicate by channel and message ID. Redis retention is finite. After transport failures the client takes a new snapshot and resumes from its positions. Call the returned function to cancel polling.
 - For cookie sessions, the client fetches CSRF tokens and signals an established login after bootstrap. Browser cookie policies still apply. For a user key, pass `{key, clientId}` as the second argument to `createClient`. This omits cookies. Read-only subscriptions require both `read` and `message_bus` scopes. Request `write` only for clients that need it. A key limited to a single feature cannot fetch the full bootstrap.
-- The HTTP client appends `.json` to API paths, returns `null` for empty success and throws `ForumError` with `status`, `body`, `loggedOut`, `redirected` and `retryAfter` for unsuccessful responses. A browser can hide the original status of a redirect. Network errors propagate separately. Clear private state on logout. Check the resulting state before retrying an interrupted write.
+- The HTTP client adds `.json` to legacy JSON paths and sends version headers for `api/` paths. It returns `null` for empty success and throws `ForumError` with `status`, `body`, `loggedOut`, `redirected` and `retryAfter` for unsuccessful responses. A browser can hide the original status of a redirect. Network errors propagate separately. Clear private state on logout. Check the resulting state before retrying an interrupted write.
 
 ## Verify locally
 

@@ -2174,6 +2174,9 @@ Discourse::Application.routes.draw do
 
     namespace :api do
       get "sessions/current" => "sessions#show"
+      post "sessions" => "session_changes#create"
+      delete "sessions/current" => "session_changes#destroy"
+      resources :event_polls, path: "event-polls", only: :create
       resources :topic_summaries, path: "topic-summaries", only: %i[index show]
       resources :discussions, only: %i[show create] do
         member do
