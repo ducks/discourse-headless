@@ -11,6 +11,20 @@ RSpec.describe ListController do
     SiteSetting.top_menu = "latest|new|categories"
   end
 
+  describe "#latest" do
+    it "serves the standalone client and the same topic API in headless mode" do
+      global_setting :headless, true
+
+      get "/latest", headers: { "Discourse-Render" => "desktop" }
+      expect(response.status).to eq(200)
+      expect(response.body).to include("/headless/app.js")
+
+      get "/latest.json"
+      expect(response.status).to eq(200)
+      expect(response.parsed_body.dig("topic_list", "topics").pluck("id")).to include(topic.id)
+    end
+  end
+
   describe "#filter unified New membership" do
     before { SiteSetting.enable_unified_new = true }
 

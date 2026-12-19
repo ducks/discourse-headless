@@ -3,19 +3,24 @@
 class Discourse::Cors
   ORIGINS_ENV = "Discourse_Cors_Origins"
 
+  REQUEST_HEADERS =
+    "Content-Type, Cache-Control, X-Requested-With, X-CSRF-Token, Discourse-Present, Discourse-Logged-In, User-Api-Key, User-Api-Client-Id, Authorization, Api-Version"
+  RESPONSE_HEADERS =
+    "Api-Version, Auth-Api-Version, Auth-Api-Device-Code, Retry-After, Discourse-Logged-Out, Discourse-Readonly, Discourse-Xhr-Redirect"
+
   def initialize(app, options = nil)
     @app = app
-    if GlobalSetting.enable_cors && GlobalSetting.cors_origin.present?
-      @global_origins = GlobalSetting.cors_origin.split(",").map { |x| x.strip.chomp("/") }
-    end
+  end
+
+  def self.origins
+    return unless GlobalSetting.enable_cors
+    origins = GlobalSetting.cors_origin.to_s.split(",") + SiteSetting.cors_origins.to_s.split("|")
+    origins.map { |origin| origin.strip.chomp("/") }.reject(&:blank?).presence
   end
 
   def call(env)
-    return @app.call(env) if !GlobalSetting.enable_cors && !GlobalSetting.cdn_url
-
-    cors_origins = @global_origins || []
-    cors_origins += SiteSetting.cors_origins.split("|") if SiteSetting.cors_origins.present?
-    cors_origins = cors_origins.presence
+    return @app.call(env) unless GlobalSetting.enable_cors || GlobalSetting.cdn_url
+    cors_origins = Discourse::Cors.origins
 
     if env["REQUEST_METHOD"] == "OPTIONS" && env["HTTP_ACCESS_CONTROL_REQUEST_METHOD"]
       return 200, Discourse::Cors.apply_headers(cors_origins, env, {}), []
@@ -36,14 +41,19 @@ class Discourse::Cors
       # Already configured. Probably by ApplicationController#apply_cdn_headers
     elsif cors_origins
       origin = env["HTTP_ORIGIN"]
-      origin = nil if origin && cors_origins.exclude?(origin)
+      headers["Vary"] = (headers["Vary"].to_s.split(/, */) | ["Origin"]).join(", ")
+      return headers if origin && !cors_origins.include?(origin)
 
-      headers["Access-Control-Allow-Origin"] = origin || cors_origins[0]
-      headers[
-        "Access-Control-Allow-Headers"
-      ] = "Content-Type, Cache-Control, X-Requested-With, X-CSRF-Token, Discourse-Present, User-Api-Key, User-Api-Client-Id, Authorization"
+      headers["Access-Control-Allow-Origin"] = origin || cors_origins.first
+      headers["Access-Control-Allow-Headers"] = REQUEST_HEADERS
+      if env["REQUEST_METHOD"] != "OPTIONS"
+        headers["Access-Control-Expose-Headers"] = [
+          headers["Access-Control-Expose-Headers"],
+          RESPONSE_HEADERS,
+        ].compact.join(", ")
+      end
       headers["Access-Control-Allow-Credentials"] = "true"
-      headers["Access-Control-Allow-Methods"] = "POST, PUT, GET, OPTIONS, DELETE"
+      headers["Access-Control-Allow-Methods"] = "POST, PUT, PATCH, GET, HEAD, OPTIONS, DELETE"
       headers["Access-Control-Max-Age"] = "7200"
     end
 

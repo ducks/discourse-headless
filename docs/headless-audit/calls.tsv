@@ -1,0 +1,1127 @@
+area	kind	verb	path or expression	Rails candidate	OpenAPI spec	source
+admin	ajax	GET	/admin/config/site_settings	admin/config/site_settings#index		frontend/discourse/admin/components/admin-area-settings.gjs:53
+admin	ajax	PUT	/admin/backups/readonly	admin/backups#readonly		frontend/discourse/admin/components/admin-backups-actions.gjs:56
+admin	ajax	PUT	/admin/site_settings/site_archived	pattern admin/site_settings#update		frontend/discourse/admin/components/admin-backups-actions.gjs:68
+admin	ajax	?	/admin/badges/award/:param	dynamic verb		frontend/discourse/admin/components/admin-badges-award.gjs:81
+admin	ajax	POST	/admin/badges/preview	admin/badges#preview		frontend/discourse/admin/components/admin-badges-show.gjs:143
+admin	ajax	POST	/admin/users/bots	admin/users#create_bot		frontend/discourse/admin/components/admin-bot-form.gjs:106
+admin	ajax	GET	/admin/config/category-management/categories	admin/config/category_management#categories		frontend/discourse/admin/components/admin-category-management-list.gjs:126
+admin	ajax	PUT	this.#savePath	dynamic/external		frontend/discourse/admin/components/admin-config-area-cards/about/contact-information.gjs:56
+admin	ajax	PUT	/admin/config/about	admin/config/about#update		frontend/discourse/admin/components/admin-config-area-cards/about/extra-groups.gjs:40
+admin	ajax	PUT	this.#savePath	dynamic/external		frontend/discourse/admin/components/admin-config-area-cards/about/general-settings.gjs:46
+admin	ajax	PUT	this.#savePath	dynamic/external		frontend/discourse/admin/components/admin-config-area-cards/about/your-organization.gjs:39
+admin	ajax	GET	/admin/config/about/localizations	admin/config/about#localizations		frontend/discourse/admin/components/admin-config-areas/about.gjs:124
+admin	ajax	GET	/color-scheme-stylesheet/:param	stylesheets#color_scheme		frontend/discourse/admin/components/admin-config-areas/color-palette.gjs:241
+admin	ajax	GET	/admin/config/customize/components	admin/config/customize#components		frontend/discourse/admin/components/admin-config-areas/components.gjs:173
+admin	ajax	DELETE	/admin/themes/:param	admin/themes#destroy		frontend/discourse/admin/components/admin-config-areas/components.gjs:474
+admin	ajax	PUT	/admin/themes/:param	admin/themes#update		frontend/discourse/admin/components/admin-config-areas/components.gjs:501
+admin	ajax	POST	/admin/config/emoji/import_preview	admin/emoji#import_preview		frontend/discourse/admin/components/admin-config-areas/emojis-import.gjs:224
+admin	ajax	POST	/admin/config/emoji/import_confirm	admin/emoji#import_confirm		frontend/discourse/admin/components/admin-config-areas/emojis-import.gjs:252
+admin	ajax	PUT	/admin/config/flags/:param/move	admin/config/flags#move		frontend/discourse/admin/components/admin-config-areas/flags-reorderable.gjs:69
+admin	ajax	DELETE	/admin/config/flags/:param	admin/config/flags#destroy		frontend/discourse/admin/components/admin-config-areas/flags-reorderable.gjs:88
+admin	ajax	PUT	/admin/config/flags/:param/reorder/:param	admin/config/flags#reorder		frontend/discourse/admin/components/admin-config-areas/flags.gjs:46
+admin	ajax	DELETE	/admin/config/flags/:param	admin/config/flags#destroy		frontend/discourse/admin/components/admin-config-areas/flags.gjs:58
+admin	ajax	PUT	/admin/config/upcoming-changes/groups	admin/config/upcoming_changes#update_groups		frontend/discourse/admin/components/admin-config-areas/upcoming-change-item.gjs:274
+admin	ajax	PUT	/admin/config/upcoming-changes/toggle	admin/config/upcoming_changes#toggle_change		frontend/discourse/admin/components/admin-config-areas/upcoming-change-item.gjs:361
+admin	ajax	PUT	/admin/config/flags/:param/toggle	admin/config/flags#toggle		frontend/discourse/admin/components/admin-flag-item-reorderable.gjs:59
+admin	ajax	PUT	/admin/config/flags/:param/toggle	admin/config/flags#toggle		frontend/discourse/admin/components/admin-flag-item.gjs:56
+admin	ajax	POST	/admin/config/flags	admin/config/flags#create		frontend/discourse/admin/components/admin-flags-form.gjs:95
+admin	ajax	PUT	/admin/config/flags/:param	admin/config/flags#update		frontend/discourse/admin/components/admin-flags-form.gjs:109
+admin	ajax	PUT	/admin/site_settings/default_text_size/user_count	pattern admin/site_settings#user_count		frontend/discourse/admin/components/admin-fonts-form.gjs:55
+admin	ajax	PUT	/admin/config/fonts	admin/config/fonts#update		frontend/discourse/admin/components/admin-fonts-form.gjs:82
+admin	ajax	PUT	/admin/config/logo	admin/config/logo#update		frontend/discourse/admin/components/admin-logo-form.gjs:63
+admin	ajax	GET	/admin/config/site_settings	admin/config/site_settings#index		frontend/discourse/admin/components/admin-logo-form.gjs:108
+admin	ajax	PUT	/admin/mcp/access/:param	admin/mcp#update_access		frontend/discourse/admin/components/admin-mcp.gjs:623
+admin	ajax	DELETE	/admin/mcp/access/:param	admin/mcp#destroy_access		frontend/discourse/admin/components/admin-mcp.gjs:651
+admin	ajax	PUT	/admin/mcp/capabilities	admin/mcp#update_primitives		frontend/discourse/admin/components/admin-mcp.gjs:676
+admin	ajax	POST	/admin/mcp/clients	admin/mcp_clients#create		frontend/discourse/admin/components/admin-mcp.gjs:727
+admin	ajax	PUT	/admin/mcp/clients/:param	admin/mcp_clients#update		frontend/discourse/admin/components/admin-mcp.gjs:778
+admin	ajax	PUT	/admin/mcp/clients/:param/block	admin/mcp_clients#block		frontend/discourse/admin/components/admin-mcp.gjs:810
+admin	ajax	POST	/admin/mcp/clients/:param/refresh	admin/mcp_clients#refresh		frontend/discourse/admin/components/admin-mcp.gjs:840
+admin	ajax	DELETE	/admin/mcp/authorizations/:param	admin/mcp_authorizations#destroy		frontend/discourse/admin/components/admin-mcp.gjs:864
+admin	ajax	GET	/admin/mcp/clients	admin/mcp_clients#index		frontend/discourse/admin/components/admin-mcp.gjs:898
+admin	ajax	GET	/admin/mcp/authorizations	admin/mcp_authorizations#index		frontend/discourse/admin/components/admin-mcp.gjs:941
+admin	ajax	GET	/admin/mcp/activity	admin/mcp_activity#index		frontend/discourse/admin/components/admin-mcp.gjs:1014
+admin	ajax	PUT	/admin/mcp/capabilities/emergency-block	admin/mcp#emergency_block		frontend/discourse/admin/components/admin-mcp.gjs:1056
+admin	ajax	GET	/admin/users/:param/similar-users	admin/users#similar_users		frontend/discourse/admin/components/admin-penalty-similar-users.gjs:37
+admin	ajax	GET	/admin/reports/:param	admin/reports#show		frontend/discourse/admin/components/admin-report-table-summary.gjs:88
+admin	ajax	GET	/admin/reports	admin/reports#index		frontend/discourse/admin/components/admin-reports.gjs:70
+admin	ajax	GET	/admin/config/welcome-banner/themes-with-setting	admin/config/welcome_banner#themes_with_setting		frontend/discourse/admin/components/admin-welcome-banner-form.gjs:82
+admin	ajax	GET	/admin/customize/site_texts/:param	admin/site_texts#show		frontend/discourse/admin/components/admin-welcome-banner-form.gjs:131
+admin	ajax	PUT	/admin/site_settings/welcome_banner_image	pattern admin/site_settings#update		frontend/discourse/admin/components/admin-welcome-banner-form.gjs:208
+admin	ajax	PUT	/admin/site_settings/welcome_banner_text_color	pattern admin/site_settings#update		frontend/discourse/admin/components/admin-welcome-banner-form.gjs:218
+admin	ajax	PUT	/admin/site_settings/welcome_banner_location	pattern admin/site_settings#update		frontend/discourse/admin/components/admin-welcome-banner-form.gjs:230
+admin	ajax	PUT	/admin/site_settings/welcome_banner_page_visibility	pattern admin/site_settings#update		frontend/discourse/admin/components/admin-welcome-banner-form.gjs:240
+admin	ajax	DELETE	/admin/customize/site_texts/:param	admin/site_texts#revert		frontend/discourse/admin/components/admin-welcome-banner-form.gjs:297
+admin	ajax	PUT	/admin/customize/site_texts/:param	admin/site_texts#update		frontend/discourse/admin/components/admin-welcome-banner-form.gjs:304
+admin	ajax	PUT	/admin/themes/:param/site-setting	admin/themes#update_theme_site_setting		frontend/discourse/admin/components/admin-welcome-banner-form.gjs:327
+admin	ajax	DELETE	/admin/users/destroy-bulk	admin/users#destroy_bulk		frontend/discourse/admin/components/bulk-user-delete-confirmation.gjs:99
+admin	ajax	PUT	/admin/users/suspend-bulk	admin/users#suspend_bulk		frontend/discourse/admin/components/bulk-user-suspend-confirmation.gjs:106
+admin	ajax	GET	/admin/whats-new	admin/dashboard#new_features		frontend/discourse/admin/components/dashboard-new-features.gjs:72
+admin	ajax	GET	/admin/reports/activity_by_category	pattern admin/reports#show		frontend/discourse/admin/components/dashboard/engagement/activity-by-category.gjs:138
+admin	ajax	PUT	/admin/dashboard/sections/engagement/settings/activity_by_category	pattern admin/dashboard#update_section_settings		frontend/discourse/admin/components/dashboard/engagement/activity-by-category.gjs:182
+admin	ajax	GET	/admin/reports/posters_by_member_type	pattern admin/reports#show		frontend/discourse/admin/components/dashboard/engagement/whos-posting.gjs:197
+admin	ajax	PUT	/admin/dashboard/sections/engagement/settings/whos_posting	pattern admin/dashboard#update_section_settings		frontend/discourse/admin/components/dashboard/engagement/whos-posting.gjs:221
+admin	ajax	PUT	/admin/dashboard/reports/layout	admin/dashboard#update_reports_section		frontend/discourse/admin/components/dashboard/reports.gjs:410
+admin	ajax	PUT	/admin/dashboard/reports/layout	admin/dashboard#update_reports_section		frontend/discourse/admin/components/dashboard/reports.gjs:430
+admin	ajax	DELETE	/admin/customize/form-templates/:param	admin/form_templates#destroy		frontend/discourse/admin/components/form-template/row-item.gjs:37
+admin	ajax	GET	/admin/users/ip-info	admin/users#ip_info		frontend/discourse/admin/components/ip-lookup.gjs:65
+admin	ajax	GET	/admin/users/total-others-with-same-ip	admin/users#total_other_accounts_with_same_ip		frontend/discourse/admin/components/ip-lookup.gjs:73
+admin	ajax	DELETE	/admin/users/delete-others-with-same-ip	admin/users#delete_other_accounts_with_same_ip		frontend/discourse/admin/components/ip-lookup.gjs:132
+admin	ajax	POST	/admin/themes/generate_key_pair	admin/themes#generate_key_pair		frontend/discourse/admin/components/modal/change-theme-source.gjs:55
+admin	ajax	PUT	/admin/themes/:param/source	admin/themes#update_source		frontend/discourse/admin/components/modal/change-theme-source.gjs:90
+admin	ajax	POST	/admin/badges/badge_groupings	admin/badges#save_badge_groupings		frontend/discourse/admin/components/modal/edit-badge-groupings-reorderable.gjs:64
+admin	ajax	POST	/admin/badges/badge_groupings	admin/badges#save_badge_groupings		frontend/discourse/admin/components/modal/edit-badge-groupings.gjs:51
+admin	ajax	POST	this.keyGenUrl	dynamic/external		frontend/discourse/admin/components/modal/install-theme.gjs:174
+admin	ajax	GET	/admin/config/customize/popular-themes	admin/config/customize#popular_themes		frontend/discourse/admin/components/modal/install-theme.gjs:217
+admin	ajax	?	this.importUrl	dynamic verb		frontend/discourse/admin/components/modal/install-theme.gjs:283
+admin	ajax	GET	/admin/dashboard/reports/available	admin/dashboard#available_reports		frontend/discourse/admin/components/modal/manage-reports-reorderable.gjs:157
+admin	ajax	PUT	/admin/dashboard/reports/layout	admin/dashboard#update_reports_section		frontend/discourse/admin/components/modal/manage-reports-reorderable.gjs:199
+admin	ajax	GET	/admin/dashboard/reports/available	admin/dashboard#available_reports		frontend/discourse/admin/components/modal/manage-reports.gjs:140
+admin	ajax	PUT	/admin/dashboard/reports/layout	admin/dashboard#update_reports_section		frontend/discourse/admin/components/modal/manage-reports.gjs:200
+admin	ajax	GET	/admin/customize/reseed	admin/site_texts#get_reseed_options		frontend/discourse/admin/components/modal/reseed.gjs:34
+admin	ajax	POST	/admin/customize/reseed	admin/site_texts#reseed		frontend/discourse/admin/components/modal/reseed.gjs:46
+admin	ajax	GET	/admin/logs/staff_action_logs/:param/diff	admin/staff_action_logs#diff		frontend/discourse/admin/components/modal/staff-action-log-change.gjs:20
+admin	ajax	GET	/admin/config/logo/og-image-preview	admin/config/logo#og_image_preview		frontend/discourse/admin/components/og-image-preview.gjs:28
+admin	ajax	PUT	/admin/problem_checks/:param/ignore	admin/problem_checks#ignore		frontend/discourse/admin/components/problem-check-item.gjs:27
+admin	ajax	PUT	/admin/problem_checks/:param/watch	admin/problem_checks#watch		frontend/discourse/admin/components/problem-check-item.gjs:39
+admin	ajax	GET	/tags/unused	tags#list_unused		frontend/discourse/admin/components/tags-admin-dropdown.js:62
+admin	ajax	DELETE	/tags/unused	tags#destroy_unused		frontend/discourse/admin/components/tags-admin-dropdown.js:94
+admin	ajax	GET	url	dynamic/external		frontend/discourse/admin/components/theme-site-settings.gjs:53
+admin	ajax	PUT	/admin/themes/:param	admin/themes#update		frontend/discourse/admin/components/theme-translation.js:29
+admin	ajax	?	this.uploadUrl	dynamic verb		frontend/discourse/admin/components/theme-upload-add.gjs:106
+admin	ajax	POST	/admin/api/web_hooks/:param/events/:param/redeliver	admin/web_hooks#redeliver_event		frontend/discourse/admin/components/webhook-event.gjs:65
+admin	ajax	GET	path	dynamic/external		frontend/discourse/admin/components/webhook-events.gjs:109
+admin	ajax	POST	/admin/api/web_hooks/:param/ping	admin/web_hooks#ping		frontend/discourse/admin/components/webhook-events.gjs:130
+admin	ajax	POST	/admin/api/web_hooks/:param/events/failed_redeliver	admin/web_hooks#redeliver_failed_events		frontend/discourse/admin/components/webhook-events.gjs:153
+admin	ajax	PUT	"robots.json"	dynamic/external		frontend/discourse/admin/controllers/admin-customize-robots-txt.js:39
+admin	ajax	DELETE	"robots.json"	dynamic/external		frontend/discourse/admin/controllers/admin-customize-robots-txt.js:57
+admin	ajax	GET	this.getTranslationsUrl	dynamic/external		frontend/discourse/admin/controllers/admin-customize-themes/show/index.js:466
+admin	ajax	POST	/admin/email/advanced-test	admin/email#advanced_test		frontend/discourse/admin/controllers/admin-email/advanced-test.js:26
+admin	ajax	POST	/admin/email/test	admin/email#test		frontend/discourse/admin/controllers/admin-email/server-settings.js:49
+admin	ajax	DELETE	path	dynamic/external		frontend/discourse/admin/controllers/admin-user/index.js:482
+admin	ajax	PUT	/admin/users/:param/interactive_bot	admin/users#interactive_bot		frontend/discourse/admin/controllers/admin-user/index.js:584
+admin	ajax	PUT	path	dynamic/external		frontend/discourse/admin/controllers/admin-user/index.js:609
+admin	ajax	PUT	path	dynamic/external		frontend/discourse/admin/controllers/admin-user/index.js:624
+admin	ajax	PUT	path	dynamic/external		frontend/discourse/admin/controllers/admin-user/index.js:639
+admin	ajax	PUT	path	dynamic/external		frontend/discourse/admin/controllers/admin-user/index.js:678
+admin	ajax	GET	/u/:param/sso-email	users#check_sso_email		frontend/discourse/admin/controllers/admin-user/index.js:701
+admin	ajax	GET	/u/:param/sso-payload	users#check_sso_payload		frontend/discourse/admin/controllers/admin-user/index.js:712
+admin	ajax	DELETE	/admin/customize/watched_words/action/:param	admin/watched_words#clear_all		frontend/discourse/admin/controllers/admin-watched-words/action.js:156
+admin	ajax	PUT	/admin/backups/:param	admin/backups#email	spec/requests/api/backups_spec.rb:80	frontend/discourse/admin/controllers/admin/backups/index.js:72
+admin	ajax	DELETE	/admin/admin_notices/:param	admin/admin_notices#destroy		frontend/discourse/admin/controllers/admin/dashboard.js:173
+admin	ajax	PUT	/admin/dashboard/configuration	admin/dashboard#update_configuration		frontend/discourse/admin/controllers/admin/dashboard.js:208
+admin	ajax	POST	/categories/evaluate_permissions	categories#evaluate_permissions		frontend/discourse/admin/controllers/edit-category/tabs.js:617
+admin	ajax	GET	/admin/customize/site_texts/:param	admin/site_texts#show		frontend/discourse/admin/controllers/edit-category/tabs.js:647
+admin	ajax	DELETE	url	dynamic/external		frontend/discourse/admin/controllers/edit-category/tabs.js:680
+admin	ajax	PUT	url	dynamic/external		frontend/discourse/admin/controllers/edit-category/tabs.js:682
+admin	ajax	GET	/admin/api/keys	admin/api#index		frontend/discourse/admin/lib/api-key-ip-confirmation.js:13
+admin	ajax	GET	/admin/api/keys/scopes	admin/api#scopes		frontend/discourse/admin/lib/api-key-scopes.js:35
+admin	ajax	PUT	/admin/users/:param/bot_roles/:param	admin/bot_roles#update		frontend/discourse/admin/lib/bot-roles.js:35
+admin	ajax	DELETE	/admin/users/:param/bot_roles/:param	admin/bot_roles#destroy		frontend/discourse/admin/lib/bot-roles.js:49
+admin	ajax	GET	/admin/users/bots/username_suggestion	admin/users#bot_username_suggestion		frontend/discourse/admin/lib/bot-username-suggester.js:20
+admin	ajax	GET	/color-scheme-stylesheet/:param:param	dynamic/external		frontend/discourse/admin/lib/color-scheme-manager.js:182
+admin	ajax	POST	/admin/dashboard/reports/bulk	admin/dashboard#bulk_reports		frontend/discourse/admin/lib/dashboard-reports-loader.js:8
+admin	ajax	GET	/admin/dashboard	admin/dashboard#index		frontend/discourse/admin/models/admin-dashboard.ts:43
+admin	ajax	POST	/admin/dashboard/problems	admin/dashboard#problems		frontend/discourse/admin/models/admin-dashboard.ts:58
+admin	ajax	GET	/admin/users/:param	admin/users#show	spec/requests/api/users_spec.rb:353	frontend/discourse/admin/models/admin-user.ts:243
+admin	ajax	GET	/admin/users/list/:param	admin/users#index	spec/requests/api/users_spec.rb:695	frontend/discourse/admin/models/admin-user.ts:258
+admin	ajax	POST	/admin/users/:param/reset-bounce-score	admin/users#reset_bounce_score		frontend/discourse/admin/models/admin-user.ts:368
+admin	ajax	POST	/admin/users/:param/groups	admin/users#add_group		frontend/discourse/admin/models/admin-user.ts:379
+admin	ajax	DELETE	/admin/users/:param/groups/:param	admin/users#remove_group		frontend/discourse/admin/models/admin-user.ts:388
+admin	ajax	PUT	/admin/users/:param/delete_posts_batch	admin/users#delete_posts_batch		frontend/discourse/admin/models/admin-user.ts:401
+admin	ajax	POST	/admin/users/:param/delete_posts_decider	admin/users#delete_posts_decider		frontend/discourse/admin/models/admin-user.ts:410
+admin	ajax	PUT	/admin/users/:param/revoke_admin	admin/users#revoke_admin		frontend/discourse/admin/models/admin-user.ts:416
+admin	ajax	PUT	/admin/users/:param/grant_admin	admin/users#grant_admin		frontend/discourse/admin/models/admin-user.ts:435
+admin	ajax	PUT	/admin/users/:param/revoke_moderation	admin/users#revoke_moderation		frontend/discourse/admin/models/admin-user.ts:454
+admin	ajax	PUT	/admin/users/:param/grant_moderation	admin/users#grant_moderation		frontend/discourse/admin/models/admin-user.ts:470
+admin	ajax	PUT	/admin/users/:param/disable_second_factor	admin/users#disable_second_factor		frontend/discourse/admin/models/admin-user.ts:486
+admin	ajax	PUT	/admin/users/:param/approve	admin/users#approve		frontend/discourse/admin/models/admin-user.ts:496
+admin	ajax	PUT	/admin/users/:param/trust_level	admin/users#trust_level		frontend/discourse/admin/models/admin-user.ts:512
+admin	ajax	PUT	/admin/users/:param/trust_level_lock	admin/users#trust_level_lock		frontend/discourse/admin/models/admin-user.ts:523
+admin	ajax	PUT	/admin/users/:param/suspend	admin/users#suspend	spec/requests/api/users_spec.rb:454	frontend/discourse/admin/models/admin-user.ts:530
+admin	ajax	PUT	/admin/users/:param/unsuspend	admin/users#unsuspend		frontend/discourse/admin/models/admin-user.ts:542
+admin	ajax	POST	/admin/users/:param/log_out	admin/users#log_out	spec/requests/api/users_spec.rb:567	frontend/discourse/admin/models/admin-user.ts:552
+admin	ajax	POST	/admin/impersonate	admin/impersonate#create		frontend/discourse/admin/models/admin-user.ts:559
+admin	ajax	PUT	/admin/users/:param/activate	admin/users#activate	spec/requests/api/users_spec.rb:408	frontend/discourse/admin/models/admin-user.ts:566
+admin	ajax	PUT	/admin/users/:param/deactivate	admin/users#deactivate	spec/requests/api/users_spec.rb:431	frontend/discourse/admin/models/admin-user.ts:572
+admin	ajax	PUT	/admin/users/:param/unsilence	admin/users#unsilence		frontend/discourse/admin/models/admin-user.ts:584
+admin	ajax	PUT	/admin/users/:param/silence	admin/users#silence	spec/requests/api/users_spec.rb:480	frontend/discourse/admin/models/admin-user.ts:611
+admin	ajax	POST	/u/action/send_activation_email	users#send_activation_email		frontend/discourse/admin/models/admin-user.ts:628
+admin	ajax	PUT	/admin/users/:param/anonymize	admin/users#anonymize	spec/requests/api/users_spec.rb:506	frontend/discourse/admin/models/admin-user.ts:638
+admin	ajax	PUT	/admin/users/:param/delete_associated_accounts	admin/users#delete_associated_accounts		frontend/discourse/admin/models/admin-user.ts:644
+admin	ajax	DELETE	/admin/users/:param	admin/users#destroy	spec/requests/api/users_spec.rb:375	frontend/discourse/admin/models/admin-user.ts:663
+admin	ajax	POST	/admin/users/:param/merge	admin/users#merge	spec/requests/api/users_spec.rb:530	frontend/discourse/admin/models/admin-user.ts:687
+admin	ajax	DELETE	/admin/users/:param/sso_record	admin/users#sso_record		frontend/discourse/admin/models/admin-user.ts:707
+admin	ajax	POST	`${this.basePath}/revoke`	dynamic/external		frontend/discourse/admin/models/api-key.ts:153
+admin	ajax	POST	`${this.basePath}/undo-revoke`	dynamic/external		frontend/discourse/admin/models/api-key.ts:164
+admin	ajax	GET	/admin/backups	admin/backups#index	spec/requests/api/backups_spec.rb:37	frontend/discourse/admin/models/backup.ts:27
+admin	ajax	POST	/admin/backups	admin/backups#create	spec/requests/api/backups_spec.rb:55	frontend/discourse/admin/models/backup.ts:34
+admin	ajax	DELETE	/admin/backups/cancel	admin/backups#cancel		frontend/discourse/admin/models/backup.ts:45
+admin	ajax	POST	/admin/backups/rollback	admin/backups#rollback		frontend/discourse/admin/models/backup.ts:51
+admin	ajax	DELETE	/admin/backups/:param	admin/backups#destroy		frontend/discourse/admin/models/backup.ts:60
+admin	ajax	POST	/admin/backups/:param/restore	admin/backups#restore		frontend/discourse/admin/models/backup.ts:64
+admin	ajax	GET	/admin/config/colors/:param	admin/config/color_palettes#show		frontend/discourse/admin/models/color-scheme.ts:74
+admin	ajax	?	/admin/color_schemes:param	dynamic verb		frontend/discourse/admin/models/color-scheme.ts:222
+admin	ajax	PUT	/admin/color_schemes/:param	admin/color_schemes#update		frontend/discourse/admin/models/color-scheme.ts:252
+admin	ajax	PUT	/admin/color_schemes/:param	admin/color_schemes#update		frontend/discourse/admin/models/color-scheme.ts:268
+admin	ajax	DELETE	/admin/color_schemes/:param	admin/color_schemes#destroy		frontend/discourse/admin/models/color-scheme.ts:281
+admin	ajax	GET	/admin/email-logs/:param	unmatched		frontend/discourse/admin/models/email-log.ts:77
+admin	ajax	GET	/admin/email/preview-types	admin/email#preview_types		frontend/discourse/admin/models/email-preview.ts:50
+admin	ajax	GET	/admin/email/preview	admin/email#preview		frontend/discourse/admin/models/email-preview.ts:54
+admin	ajax	POST	/admin/email/send-preview	admin/email#send_preview		frontend/discourse/admin/models/email-preview.ts:62
+admin	ajax	GET	/admin/email/server-settings	admin/email#server_settings		frontend/discourse/admin/models/email-settings.ts:16
+admin	ajax	DELETE	/admin/email/templates/:param	admin/email_templates#revert		frontend/discourse/admin/models/email-template.ts:21
+admin	ajax	POST	/admin/customize/form-templates	admin/form_templates#create		frontend/discourse/admin/models/form-template.ts:82
+admin	ajax	PUT	/admin/customize/form-templates/:param	admin/form_templates#update		frontend/discourse/admin/models/form-template.ts:93
+admin	ajax	DELETE	/admin/customize/form-templates/:param	admin/form_templates#destroy		frontend/discourse/admin/models/form-template.ts:111
+admin	ajax	GET	/admin/customize/form-templates	admin/form_templates#index		frontend/discourse/admin/models/form-template.ts:118
+admin	ajax	GET	/admin/customize/form-templates/:param/translations	admin/form_template_translations#show		frontend/discourse/admin/models/form-template.ts:127
+admin	ajax	PUT	/admin/customize/form-templates/:param/translations/:param	admin/form_template_translations#update		frontend/discourse/admin/models/form-template.ts:139
+admin	ajax	DELETE	/admin/customize/form-templates/:param/translations/:param	admin/form_template_translations#destroy		frontend/discourse/admin/models/form-template.ts:154
+admin	ajax	GET	/admin/customize/form-templates/:param	admin/form_templates#show		frontend/discourse/admin/models/form-template.ts:163
+admin	ajax	GET	/admin/customize/form-templates/preview	admin/form_templates#preview		frontend/discourse/admin/models/form-template.ts:180
+admin	ajax	GET	/admin/email-logs/incoming/:param	admin/email_logs#incoming		frontend/discourse/admin/models/incoming-email.ts:61
+admin	ajax	GET	/admin/email-logs/incoming_from_bounced/:param	admin/email_logs#incoming_from_bounced		frontend/discourse/admin/models/incoming-email.ts:65
+admin	ajax	GET	/admin/email-logs/:param	unmatched		frontend/discourse/admin/models/incoming-email.ts:78
+admin	ajax	GET	/admin/permalinks	admin/permalinks#index		frontend/discourse/admin/models/permalink.ts:36
+admin	ajax	GET	/admin/reports/:param	admin/reports#show		frontend/discourse/admin/models/report.ts:379
+admin	ajax	GET	/admin/logs/screened_emails	admin/screened_emails#index		frontend/discourse/admin/models/screened-email.ts:24
+admin	ajax	DELETE	/admin/logs/screened_emails/:param	admin/screened_emails#destroy		frontend/discourse/admin/models/screened-email.ts:39
+admin	ajax	GET	/admin/logs/screened_ip_addresses	admin/screened_ip_addresses#index		frontend/discourse/admin/models/screened-ip-address.ts:34
+admin	ajax	?	/admin/logs/screened_ip_addresses:param	dynamic verb		frontend/discourse/admin/models/screened-ip-address.ts:59
+admin	ajax	DELETE	/admin/logs/screened_ip_addresses/:param	admin/screened_ip_addresses#destroy		frontend/discourse/admin/models/screened-ip-address.ts:77
+admin	ajax	GET	/admin/logs/screened_urls	admin/screened_urls#index		frontend/discourse/admin/models/screened-url.ts:20
+admin	ajax	GET	/admin/site_settings	admin/site_settings#index		frontend/discourse/admin/models/site-setting.ts:183
+admin	ajax	GET	/admin/site_settings	admin/site_settings#index		frontend/discourse/admin/models/site-setting.ts:203
+admin	ajax	PUT	/admin/site_settings/:param	admin/site_settings#update		frontend/discourse/admin/models/site-setting.ts:226
+admin	ajax	PUT	/admin/site_settings/bulk_update	pattern admin/site_settings#update		frontend/discourse/admin/models/site-setting.ts:232
+admin	ajax	DELETE	/admin/customize/site_texts/:param	admin/site_texts#revert		frontend/discourse/admin/models/site-text.ts:49
+admin	ajax	PUT	/admin/customize/site_texts/:param/dismiss_outdated	admin/site_texts#dismiss_outdated		frontend/discourse/admin/models/site-text.ts:70
+admin	ajax	GET	/admin/logs/staff_action_logs	admin/staff_action_logs#index		frontend/discourse/admin/models/staff-action-log.ts:122
+admin	ajax	PUT	/admin/themes/:param/setting	admin/themes#update_single_setting		frontend/discourse/admin/models/theme-settings.ts:38
+admin	ajax	GET	/admin/themes/:param/objects_setting_metadata/:param	admin/themes#objects_setting_metadata		frontend/discourse/admin/models/theme-settings.ts:51
+admin	ajax	PUT	/admin/themes/:param/site-setting	admin/themes#update_theme_site_setting		frontend/discourse/admin/models/theme-site-settings.ts:40
+admin	ajax	GET	/export_csv/latest_user_archive/:param	export_csv#latest_user_archive		frontend/discourse/admin/models/user-export.ts:23
+admin	ajax	GET	/admin/version_check	admin/versions#show		frontend/discourse/admin/models/version-check.ts:25
+admin	ajax	GET	/admin/customize/watched_words	admin/watched_words#index		frontend/discourse/admin/models/watched-word.ts:67
+admin	ajax	?	/admin/customize/watched_words:param	dynamic verb		frontend/discourse/admin/models/watched-word.ts:101
+admin	ajax	DELETE	/admin/customize/watched_words/:param	admin/watched_words#destroy		frontend/discourse/admin/models/watched-word.ts:117
+admin	ajax	GET	/u/:param	users#show	spec/requests/api/users_spec.rb:50	frontend/discourse/admin/routes/admin-api-keys/new.js:17
+admin	ajax	GET	/admin/users/bots/new	admin/users#new_bot		frontend/discourse/admin/routes/admin-bots-new.js:8
+admin	ajax	GET	/admin/config/site_settings	admin/config/site_settings#index		frontend/discourse/admin/routes/admin-config/about.js:11
+admin	ajax	GET	/admin/config/colors	admin/config/color_palettes#index		frontend/discourse/admin/routes/admin-config/color-palettes/index.js:9
+admin	ajax	GET	/admin/config/colors/:param	admin/config/color_palettes#show		frontend/discourse/admin/routes/admin-config/color-palettes/show.js:12
+admin	ajax	GET	/admin/config/customize/themes	admin/config/customize#themes		frontend/discourse/admin/routes/admin-config/customize/themes.js:14
+admin	ajax	GET	/admin/config/login-and-authentication/discourse-id	admin/config/discourse_id#show		frontend/discourse/admin/routes/admin-config/login/discourse-id.js:6
+admin	ajax	GET	/admin/mcp/access	admin/mcp#access		frontend/discourse/admin/routes/admin-config/mcp/access.js:6
+admin	ajax	GET	/admin/mcp/activity	admin/mcp_activity#index		frontend/discourse/admin/routes/admin-config/mcp/activity.js:6
+admin	ajax	GET	/admin/mcp/authorizations	admin/mcp_authorizations#index		frontend/discourse/admin/routes/admin-config/mcp/authorizations.js:6
+admin	ajax	GET	/admin/mcp/capabilities	admin/mcp#primitives		frontend/discourse/admin/routes/admin-config/mcp/capabilities.js:6
+admin	ajax	GET	/admin/mcp/clients	admin/mcp_clients#index		frontend/discourse/admin/routes/admin-config/mcp/clients.js:6
+admin	ajax	GET	/admin/mcp/clients/:param	admin/mcp_clients#show		frontend/discourse/admin/routes/admin-config/mcp/clients/edit.js:7
+admin	ajax	GET	/admin/mcp/clients/:param	admin/mcp_clients#show		frontend/discourse/admin/routes/admin-config/mcp/clients/show.js:6
+admin	ajax	GET	/admin/mcp/overview	admin/mcp#overview		frontend/discourse/admin/routes/admin-config/mcp/index.js:6
+admin	ajax	GET	/admin/config/upcoming-changes	admin/config/upcoming_changes#index		frontend/discourse/admin/routes/admin-config/upcoming-changes.js:21
+admin	ajax	GET	/admin/customize/robots	admin/robots_txt#show		frontend/discourse/admin/routes/admin-customize-robots-txt.js:6
+admin	ajax	GET	/admin/plugins/:param	admin/plugins#show		frontend/discourse/admin/routes/admin-plugins/show.js:12
+admin	ajax	GET	/admin/problem_checks	admin/problem_checks#index		frontend/discourse/admin/routes/admin-problem-checks/index.js:11
+admin	ajax	GET	/admin/logs/search_logs	admin/search_logs#index		frontend/discourse/admin/routes/admin-search-logs/index.js:13
+admin	ajax	GET	/admin/logs/search_logs/term	admin/search_logs#term		frontend/discourse/admin/routes/admin-search-logs/term.js:17
+admin	ajax	GET	/admin/customize/site_texts/:param	admin/site_texts#show		frontend/discourse/admin/routes/admin-site-text/edit.js:11
+admin	ajax	GET	/admin/dashboard/site-traffic-explorer	admin/dashboard#traffic		frontend/discourse/admin/routes/admin-site-traffic.js:52
+admin	ajax	GET	/admin/backups/status	admin/backups#status		frontend/discourse/admin/routes/admin/backups.js:37
+admin	ajax	GET	/categories/types	categories#types		frontend/discourse/admin/routes/new-category/setup.js:11
+admin	ajax	GET	/admin/badges	admin/badges#index	spec/requests/api/badges_spec.rb:14	frontend/discourse/admin/services/admin-badges.js:46
+admin	fetch	POST	/admin/config/emoji/export	admin/emoji#export		frontend/discourse/admin/services/admin-emojis.js:59
+admin	ajax	GET	/admin/config/emoji	admin/emoji#index		frontend/discourse/admin/services/admin-emojis.js:142
+admin	ajax	DELETE	/admin/config/emoji/:param	admin/emoji#destroy		frontend/discourse/admin/services/admin-emojis.js:151
+admin	ajax	GET	/admin/search/all	admin/search#index		frontend/discourse/admin/services/admin-search-data-source.js:411
+admin	ajax	POST	/admin/users/:param/delete_posts_decider	admin/users#delete_posts_decider		frontend/discourse/admin/services/admin-tools.js:147
+admin	ajax	DELETE	/admin/users/:param	admin/users#destroy	spec/requests/api/users_spec.rb:375	frontend/discourse/admin/services/admin-tools.js:203
+admin	ajax	PUT	/admin/site_settings/:param/user_count	admin/site_settings#user_count		frontend/discourse/admin/services/site-setting-change-tracker.js:241
+admin	ajax	POST	/admin/config/login-and-authentication/discourse-id/regenerate	admin/config/discourse_id#regenerate_credentials		frontend/discourse/admin/templates/admin-config/login/discourse-id.gjs:36
+admin	ajax	PUT	/admin/config/login-and-authentication/discourse-id/settings	admin/config/discourse_id#update_settings		frontend/discourse/admin/templates/admin-config/login/discourse-id.gjs:61
+app	ajax	GET	/posts/:param/reply-history	posts#reply_history		frontend/discourse/app/adapters/post-reply-history.js:6
+app	ajax	GET	/posts/:param/replies	posts#replies	spec/requests/api/posts_spec.rb:180	frontend/discourse/app/adapters/post-reply.js:6
+app	ajax	POST	this.pathFor(store, type)	dynamic/external		frontend/discourse/app/adapters/post.js:18
+app	ajax	GET	this.pathFor(store, type, findArgs)	dynamic/external		frontend/discourse/app/adapters/rest.js:84
+app	ajax	GET	this.pathFor(store, type, findArgs)	dynamic/external		frontend/discourse/app/adapters/rest.js:88
+app	ajax	PUT	this.pathFor(store, type, id)	dynamic/external		frontend/discourse/app/adapters/rest.js:118
+app	ajax	POST	this.pathFor(store, type)	dynamic/external		frontend/discourse/app/adapters/rest.js:130
+app	ajax	DELETE	this.pathFor(store, type, record.get(this.primaryKey))	dynamic/external		frontend/discourse/app/adapters/rest.js:138
+app	ajax	GET	this.#url(filter, params)	dynamic/external		frontend/discourse/app/adapters/topic-list.js:11
+app	ajax	GET	/topics/similar_to	similar_topics#index		frontend/discourse/app/adapters/topic.js:7
+app	ajax	GET	/g/:param	groups#show		frontend/discourse/app/components/about-page-extra-groups.gjs:92
+app	ajax	GET	/g/:param/members	groups#members		frontend/discourse/app/components/about-page-extra-groups.gjs:103
+app	ajax	PUT	`${this.currentUser.path}/preferences/badge_title`	dynamic/external		frontend/discourse/app/components/badge-title.gjs:42
+app	ajax	PUT	/bookmarks/:param	bookmarks#update		frontend/discourse/app/components/bookmark-list.gjs:121
+app	ajax	GET	`${topicUrl}.json`	dynamic/external		frontend/discourse/app/components/category-card-contents.gjs:191
+app	ajax	GET	/u/random-username	users#generate_random_username		frontend/discourse/app/components/code-login-form.gjs:563
+app	ajax	POST	/uploads	uploads#create	spec/requests/api/uploads_spec.rb:15	frontend/discourse/app/components/code-login-form.gjs:944
+app	ajax	GET	/composer_messages/user_not_seen_in_a_while	composer_messages#user_not_seen_in_a_while		frontend/discourse/app/components/composer-messages.gjs:220
+app	ajax	POST	/u/confirm-session	users#confirm_session		frontend/discourse/app/components/dialog-messages/confirm-session.gjs:219
+app	ajax	POST	/u/confirm-session	users#confirm_session		frontend/discourse/app/components/dialog-messages/confirm-session.gjs:273
+app	ajax	POST	/u/confirm-session/email-code	users#send_confirm_session_email_code		frontend/discourse/app/components/dialog-messages/confirm-session.gjs:315
+app	ajax	POST	/u/confirm-session/email-code	users#send_confirm_session_email_code		frontend/discourse/app/components/dialog-messages/confirm-session.gjs:358
+app	ajax	POST	/u/confirm-session	users#confirm_session		frontend/discourse/app/components/dialog-messages/confirm-session.gjs:434
+app	ajax	POST	/dsa/report-illegal-content/verify-email	dsa_notices#verify_email		frontend/discourse/app/components/dsa-notice-form.gjs:102
+app	ajax	POST	/dsa/report-illegal-content	dsa_notices#create		frontend/discourse/app/components/dsa-notice-form.gjs:123
+app	ajax	POST	/dsa/report-illegal-content/verify-code	dsa_notices#verify_code		frontend/discourse/app/components/dsa-notice-form.gjs:149
+app	ajax	PUT	/posts/:param	posts#update	spec/requests/api/posts_spec.rb:122	frontend/discourse/app/components/embed-mode-composer.gjs:178
+app	ajax	GET	/posts/by_number/:param/:param	posts#by_number		frontend/discourse/app/components/expand-post.gjs:26
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/components/fast-edit.gjs:63
+app	ajax	POST	/groups/:param/test_email_settings	groups#test_email_settings		frontend/discourse/app/components/group-smtp-email-settings.gjs:74
+app	ajax	DELETE	/admin/impersonate	admin/impersonate#destroy		frontend/discourse/app/components/impersonation-notice.gjs:49
+app	ajax	PUT	/u/:param	users#update	spec/requests/api/users_spec.rb:94	frontend/discourse/app/components/language-switcher.gjs:66
+app	ajax	POST	/u/email-login	users#email_login		frontend/discourse/app/components/local-login-form.gjs:79
+app	ajax	POST	/associate/:param	users/associate_accounts#connect		frontend/discourse/app/components/modal/associate-account-confirm.gjs:21
+app	ajax	GET	/u/:param/activity	posts#user_posts_feed|users#show		frontend/discourse/app/components/modal/auth-token.gjs:31
+app	ajax	POST	/user_avatar/:param/refresh_gravatar	user_avatars#refresh_gravatar	spec/requests/api/users_spec.rb:604	frontend/discourse/app/components/modal/avatar-selector.gjs:256
+app	ajax	PUT	/u/:param	users#update	spec/requests/api/users_spec.rb:94	frontend/discourse/app/components/modal/content-language-preferences.gjs:138
+app	ajax	GET	/admin/customize/form-templates/preview	admin/form_templates#preview		frontend/discourse/app/components/modal/customize-form-template-view.gjs:29
+app	ajax	DELETE	/admin/customize/form-templates/:param	admin/form_templates#destroy		frontend/discourse/app/components/modal/customize-form-template-view.gjs:50
+app	ajax	GET	"edit-directory-columns.json"	dynamic/external		frontend/discourse/app/components/modal/edit-user-directory-columns-reorderable.gjs:57
+app	ajax	PUT	"edit-directory-columns.json"	dynamic/external		frontend/discourse/app/components/modal/edit-user-directory-columns-reorderable.gjs:80
+app	ajax	GET	"edit-directory-columns.json"	dynamic/external		frontend/discourse/app/components/modal/edit-user-directory-columns.gjs:34
+app	ajax	PUT	"edit-directory-columns.json"	dynamic/external		frontend/discourse/app/components/modal/edit-user-directory-columns.gjs:57
+app	ajax	PUT	/u/:param/feature-topic	users#feature_topic		frontend/discourse/app/components/modal/feature-topic-on-profile.gjs:24
+app	ajax	GET	/topics/feature_stats	topics#feature_stats		frontend/discourse/app/components/modal/feature-topic.gjs:92
+app	ajax	GET	/topics/feature_stats	topics#feature_stats		frontend/discourse/app/components/modal/feature-topic/bulk-pin-options.gjs:77
+app	ajax	POST	/session/forgot_password	session#forgot_password	spec/requests/api/users_spec.rb:799	frontend/discourse/app/components/modal/forgot-password.gjs:64
+app	ajax	GET	/n/:param/:param/activity	nested_topics#activity		frontend/discourse/app/components/modal/nested-activity-log.gjs:138
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/components/modal/post-translations.gjs:160
+app	ajax	GET	/pub/check-slug	published_pages#check_slug		frontend/discourse/app/components/modal/publish-page.gjs:114
+app	ajax	POST	/categories/reorder	categories#reorder		frontend/discourse/app/components/modal/reorder-categories.gjs:187
+app	ajax	PUT	/admin/site_settings/fixed_category_positions	pattern admin/site_settings#update		frontend/discourse/app/components/modal/reorder-categories.gjs:192
+app	ajax	POST	/sidebar_sections	sidebar_sections#create		frontend/discourse/app/components/modal/sidebar-section-form.gjs:682
+app	ajax	PUT	/sidebar_sections/reset/:param	sidebar_sections#reset		frontend/discourse/app/components/modal/sidebar-section-form.gjs:892
+app	ajax	DELETE	/sidebar_sections/:param	sidebar_sections#destroy		frontend/discourse/app/components/modal/sidebar-section-form.gjs:928
+app	ajax	PUT	/sidebar_sections/:param	sidebar_sections#update		frontend/discourse/app/components/modal/sidebar-section-form.gjs:973
+app	ajax	GET	/n/:param/:param/children/:param	nested_topics#children		frontend/discourse/app/components/nested/post-children.gjs:109
+app	ajax	GET	/n/:param/:param/children/:param	nested_topics#children		frontend/discourse/app/components/nested/post-children.gjs:154
+app	ajax	GET	/n/:param/:param/children/:param	nested_topics#children		frontend/discourse/app/components/nested/post.gjs:475
+app	ajax	GET	/posts/:param/cooked	posts#cooked		frontend/discourse/app/components/nested/post.gjs:556
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/components/post-text-selection.gjs:126
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/components/post/menu/buttons/add-translation.gjs:51
+app	ajax	GET	/post_action_users	post_action_users#index		frontend/discourse/app/components/post/menu/liked-users-menu.gjs:16
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/components/post/quoted-content.gjs:164
+app	ajax	DELETE	/reviewable_claimed_topics/:param	reviewable_claimed_topics#destroy		frontend/discourse/app/components/reviewable-claimed-topic.gjs:23
+app	ajax	GET	/admin/users/ip-info	admin/users#ip_info		frontend/discourse/app/components/reviewable/ip-lookup.gjs:74
+app	ajax	GET	/admin/users/total-others-with-same-ip	admin/users#total_other_accounts_with_same_ip		frontend/discourse/app/components/reviewable/ip-lookup.gjs:79
+app	ajax	DELETE	/admin/users/delete-others-with-same-ip	admin/users#delete_other_accounts_with_same_ip		frontend/discourse/app/components/reviewable/ip-lookup.gjs:117
+app	ajax	PUT	/review/:param/scrub	reviewables#scrub		frontend/discourse/app/components/reviewable/item.gjs:325
+app	ajax	PUT	/admin/users/:param/unsilence	admin/users#unsilence		frontend/discourse/app/components/reviewable/item.gjs:539
+app	ajax	DELETE	/reviewable_claimed_topics/:param	reviewable_claimed_topics#destroy		frontend/discourse/app/components/reviewable/item.gjs:588
+app	ajax	PUT	/review/:param/perform/:param	reviewables#perform		frontend/discourse/app/components/reviewable/item.gjs:686
+app	ajax	POST	/review/:param/notes	reviewable_notes#create		frontend/discourse/app/components/reviewable/note-form.gjs:91
+app	ajax	DELETE	/review/:param/notes/:param	reviewable_notes#destroy		frontend/discourse/app/components/reviewable/timeline.gjs:266
+app	ajax	PUT	/review/:param/scrub	reviewables#scrub		frontend/discourse/app/components/reviewable/user.gjs:58
+app	ajax	GET	/sidebar_sections	sidebar_sections#index		frontend/discourse/app/components/sidebar/user/custom-sections.gjs:21
+app	ajax	PUT	/sidebar_sections/:param	sidebar_sections#update		frontend/discourse/app/components/sidebar/user/sections.gjs:199
+app	ajax	DELETE	/tag/:param	tags#destroy		frontend/discourse/app/components/tag-settings.gjs:175
+app	ajax	PUT	/tag/:param/settings	tags#update_settings		frontend/discourse/app/components/tag-settings.gjs:214
+app	ajax	PUT	/n/:param/:param/toggle	nested_topics#toggle		frontend/discourse/app/components/topic-admin-menu.gjs:179
+app	ajax	GET	filter	dynamic/external		frontend/discourse/app/components/topic-map/topic-map-summary.gjs:186
+app	ajax	GET	/t/:param/view-stats	topic_view_stats#index		frontend/discourse/app/components/topic-map/topic-map-summary.gjs:220
+app	ajax	GET	/u/:param/user-menu-bookmarks	users#user_menu_bookmarks		frontend/discourse/app/components/user-menu/bookmarks-list.js:55
+app	ajax	GET	/u/:param/user-menu-private-messages	users#user_menu_messages		frontend/discourse/app/components/user-menu/messages-list.js:59
+app	ajax	GET	/notifications	notifications#index	spec/requests/api/notifications_spec.rb:14	frontend/discourse/app/components/user-menu/notifications-list.js:140
+app	ajax	PUT	/notifications/mark-read	notifications#mark_read	spec/requests/api/notifications_spec.rb:88	frontend/discourse/app/components/user-menu/notifications-list.js:201
+app	ajax	POST	/u/toggle-anon	users#toggle_anon		frontend/discourse/app/components/user-menu/profile-tab-content.gjs:116
+app	ajax	GET	/review/user-menu-list	reviewables#user_menu_list		frontend/discourse/app/components/user-menu/reviewables-list.js:27
+app	ajax	PUT	/u/rename_passkey/:param	users#rename_passkey		frontend/discourse/app/components/user-preferences/rename-passkey.gjs:28
+app	ajax	DELETE	`${this.endpoint}/${authorization.id}.json`	dynamic/external		frontend/discourse/app/components/user-preferences/user-mcp-authorizations.gjs:160
+app	ajax	GET	`${this.endpoint}.json`	dynamic/external		frontend/discourse/app/components/user-preferences/user-mcp-authorizations.gjs:194
+app	ajax	POST	/u/read-faq	users#read_faq		frontend/discourse/app/components/watch-read.gjs:40
+app	ajax	POST	/categories/:param/convert_nested_replies	categories#convert_nested_replies		frontend/discourse/app/connectors/category-custom-settings/nested-replies-settings-upsert.gjs:85
+app	ajax	PUT	/u/confirm-new-email/:param	users_email#confirm_new_email		frontend/discourse/app/controllers/confirm-new-email.js:20
+app	ajax	PUT	/u/confirm-old-email/:param	users_email#confirm_old_email		frontend/discourse/app/controllers/confirm-old-email.js:20
+app	ajax	POST	/session/email-login/:param	session#email_login		frontend/discourse/app/controllers/email-login.js:39
+app	ajax	GET	/search	search#show	spec/requests/api/search_spec.rb:13	frontend/discourse/app/controllers/full-page-search.js:893
+app	ajax	DELETE	/groups/:param/members	groups#remove_member	spec/requests/api/groups_spec.rb:190	frontend/discourse/app/controllers/group/index.js:143
+app	ajax	PUT	/groups/:param/owners	groups#add_owners		frontend/discourse/app/controllers/group/index.js:152
+app	ajax	DELETE	/admin/groups/:param/owners	admin/groups#remove_owner		frontend/discourse/app/controllers/group/index.js:163
+app	ajax	PUT	/admin/groups/:param/primary	admin/groups#set_primary		frontend/discourse/app/controllers/group/index.js:176
+app	ajax	PUT	/groups/:param/handle_membership_request	groups#handle_membership_request		frontend/discourse/app/controllers/group/requests.js:75
+app	ajax	DELETE	/groups/:param/members	groups#remove_member	spec/requests/api/groups_spec.rb:190	frontend/discourse/app/controllers/group/requests.js:97
+app	ajax	PUT	/invites/show/:param	invites#perform_accept_invitation		frontend/discourse/app/controllers/invites/show.js:480
+app	ajax	POST	/session/passkey/auth	session#passkey_login		frontend/discourse/app/controllers/login.js:174
+app	ajax	POST	/session	session#create		frontend/discourse/app/controllers/login.js:295
+app	ajax	GET	/n/:param/:param	nested_topics#show		frontend/discourse/app/controllers/nested.js:262
+app	ajax	PUT	/n/:param/:param/pin	nested_topics#pin		frontend/discourse/app/controllers/nested.js:496
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/controllers/nested.js:717
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/controllers/nested.js:869
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/controllers/nested.js:1004
+app	ajax	PUT	/u/password-reset/:param	users#password_reset_update		frontend/discourse/app/controllers/password-reset.js:152
+app	ajax	PUT	/u/:param/clear-featured-topic	users#clear_featured_topic		frontend/discourse/app/controllers/preferences/profile.js:123
+app	ajax	POST	/u/:param/preferences/revoke-auth-token	users#revoke_auth_token		frontend/discourse/app/controllers/preferences/security.js:254
+app	ajax	DELETE	/admin/unknown_reviewables/destroy	admin/unknown_reviewables#destroy		frontend/discourse/app/controllers/review/index.js:194
+app	ajax	PUT	/review/settings	reviewables#settings		frontend/discourse/app/controllers/review/settings.js:29
+app	ajax	POST	/session/2fa	session#second_factor_auth_perform		frontend/discourse/app/controllers/second-factor-auth.js:264
+app	ajax	?	response.callback_path	dynamic verb		frontend/discourse/app/controllers/second-factor-auth.js:273
+app	ajax	GET	/session/hp	session#get_honeypot_value		frontend/discourse/app/controllers/signup.js:481
+app	ajax	POST	/tags/bulk_create	tags#bulk_create		frontend/discourse/app/controllers/tags/index.js:121
+app	ajax	DELETE	/review/:param	reviewables#destroy		frontend/discourse/app/controllers/topic.js:605
+app	ajax	DELETE	/t/:param/timings	topics#destroy_timings		frontend/discourse/app/controllers/topic.js:871
+app	ajax	GET	/posts/:param/reply-ids	posts#reply_ids		frontend/discourse/app/controllers/topic.js:986
+app	ajax	GET	/posts/:param/permanently_delete_check	posts#permanently_delete_check		frontend/discourse/app/controllers/topic.js:1077
+app	ajax	GET	/posts/:param/reply-ids	posts#reply_ids		frontend/discourse/app/controllers/topic.js:1251
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/controllers/topic.js:2036
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/controllers/topic.js:2109
+app	ajax	GET	moreUrl	dynamic/external		frontend/discourse/app/controllers/user-activity/bookmarks.js:123
+app	ajax	DELETE	/review/:param	reviewables#destroy		frontend/discourse/app/controllers/user-activity/pending.js:23
+app	ajax	POST	/user-api-key/activate	user_api_keys#activate		frontend/discourse/app/controllers/user-api-key-activate.js:108
+app	ajax	POST	url	dynamic/external		frontend/discourse/app/controllers/user-api-key-activate.js:154
+app	ajax	POST	/user-api-key	user_api_keys#create		frontend/discourse/app/controllers/user-api-key-new.js:107
+app	ajax	POST	/user-api-key/otp	user_api_keys#create_otp		frontend/discourse/app/controllers/user-api-key-otp.js:34
+app	ajax	PUT	/notifications/mark-read	notifications#mark_read	spec/requests/api/notifications_spec.rb:88	frontend/discourse/app/controllers/user-notifications.js:80
+app	builder	GET	/badges	badges#index		frontend/discourse/app/data/builders/badges.ts:22
+app	builder	GET	/badges/:param	badges#show		frontend/discourse/app/data/builders/badges.ts:26
+app	builder	PUT	/admin/badges/:param	admin/badges#update	spec/requests/api/badges_spec.rb:55	frontend/discourse/app/data/builders/badges.ts:37
+app	builder	POST	/admin/badges	admin/badges#create	spec/requests/api/badges_spec.rb:32	frontend/discourse/app/data/builders/badges.ts:45
+app	builder	DELETE	/admin/badges/:param	admin/badges#destroy	spec/requests/api/badges_spec.rb:79	frontend/discourse/app/data/builders/badges.ts:49
+app	builder	DELETE	/bookmarks/:param	bookmarks#destroy		frontend/discourse/app/data/builders/bookmarks.ts:6
+app	builder	PUT	/bookmarks/:param/toggle_pin	bookmarks#toggle_pin		frontend/discourse/app/data/builders/bookmarks.ts:10
+app	builder	PUT	/bookmarks/bulk	bookmarks#bulk		frontend/discourse/app/data/builders/bookmarks.ts:20
+app	builder	POST	/t/:param/notifications	topics#set_notifications	spec/requests/api/topics_spec.rb:924	frontend/discourse/app/data/builders/topic-details.ts:10
+app	builder	PUT	/t/:param/remove-allowed-group	topics#remove_allowed_group		frontend/discourse/app/data/builders/topic-details.ts:21
+app	builder	PUT	/t/:param/remove-allowed-user	topics#remove_allowed_user		frontend/discourse/app/data/builders/topic-details.ts:32
+app	builder	GET	/user-badges/:param	user_badges#username	spec/requests/api/user_badges_spec.rb:39	frontend/discourse/app/data/builders/user-badges.ts:25
+app	builder	GET	/user_badges	user_badges#index		frontend/discourse/app/data/builders/user-badges.ts:38
+app	builder	GET	/user_badges	user_badges#index		frontend/discourse/app/data/builders/user-badges.ts:57
+app	builder	POST	/user_badges	user_badges#create	spec/requests/api/user_badges_spec.rb:16	frontend/discourse/app/data/builders/user-badges.ts:65
+app	builder	DELETE	/user_badges/:param	user_badges#destroy		frontend/discourse/app/data/builders/user-badges.ts:73
+app	builder	PUT	/user_badges/:param/toggle_favorite	user_badges#toggle_favorite		frontend/discourse/app/data/builders/user-badges.ts:78
+app	ajax	?	request.url	dynamic verb		frontend/discourse/app/data/handlers/discourse-rest.ts:23
+app	ajax	?	request.url	dynamic verb		frontend/discourse/app/data/handlers/json-api.ts:25
+app	$.ajax	GET	opts	dynamic/external		frontend/discourse/app/instance-initializers/message-bus.js:31
+app	fetch	GET	/session/current	session#current		frontend/discourse/app/instance-initializers/verify-session-after-restore.js:6
+app	ajax	POST	/admin/onboarding/events	admin/onboarding_events#create		frontend/discourse/app/lib/admin-onboarding.js:17
+app	ajax	GET	/session/csrf	blog/review_reader#csrf|session#csrf		frontend/discourse/app/lib/ajax.ts:101
+app	$.ajax	?	url	dynamic verb		frontend/discourse/app/lib/ajax.ts:255
+app	ajax	POST	/anonymous-action	anonymous_actions#create		frontend/discourse/app/lib/anonymous-action.js:20
+app	fetch	POST	/srv/pv	unmatched		frontend/discourse/app/lib/beacon-pageview.js:38
+app	ajax	GET	/tags/filter/search	tags#search		frontend/discourse/app/lib/category-tag-search.js:29
+app	beacon	POST	/clicks/track	clicks#track		frontend/discourse/app/lib/click-track.js:151
+app	ajax	POST	/clicks/track	clicks#track		frontend/discourse/app/lib/click-track.js:153
+app	ajax	GET	/color-scheme-stylesheet/:param:param	dynamic/external		frontend/discourse/app/lib/color-scheme-picker.js:61
+app	fetch	?	url	dynamic verb		frontend/discourse/app/lib/download-blob.js:96
+app	ajax	POST	/export_csv/export_entity	export_csv#export_entity		frontend/discourse/app/lib/export-csv.js:7
+app	ajax	GET	/tags/filter/search	tags#search		frontend/discourse/app/lib/filter-suggestions.js:327
+app	ajax	GET	/tag_groups/filter/search	tag_groups#search		frontend/discourse/app/lib/filter-suggestions.js:346
+app	ajax	GET	/groups/search	groups#search		frontend/discourse/app/lib/filter-suggestions.js:505
+app	ajax	GET	/u/search/users	users#search_users		frontend/discourse/app/lib/filter-suggestions.js:528
+app	ajax	POST	/u/:param/profile-flags	user_profile_flags#create		frontend/discourse/app/lib/flag-targets/profile-flag.js:63
+app	ajax	POST	/form-templates/render	form_templates#render_output		frontend/discourse/app/lib/form-template-validation.js:68
+app	fetch	GET	getURL(GIFS_CATEGORIES_URL)	dynamic/external		frontend/discourse/app/lib/gif-search.js:88
+app	fetch	GET	this.getEndpoint(this.query, this.offset)	dynamic/external		frontend/discourse/app/lib/gif-search.js:165
+app	ajax	GET	/hashtags/search	hashtags#search		frontend/discourse/app/lib/hashtag-autocomplete.js:119
+app	ajax	GET	/hashtags	hashtags#lookup		frontend/discourse/app/lib/hashtag-decorator.js:20
+app	ajax	GET	/hashtags/by-ids	hashtags#by_ids		frontend/discourse/app/lib/hashtag-types/base.js:25
+app	ajax	GET	/composer/mentions	composer#mentions		frontend/discourse/app/lib/link-mentions.js:93
+app	ajax	GET	/emojis/search-aliases	emojis#search_aliases		frontend/discourse/app/lib/load-emoji-search-aliases.js:6
+app	ajax	POST	endpoint	dynamic/external		frontend/discourse/app/lib/login-code-attempt.js:110
+app	ajax	POST	/session/forgot_password	session#forgot_password	spec/requests/api/users_spec.rb:799	frontend/discourse/app/lib/login-code-attempt.js:161
+app	ajax	GET	/session/hp	session#get_honeypot_value		frontend/discourse/app/lib/login-code-attempt.js:170
+app	ajax	POST	/session/login-code	session#create_login_code		frontend/discourse/app/lib/login-code-attempt.js:171
+app	ajax	GET	/permalink-check	permalinks#check		frontend/discourse/app/lib/permalink-check.js:6
+app	ajax	POST	/push_notifications/subscribe	push_notification#subscribe		frontend/discourse/app/lib/push-notifications.js:12
+app	ajax	POST	/push_notifications/unsubscribe	push_notification#unsubscribe		frontend/discourse/app/lib/push-notifications.js:140
+app	ajax	GET	BULK_REPORTS_ENDPOINT	dynamic/external		frontend/discourse/app/lib/reports-loader.js:60
+app	ajax	GET	/search/query	search#query		frontend/discourse/app/lib/search.js:202
+app	ajax	POST	/search/click	search#click		frontend/discourse/app/lib/search.js:546
+app	ajax	GET	/sidebar_sections/:param	sidebar_sections#show		frontend/discourse/app/lib/sidebar/section.js:80
+app	ajax	PUT	/sidebar_sections/:param/reorder	sidebar_sections#reorder		frontend/discourse/app/lib/sidebar/section.js:192
+app	ajax	PUT	/sidebar_sections/:param/move_link	sidebar_sections#move_link		frontend/discourse/app/lib/sidebar/section.js:204
+app	ajax	GET	/sidebar_sections/:param	sidebar_sections#show		frontend/discourse/app/lib/sidebar/user/community-section/admin-section.js:24
+app	ajax	GET	/svg-sprite/search/:param	svg_sprite#search		frontend/discourse/app/lib/svg-sprite-loader.js:109
+app	xhr	?	url	dynamic verb		frontend/discourse/app/lib/uppy-chunked-upload.js:266
+app	upload	POST	/uploads	uploads#create	spec/requests/api/uploads_spec.rb:15	frontend/discourse/app/lib/uppy/composer-upload.js:491
+app	ajax	POST	`${this.uploadRootPath}/create-multipart.json`	dynamic/external		frontend/discourse/app/lib/uppy/s3-multipart.js:85
+app	ajax	POST	`${this.uploadRootPath}/complete-multipart.json`	dynamic/external		frontend/discourse/app/lib/uppy/s3-multipart.js:169
+app	ajax	POST	`${this.uploadRootPath}/abort-multipart.json`	dynamic/external		frontend/discourse/app/lib/uppy/s3-multipart.js:205
+app	ajax	POST	`${this.uploadRootPath}/batch-presign-multipart-parts.json`	dynamic/external		frontend/discourse/app/lib/uppy/s3-multipart.js:268
+app	upload	POST	this.#xhrUploadUrl()	dynamic/external		frontend/discourse/app/lib/uppy/uppy-upload.js:509
+app	ajax	POST	`${this.config.uploadRootPath}/generate-presigned-put`	dynamic/external		frontend/discourse/app/lib/uppy/uppy-upload.js:546
+app	ajax	POST	`${this.config.uploadRootPath}/complete-external-upload`	dynamic/external		frontend/discourse/app/lib/uppy/uppy-upload.js:595
+app	ajax	POST	/u/action/send_activation_email	users#send_activation_email		frontend/discourse/app/lib/user-activation.js:6
+app	ajax	PUT	/u/update-activation-email	users#update_activation_email		frontend/discourse/app/lib/user-activation.js:13
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/lib/user-search.js:59
+app	ajax	GET	/session/passkey/challenge	session#passkey_challenge		frontend/discourse/app/lib/webauthn.js:141
+app	ajax	POST	/post_actions	post_actions#create	spec/requests/api/posts_spec.rb:242	frontend/discourse/app/models/action-summary.ts:81
+app	ajax	DELETE	/post_actions/:param	post_actions#destroy		frontend/discourse/app/models/action-summary.ts:122
+app	ajax	GET	/associated_groups	associated_groups#index		frontend/discourse/app/models/associated-group.ts:19
+app	ajax	GET	/categories	categories#index	spec/requests/api/categories_spec.rb:35	frontend/discourse/app/models/category-list.ts:182
+app	ajax	GET	/categories	categories#index	spec/requests/api/categories_spec.rb:35	frontend/discourse/app/models/category-list.ts:255
+app	ajax	GET	/categories/find	categories#find		frontend/discourse/app/models/category.ts:464
+app	ajax	GET	/categories/find	categories#find		frontend/discourse/app/models/category.ts:486
+app	ajax	GET	/c/:param/visible_groups	categories#visible_groups		frontend/discourse/app/models/category.ts:574
+app	ajax	GET	/c/:param/show	categories#show	spec/requests/api/categories_spec.rb:108	frontend/discourse/app/models/category.ts:580
+app	ajax	GET	/c/:param/find_by_slug	categories#find_by_slug		frontend/discourse/app/models/category.ts:586
+app	ajax	GET	/categories/hierarchical_search	categories#hierarchical_search		frontend/discourse/app/models/category.ts:715
+app	ajax	POST	/categories/search	categories#search		frontend/discourse/app/models/category.ts:770
+app	ajax	?	url	dynamic verb		frontend/discourse/app/models/category.ts:1161
+app	ajax	DELETE	/categories/:param	categories#destroy		frontend/discourse/app/models/category.ts:1237
+app	ajax	POST	url	dynamic/external		frontend/discourse/app/models/category.ts:1293
+app	ajax	GET	/categories/find	categories#find		frontend/discourse/app/models/category.ts:1350
+app	ajax	DELETE	/drafts/:param	drafts#destroy		frontend/discourse/app/models/draft.ts:19
+app	ajax	DELETE	/drafts/bulk_destroy	drafts#bulk_destroy		frontend/discourse/app/models/draft.ts:34
+app	ajax	GET	/drafts/:param	drafts#show		frontend/discourse/app/models/draft.ts:41
+app	ajax	POST	/drafts	drafts#create		frontend/discourse/app/models/draft.ts:57
+app	beacon	POST	/drafts	drafts#create		frontend/discourse/app/models/draft.ts:84
+app	ajax	GET	/form-templates	form_templates#index		frontend/discourse/app/models/form-template.ts:31
+app	ajax	GET	/form-templates/:param	form_templates#show		frontend/discourse/app/models/form-template.ts:41
+app	ajax	GET	/groups/search	groups#search		frontend/discourse/app/models/group.ts:193
+app	ajax	GET	/groups/:param/members	groups#members	spec/requests/api/groups_spec.rb:137	frontend/discourse/app/models/group.ts:218
+app	ajax	GET	/groups/:param/mentionable	groups#mentionable		frontend/discourse/app/models/group.ts:222
+app	ajax	GET	/groups/:param/messageable	groups#messageable		frontend/discourse/app/models/group.ts:226
+app	ajax	GET	/groups/check-name	groups#check_name		frontend/discourse/app/models/group.ts:235
+app	ajax	DELETE	/admin/groups/:param/owners	admin/groups#remove_owner		frontend/discourse/app/models/group.ts:478
+app	ajax	DELETE	/groups/:param/members	groups#remove_member	spec/requests/api/groups_spec.rb:190	frontend/discourse/app/models/group.ts:489
+app	ajax	DELETE	/groups/:param/leave	groups#leave		frontend/discourse/app/models/group.ts:497
+app	ajax	PUT	/groups/:param/members	groups#add_members	spec/requests/api/groups_spec.rb:164	frontend/discourse/app/models/group.ts:510
+app	ajax	PUT	/groups/:param/join	groups#join		frontend/discourse/app/models/group.ts:525
+app	ajax	PUT	/groups/:param/owners	groups#add_owners		frontend/discourse/app/models/group.ts:536
+app	ajax	POST	/admin/groups	admin/groups#create	spec/requests/api/groups_spec.rb:13	frontend/discourse/app/models/group.ts:655
+app	ajax	PUT	/groups/:param	groups#update	spec/requests/api/groups_spec.rb:84	frontend/discourse/app/models/group.ts:680
+app	ajax	DELETE	/admin/groups/:param	admin/groups#destroy	spec/requests/api/groups_spec.rb:35	frontend/discourse/app/models/group.ts:712
+app	ajax	GET	/groups/:param/logs	groups#histories		frontend/discourse/app/models/group.ts:726
+app	ajax	GET	/groups/:param/:param	unmatched		frontend/discourse/app/models/group.ts:771
+app	ajax	POST	/groups/:param/notifications	groups#set_notifications		frontend/discourse/app/models/group.ts:795
+app	ajax	POST	/groups/:param/request_membership	groups#request_membership		frontend/discourse/app/models/group.ts:804
+app	ajax	GET	/u/:param/invited	users#invited		frontend/discourse/app/models/invite.ts:92
+app	ajax	POST	/invites/reinvite-all	invites#resend_all_invites		frontend/discourse/app/models/invite.ts:104
+app	ajax	POST	/invites/destroy-all-expired	invites#destroy_all_expired		frontend/discourse/app/models/invite.ts:108
+app	ajax	PUT	/invites/:param	invites#update		frontend/discourse/app/models/invite.ts:155
+app	ajax	POST	/invites	invites#create	spec/requests/api/invites_spec.rb:9	frontend/discourse/app/models/invite.ts:159
+app	ajax	DELETE	/invites	invites#destroy		frontend/discourse/app/models/invite.ts:168
+app	ajax	POST	/invites/reinvite	invites#resend_invite		frontend/discourse/app/models/invite.ts:175
+app	ajax	GET	/about/live_post_counts	about#live_post_counts		frontend/discourse/app/models/live-post-counts.ts:16
+app	ajax	GET	/post_localizations/:param	post_localizations#show		frontend/discourse/app/models/post-localization.ts:20
+app	ajax	POST	/post_localizations/create_or_update	post_localizations#create_or_update		frontend/discourse/app/models/post-localization.ts:33
+app	ajax	PUT	/post_localizations/:param/locale	post_localizations#update_locale		frontend/discourse/app/models/post-localization.ts:47
+app	ajax	DELETE	/post_localizations/destroy	post_localizations#destroy		frontend/discourse/app/models/post-localization.ts:54
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/models/post-stream.ts:882
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/models/post-stream.ts:890
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/models/post-stream.ts:899
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/models/post-stream.ts:985
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/models/post-stream.ts:1019
+app	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	frontend/discourse/app/models/post-stream.ts:1074
+app	ajax	GET	/t/:param/posts	topics#posts	spec/requests/api/topics_spec.rb:13	frontend/discourse/app/models/post-stream.ts:1380
+app	ajax	GET	/t/:param/posts	topics#posts	spec/requests/api/topics_spec.rb:13	frontend/discourse/app/models/post-stream.ts:1442
+app	ajax	GET	/t/:param/excerpts	topics#excerpts		frontend/discourse/app/models/post-stream.ts:1507
+app	ajax	PUT	/posts/:param/bookmark	unmatched		frontend/discourse/app/models/post.ts:329
+app	ajax	DELETE	/posts/:param/bookmark	posts#destroy_bookmark		frontend/discourse/app/models/post.ts:336
+app	ajax	DELETE	/posts/destroy_many	posts#destroy_many		frontend/discourse/app/models/post.ts:347
+app	ajax	PUT	/posts/merge_posts	posts#merge_posts		frontend/discourse/app/models/post.ts:354
+app	ajax	GET	/posts/:param/revisions/:param	posts#revisions		frontend/discourse/app/models/post.ts:365
+app	ajax	PUT	/posts/:param/revisions/:param/hide	posts#hide_revision		frontend/discourse/app/models/post.ts:379
+app	ajax	DELETE	/posts/:param/revisions/permanently_delete	posts#permanently_delete_revisions		frontend/discourse/app/models/post.ts:387
+app	ajax	PUT	/posts/:param/revisions/:param/show	posts#show_revision		frontend/discourse/app/models/post.ts:396
+app	ajax	PUT	/posts/:param/revisions/:param/unlist	posts#unlist_revision		frontend/discourse/app/models/post.ts:405
+app	ajax	PUT	/posts/:param/revisions/:param/relist	posts#relist_revision		frontend/discourse/app/models/post.ts:414
+app	ajax	GET	/posts/:param/raw-email	posts#raw_email		frontend/discourse/app/models/post.ts:420
+app	ajax	PUT	/posts/:param/:param	unmatched		frontend/discourse/app/models/post.ts:892
+app	ajax	GET	/posts/:param/expand-embed	posts#expand_embed		frontend/discourse/app/models/post.ts:940
+app	ajax	PUT	/posts/:param/recover	posts#recover		frontend/discourse/app/models/post.ts:966
+app	ajax	DELETE	/posts/:param	posts#destroy	spec/requests/api/posts_spec.rb:153	frontend/discourse/app/models/post.ts:1062
+app	ajax	GET	/posts/:param/cooked	posts#cooked		frontend/discourse/app/models/post.ts:1114
+app	ajax	GET	/posts/:param/cooked	posts#cooked		frontend/discourse/app/models/post.ts:1128
+app	ajax	PUT	/posts/:param/rebake	posts#rebake		frontend/discourse/app/models/post.ts:1140
+app	ajax	PUT	/posts/:param/unhide	posts#unhide		frontend/discourse/app/models/post.ts:1146
+app	ajax	PUT	/posts/:param/revisions/:param/revert	posts#revert		frontend/discourse/app/models/post.ts:1239
+app	ajax	GET	/posts	posts#latest	spec/requests/api/posts_spec.rb:15	frontend/discourse/app/models/posts.ts:22
+app	ajax	?	/review/:param	dynamic verb		frontend/discourse/app/models/reviewable.ts:486
+app	ajax	GET	/:param.html	dynamic/external		frontend/discourse/app/models/static-page.ts:27
+app	ajax	GET	moreUrl	dynamic/external		frontend/discourse/app/models/topic-list.ts:327
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/models/topic-list.ts:364
+app	ajax	GET	/topic_localizations/:param/:param	topic_localizations#show		frontend/discourse/app/models/topic-localization.ts:18
+app	ajax	POST	/topic_localizations/create_or_update	topic_localizations#create_or_update		frontend/discourse/app/models/topic-localization.ts:26
+app	ajax	PUT	/topic_localizations/:param/locale	topic_localizations#update_locale		frontend/discourse/app/models/topic-localization.ts:40
+app	ajax	DELETE	/topic_localizations/destroy	topic_localizations#destroy		frontend/discourse/app/models/topic-localization.ts:47
+app	ajax	POST	/t/:param/timer	topics#timer	spec/requests/api/topics_spec.rb:993	frontend/discourse/app/models/topic-timer.ts:62
+app	ajax	GET	jsonUrl	dynamic/external		frontend/discourse/app/models/topic.ts:370
+app	ajax	PUT	topic.get("updateUrl") || topic.get("url")	dynamic/external		frontend/discourse/app/models/topic.ts:452
+app	ajax	GET	`${url}.json`	dynamic/external		frontend/discourse/app/models/topic.ts:534
+app	ajax	POST	/t/:param/change-owner	topics#change_post_owners		frontend/discourse/app/models/topic.ts:541
+app	ajax	PUT	/t/:param/change-timestamp	topics#change_timestamps	spec/requests/api/topics_spec.rb:958	frontend/discourse/app/models/topic.ts:557
+app	ajax	?	/topics/bulk	dynamic verb		frontend/discourse/app/models/topic.ts:601
+app	ajax	PUT	/topics/bulk	topics#bulk		frontend/discourse/app/models/topic.ts:632
+app	ajax	PUT	/topics/reset-new	topics#reset_new		frontend/discourse/app/models/topic.ts:685
+app	ajax	PUT	/topics/pm-reset-new	topics#private_message_reset_new		frontend/discourse/app/models/topic.ts:709
+app	ajax	GET	/t/id_for/:param	topics#id_for_slug		frontend/discourse/app/models/topic.ts:713
+app	ajax	PUT	/t/:param/slow_mode	topics#set_slow_mode		frontend/discourse/app/models/topic.ts:726
+app	ajax	PUT	`${this.updateUrl}/status`	dynamic/external		frontend/discourse/app/models/topic.ts:1201
+app	ajax	PUT	/t/:param/make-banner	topics#make_banner		frontend/discourse/app/models/topic.ts:1212
+app	ajax	PUT	/t/:param/remove-banner	topics#remove_banner		frontend/discourse/app/models/topic.ts:1218
+app	ajax	PUT	/t/:param/remove_bookmarks	topics#remove_bookmarks		frontend/discourse/app/models/topic.ts:1258
+app	ajax	POST	/t/:param/invite-group	topics#invite_group	spec/requests/api/topics_spec.rb:380	frontend/discourse/app/models/topic.ts:1301
+app	ajax	POST	/t/:param/invite	topics#invite	spec/requests/api/topics_spec.rb:322	frontend/discourse/app/models/topic.ts:1312
+app	ajax	POST	/invites	invites#create	spec/requests/api/invites_spec.rb:9	frontend/discourse/app/models/topic.ts:1323
+app	ajax	DELETE	/t/:param	topics#destroy	spec/requests/api/topics_spec.rb:239	frontend/discourse/app/models/topic.ts:1342
+app	ajax	PUT	/t/:param/recover	topics#recover		frontend/discourse/app/models/topic.ts:1377
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/models/topic.ts:1425
+app	ajax	PUT	/t/:param/clear-pin	topics#clear_pin		frontend/discourse/app/models/topic.ts:1434
+app	ajax	PUT	/t/:param/re-pin	topics#re_pin		frontend/discourse/app/models/topic.ts:1454
+app	ajax	PUT	/t/:param/archive-message	topics#archive_message		frontend/discourse/app/models/topic.ts:1464
+app	ajax	PUT	/t/:param/move-to-inbox	topics#move_to_inbox		frontend/discourse/app/models/topic.ts:1485
+app	ajax	PUT	/t/:param/publish	topics#publish		frontend/discourse/app/models/topic.ts:1503
+app	ajax	PUT	/t/:param/shared-draft	topics#update_shared_draft		frontend/discourse/app/models/topic.ts:1515
+app	ajax	?	/t/:param/convert-topic/:param	dynamic verb		frontend/discourse/app/models/topic.ts:1531
+app	ajax	PUT	/t/:param/reset-bump-date	topics#reset_bump_date		frontend/discourse/app/models/topic.ts:1535
+app	ajax	PUT	/t/:param/tags	topics#update_tags		frontend/discourse/app/models/topic.ts:1543
+app	ajax	POST	/t/:param/move-posts	topics#move_posts		frontend/discourse/app/models/topic.ts:1568
+app	ajax	POST	/t/:param/merge-topic	topics#merge_topic		frontend/discourse/app/models/topic.ts:1577
+app	ajax	DELETE	/user_badges/:param	user_badges#destroy		frontend/discourse/app/models/user-badge.ts:216
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/models/user-drafts-stream.ts:64
+app	ajax	GET	this.url	dynamic/external		frontend/discourse/app/models/user-posts-stream.ts:58
+app	ajax	GET	findUrl	dynamic/external		frontend/discourse/app/models/user-stream.ts:126
+app	ajax	DELETE	/session/:param	session#destroy		frontend/discourse/app/models/user.ts:1386
+app	ajax	POST	/user-api-key/revoke	user_api_keys#revoke		frontend/discourse/app/models/user.ts:1390
+app	ajax	POST	/user-api-key/undo-revoke	user_api_keys#undo_revoke		frontend/discourse/app/models/user.ts:1399
+app	ajax	PUT	/u/:param/preferences/username	users#username	spec/requests/api/users_spec.rb:277	frontend/discourse/app/models/user.ts:1430
+app	ajax	POST	/u/:param/preferences/email	users_email#create		frontend/discourse/app/models/user.ts:1437
+app	ajax	PUT	/u/:param/preferences/email	users_email#update	spec/requests/api/users_spec.rb:251	frontend/discourse/app/models/user.ts:1452
+app	ajax	PUT	/u/:param	users#update	spec/requests/api/users_spec.rb:94	frontend/discourse/app/models/user.ts:1528
+app	ajax	PUT	/u/:param/preferences/primary-email	users#update_primary_email		frontend/discourse/app/models/user.ts:1547
+app	ajax	DELETE	/u/:param/preferences/email	users#destroy_email		frontend/discourse/app/models/user.ts:1558
+app	ajax	POST	/session/forgot_password	session#forgot_password	spec/requests/api/users_spec.rb:799	frontend/discourse/app/models/user.ts:1572
+app	ajax	PUT	/u/:param/remove-password	users#remove_password		frontend/discourse/app/models/user.ts:1579
+app	ajax	POST	/u/second_factors	users#list_second_factors		frontend/discourse/app/models/user.ts:1585
+app	ajax	POST	/u/create_second_factor_security_key	users#create_second_factor_security_key		frontend/discourse/app/models/user.ts:1633
+app	ajax	POST	/u/register_second_factor_security_key	users#register_second_factor_security_key		frontend/discourse/app/models/user.ts:1639
+app	ajax	GET	/u/trusted-session	users#trusted_session		frontend/discourse/app/models/user.ts:1646
+app	ajax	POST	/u/create_passkey	users#create_passkey		frontend/discourse/app/models/user.ts:1652
+app	ajax	POST	/u/register_passkey	users#register_passkey		frontend/discourse/app/models/user.ts:1658
+app	ajax	DELETE	/u/delete_passkey/:param	users#delete_passkey		frontend/discourse/app/models/user.ts:1665
+app	ajax	POST	/u/create_second_factor_totp	users#create_second_factor_totp		frontend/discourse/app/models/user.ts:1671
+app	ajax	POST	/u/enable_second_factor_totp	users#enable_second_factor_totp		frontend/discourse/app/models/user.ts:1680
+app	ajax	PUT	/u/disable_second_factor	users#disable_second_factor		frontend/discourse/app/models/user.ts:1690
+app	ajax	PUT	/u/second_factor	users#update_second_factor		frontend/discourse/app/models/user.ts:1701
+app	ajax	PUT	/u/security_key	users#update_security_key		frontend/discourse/app/models/user.ts:1717
+app	ajax	PUT	/u/second_factor	users#update_second_factor		frontend/discourse/app/models/user.ts:1733
+app	ajax	PUT	/u/second_factors_backup	users#create_second_factor_backup		frontend/discourse/app/models/user.ts:1745
+app	ajax	POST	/u/:param/preferences/revoke-account	users#revoke_account		frontend/discourse/app/models/user.ts:1751
+app	ajax	GET	/user_actions/:param	user_actions#show		frontend/discourse/app/models/user.ts:1758
+app	ajax	GET	/u/:param	users#show	spec/requests/api/users_spec.rb:50	frontend/discourse/app/models/user.ts:1811
+app	ajax	GET	/u/:param/staff-info	users#staff_info		frontend/discourse/app/models/user.ts:1874
+app	ajax	PUT	/u/:param/preferences/avatar/pick	users#pick_avatar	spec/requests/api/users_spec.rb:203	frontend/discourse/app/models/user.ts:1886
+app	ajax	PUT	/u/:param/preferences/avatar/select	users#select_avatar		frontend/discourse/app/models/user.ts:1897
+app	ajax	POST	/invites	invites#create	spec/requests/api/invites_spec.rb:9	frontend/discourse/app/models/user.ts:1918
+app	ajax	POST	/invites	invites#create	spec/requests/api/invites_spec.rb:9	frontend/discourse/app/models/user.ts:1929
+app	ajax	DELETE	/u/:param	users#destroy		frontend/discourse/app/models/user.ts:1937
+app	ajax	PUT	/u/:param/notification_level	users#notification_level		frontend/discourse/app/models/user.ts:1957
+app	ajax	PUT	/u/:param	users#update	spec/requests/api/users_spec.rb:94	frontend/discourse/app/models/user.ts:1978
+app	ajax	GET	/u/:param/emails	users#check_emails	spec/requests/api/users_spec.rb:850	frontend/discourse/app/models/user.ts:1985
+app	ajax	GET	/u/:param/summary	users#summary		frontend/discourse/app/models/user.ts:2004
+app	ajax	PUT	/admin/users/:param/primary_group	admin/users#primary_group		frontend/discourse/app/models/user.ts:2089
+app	ajax	POST	/do-not-disturb	do_not_disturb#create		frontend/discourse/app/models/user.ts:2096
+app	ajax	DELETE	/do-not-disturb	do_not_disturb#destroy		frontend/discourse/app/models/user.ts:2106
+app	ajax	GET	/u/check_username	users#check_username		frontend/discourse/app/models/user.ts:2160
+app	ajax	GET	/u/check_email	users#check_email		frontend/discourse/app/models/user.ts:2166
+app	ajax	GET	/u/recent-searches	users#recent_searches		frontend/discourse/app/models/user.ts:2170
+app	ajax	DELETE	/u/recent-searches	users#reset_recent_searches		frontend/discourse/app/models/user.ts:2174
+app	ajax	POST	/u	users#create		frontend/discourse/app/models/user.ts:2226
+app	ajax	PUT	/u/:param	users#update	spec/requests/api/users_spec.rb:94	frontend/discourse/app/models/user.ts:2235
+app	ajax	GET	/about	blog/articles#about|about#index		frontend/discourse/app/routes/about.js:11
+app	ajax	GET	/associate/:param	users/associate_accounts#connect_info		frontend/discourse/app/routes/associate-account.js:23
+app	ajax	GET	/u/confirm-new-email/:param	users_email#show_confirm_new_email		frontend/discourse/app/routes/confirm-new-email.js:11
+app	ajax	GET	/u/confirm-old-email/:param	users_email#show_confirm_old_email		frontend/discourse/app/routes/confirm-old-email.js:11
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/routes/discovery/categories.js:103
+app	ajax	GET	/categories_and_:param	dynamic/external		frontend/discourse/app/routes/discovery/categories.js:139
+app	ajax	GET	/session/email-login/:param	session#email_login_info		frontend/discourse/app/routes/email-login.js:12
+app	ajax	GET	/search	search#show	spec/requests/api/search_spec.rb:13	frontend/discourse/app/routes/full-page-search.js:60
+app	ajax	GET	/g/:param/permissions	groups#permissions		frontend/discourse/app/routes/group/permissions.js:17
+app	ajax	GET	/invites/:param	invites#show		frontend/discourse/app/routes/invites/show.js:21
+app	ajax	GET	/u/confirm-email-token/:param	users#confirm_email_token		frontend/discourse/app/routes/password-reset.js:24
+app	ajax	GET	/session/2fa	session#second_factor_auth_show		frontend/discourse/app/routes/second-factor-auth.js:16
+app	ajax	GET	/tag/:param/info	tags#info		frontend/discourse/app/routes/tag/legacy-redirect.js:12
+app	ajax	GET	/tag/:param/info	tags#info		frontend/discourse/app/routes/tag/show.js:65
+app	ajax	GET	/tag/:param/info	tags#info		frontend/discourse/app/routes/tags/legacy-redirect.js:12
+app	ajax	GET	/n/:param/:param/context/:param	nested_topics#context		frontend/discourse/app/routes/topic/from-params.js:392
+app	ajax	GET	/n/:param/:param	nested_topics#show		frontend/discourse/app/routes/topic/from-params.js:398
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/routes/user-activity/bookmarks.js:85
+app	ajax	GET	/user-api-key/activate	user_api_keys#activate		frontend/discourse/app/routes/user-api-key-activate.js:15
+app	ajax	GET	/user-api-key/new	user_api_keys#new		frontend/discourse/app/routes/user-api-key-new.js:24
+app	ajax	GET	/user-api-key/otp	user_api_keys#otp		frontend/discourse/app/routes/user-api-key-otp.js:18
+app	ajax	GET	/tags/personal_messages/:param	tags#personal_messages		frontend/discourse/app/routes/user-private-messages/tags/index.js:11
+app	ajax	GET	/directory-columns	directory_columns#index		frontend/discourse/app/routes/users.js:52
+app	ajax	POST	/bookmarks	bookmarks#create		frontend/discourse/app/services/bookmark-api.js:18
+app	ajax	DELETE	/bookmarks/:param	bookmarks#destroy		frontend/discourse/app/services/bookmark-api.js:30
+app	ajax	PUT	/bookmarks/:param	bookmarks#update		frontend/discourse/app/services/bookmark-api.js:36
+app	ajax	GET	/admin/config/design-wizard	admin/config/design_wizard#index		frontend/discourse/app/services/design-wizard.js:285
+app	ajax	GET	/admin/config/design-wizard	admin/config/design_wizard#index		frontend/discourse/app/services/design-wizard.js:317
+app	ajax	PUT	/admin/config/design-wizard	admin/config/design_wizard#update		frontend/discourse/app/services/design-wizard.js:566
+app	ajax	PUT	/admin/config/design-wizard	admin/config/design_wizard#update		frontend/discourse/app/services/design-wizard.js:605
+app	ajax	PUT	/admin/config/design-wizard	admin/config/design_wizard#update		frontend/discourse/app/services/design-wizard.js:627
+app	ajax	GET	/session/current	session#current		frontend/discourse/app/services/embed-auth-flow.js:121
+app	ajax	GET	/session/current	session#current		frontend/discourse/app/services/embed-auth-flow.js:194
+app	ajax	GET	/emojis	emojis#index		frontend/discourse/app/services/emoji-store.js:46
+app	ajax	PUT	/admin/groups/automatic_membership_count	admin/groups#automatic_membership_count		frontend/discourse/app/services/group-automatic-members-dialog.js:22
+app	beacon	POST	getURL(ENGAGEMENT_PATH)	dynamic/external		frontend/discourse/app/services/human-activity-tracker.js:37
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/services/keyboard-shortcuts.js:484
+app	ajax	GET	/srv/status	forums#status		frontend/discourse/app/services/network-connectivity.js:42
+app	ajax	GET	/u/:param/private-message-topic-tracking-state	users#private_message_topic_tracking_state		frontend/discourse/app/services/pm-topic-tracking-state.js:259
+app	ajax	GET	/presence/get	presence#get		frontend/discourse/app/services/presence.js:344
+app	beacon	POST	/presence/update	presence#update		frontend/discourse/app/services/presence.js:512
+app	ajax	POST	/presence/update	presence#update		frontend/discourse/app/services/presence.js:571
+app	ajax	POST	/topics/timings	topics#timings		frontend/discourse/app/services/screen-track.js:204
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/services/store.ts:442
+app	ajax	GET	url	dynamic/external		frontend/discourse/app/services/store.ts:458
+app	ajax	PUT	/user-status	user_status#set		frontend/discourse/app/services/user-status.js:16
+app	ajax	DELETE	/user-status	user_status#clear		frontend/discourse/app/services/user-status.js:31
+app	ajax	GET	/admin/search/all	admin/search#index		frontend/discourse/app/static/command-center/providers/admin-provider.js:46
+app	ajax	GET	/tags/filter/search	tags#search		frontend/discourse/app/static/command-center/providers/search-provider.js:294
+app	ajax	GET	/u/search/users	users#search_users		frontend/discourse/app/static/command-center/providers/search-provider.js:376
+app	fetch	GET	url	dynamic/external		frontend/discourse/app/static/dev-tools/bundle-analyzer/components/modal.gjs:103
+app	ajax	GET	/hashtags	hashtags#lookup		frontend/discourse/app/static/prosemirror/extensions/hashtag.js:258
+app	fetch	GET	dataURI	dynamic/external		frontend/discourse/app/static/prosemirror/extensions/image.js:430
+app	fetch	GET	dataURI	dynamic/external		frontend/discourse/app/static/prosemirror/extensions/image.js:520
+app	ajax	GET	/composer/mentions	composer#mentions		frontend/discourse/app/static/prosemirror/extensions/mention.js:192
+app	ajax	GET	/wizard	wizard#index		frontend/discourse/app/static/wizard/models/wizard.js:6
+app	ajax	PUT	/wizard/steps/:param	steps#update		frontend/discourse/app/static/wizard/models/wizard.js:154
+app	ajax	GET	/session/hp	session#get_honeypot_value		frontend/discourse/app/templates/activate-account.gjs:44
+app	ajax	PUT	/u/activate-account/:param	users#perform_account_activation		frontend/discourse/app/templates/activate-account.gjs:52
+app	ajax	GET	/calendar-subscriptions	calendar_subscriptions#show		frontend/discourse/app/templates/preferences/calendar-subscriptions.gjs:41
+app	ajax	POST	/calendar-subscriptions	calendar_subscriptions#create		frontend/discourse/app/templates/preferences/calendar-subscriptions.gjs:52
+app	ajax	DELETE	/calendar-subscriptions	calendar_subscriptions#destroy		frontend/discourse/app/templates/preferences/calendar-subscriptions.gjs:78
+app	ajax	POST	/access-control/evaluate	access_control_lists#evaluate		frontend/discourse/app/ui-kit/d-access-control-field.gjs:53
+app	ajax	GET	ACCESS_CONTROL_GRANTEE_SEARCH_URL	dynamic/external		frontend/discourse/app/ui-kit/d-access-control/-internals/grantee-chooser.gjs:76
+app	ajax	GET	/svg-sprite/picker-search	svg_sprite#icon_picker_search		frontend/discourse/app/ui-kit/d-icon-grid-picker/content.gjs:504
+pretty-text	ajax	GET	/inline-onebox	inline_onebox#show		frontend/discourse/pretty-text/inline-oneboxer.ts:60
+pretty-text	ajax	GET	/onebox	onebox#show		frontend/discourse/pretty-text/oneboxer.ts:93
+pretty-text	ajax	POST	/uploads/lookup-urls	uploads#lookup_urls		frontend/discourse/pretty-text/upload-short-url.ts:90
+scripts	fetch	GET	pollUrl	dynamic/external		frontend/discourse/scripts/js/embed-application.js:47
+scripts	fetch	POST	`${root}/srv/pv`	dynamic/external		frontend/discourse/scripts/js/pageview.js:25
+select-kit	ajax	GET	url	dynamic/external		frontend/discourse/select-kit/services/tag-utils.js:14
+automation	ajax	PUT	/append-last-checked-by/:param	discourse_automation/append_last_checked_by#post_checked		plugins/automation/assets/javascripts/discourse/initializers/append-by-listener.js:6
+blog	ajax	GET	/blog-editor	blog/editor#index		plugins/blog/assets/javascripts/discourse/components/blog-dashboard.gjs:203
+blog	ajax	POST	/blog-editor/publications/:param/prepare	blog/editor#prepare		plugins/blog/assets/javascripts/discourse/components/blog-dashboard.gjs:233
+blog	ajax	POST	/blog-editor/drafts-category	blog/editor#drafts_category		plugins/blog/assets/javascripts/discourse/components/blog-dashboard.gjs:264
+blog	ajax	GET	/blog-editor	blog/editor#index		plugins/blog/assets/javascripts/discourse/components/blog-dashboard.gjs:286
+blog	ajax	GET	this.#url("/changes")	dynamic/external		plugins/blog/assets/javascripts/discourse/components/blog-publication-panel.gjs:209
+blog	ajax	GET	this.#url("")	dynamic/external		plugins/blog/assets/javascripts/discourse/components/blog-publication-panel.gjs:253
+blog	ajax	GET	/blog-editor/publications/:param/feedback	blog/reviews#topic_feedback		plugins/blog/assets/javascripts/discourse/components/blog-publication-panel.gjs:392
+blog	ajax	?	this.#url(suffix)	dynamic verb		plugins/blog/assets/javascripts/discourse/components/blog-publication-panel.gjs:427
+blog	ajax	GET	this.#url("")	dynamic/external		plugins/blog/assets/javascripts/discourse/components/blog-publication-panel.gjs:428
+blog	ajax	POST	/blog/review/feedback	blog/review_reader#feedback		plugins/blog/assets/javascripts/discourse/components/blog-review.gjs:30
+blog	ajax	?	`${this.baseUrl}${path}`	dynamic verb		plugins/blog/assets/javascripts/discourse/components/modal/blog-reviews.gjs:153
+blog	ajax	GET	/blog-editor	blog/editor#index		plugins/blog/assets/javascripts/discourse/routes/blog-editor.js:23
+blog	ajax	GET	/blog/review	blog/review_reader#show		plugins/blog/assets/javascripts/discourse/routes/blog-review.js:34
+boards	ajax	DELETE	/boards/api/boards/:param/cards/:param	boards/api/cards#destroy		plugins/boards/assets/javascripts/discourse/components/boards-add-from-topic-column-submenu.gjs:51
+boards	ajax	PUT	/boards/api/boards/:param/check-constraint-mismatches	boards/api/boards#check_constraint_mismatches		plugins/boards/assets/javascripts/discourse/components/boards-add-from-topic-column-submenu.gjs:91
+boards	ajax	POST	/boards/api/boards/:param/cards	boards/api/cards#create		plugins/boards/assets/javascripts/discourse/components/boards-add-from-topic-column-submenu.gjs:141
+boards	ajax	GET	/boards/api/boards/available	boards/api/boards#available		plugins/boards/assets/javascripts/discourse/components/boards-add-from-topic-menu.gjs:104
+boards	ajax	DELETE	/boards/api/boards/:param/cards/:param	boards/api/cards#destroy		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:311
+boards	ajax	PUT	/boards/api/boards/:param/cards/:param	boards/api/cards#update		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:324
+boards	ajax	POST	/boards/api/boards/:param/cards	boards/api/cards#create		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:381
+boards	ajax	POST	/boards/api/boards/:param/cards	boards/api/cards#create		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:398
+boards	ajax	POST	/boards/api/boards/:param/move-column	boards/api/boards#move_column		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:550
+boards	ajax	DELETE	/boards/api/boards/:param/columns/:param/cards	boards/api/cards#clear		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:637
+boards	ajax	PUT	/boards/api/boards/:param	boards/api/boards#update		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:691
+boards	ajax	DELETE	/boards/api/boards/:param	boards/api/boards#destroy		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:718
+boards	ajax	GET	/boards/api/boards/:param	boards/api/boards#show		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:823
+boards	ajax	PUT	/boards/api/boards/:param/cards/:param	boards/api/cards#update		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:932
+boards	ajax	PUT	/boards/api/boards/:param/check-constraint-mismatches	boards/api/boards#check_constraint_mismatches		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:984
+boards	ajax	POST	/boards/api/boards/:param/cards	boards/api/cards#create		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:1039
+boards	ajax	?	url	dynamic verb		plugins/boards/assets/javascripts/discourse/components/boards-board-viewer.gjs:1230
+boards	ajax	POST	/boards/api/boards	boards/api/boards#create		plugins/boards/assets/javascripts/discourse/components/boards-page.gjs:65
+boards	ajax	POST	/boards/api/boards/:param/:param	unmatched		plugins/boards/assets/javascripts/discourse/components/modal/boards-archive.gjs:48
+boards	ajax	GET	/boards/api/boards/:param	boards/api/boards#show		plugins/boards/assets/javascripts/discourse/components/modal/boards-archive.gjs:62
+boards	ajax	POST	/boards/api/boards/:param/constraint-preview	boards/api/boards#constraint_preview		plugins/boards/assets/javascripts/discourse/components/modal/boards-board-settings.gjs:200
+boards	ajax	GET	/boards/api/boards/:param/cards/:param	boards/api/cards#show		plugins/boards/assets/javascripts/discourse/components/modal/boards-card-detail.gjs:79
+boards	ajax	POST	/boards/api/boards/:param/cards/:param/view	boards/api/cards#view		plugins/boards/assets/javascripts/discourse/components/modal/boards-card-detail.gjs:148
+boards	ajax	GET	/posts/by_number/:param/1	pattern posts#by_number		plugins/boards/assets/javascripts/discourse/components/modal/boards-topic-card-detail.gjs:94
+boards	ajax	POST	/boards/api/boards/:param/cards/:param/view	boards/api/cards#view		plugins/boards/assets/javascripts/discourse/components/modal/boards-topic-card-detail.gjs:111
+boards	ajax	PUT	/boards/api/boards/:param/cards/:param	boards/api/cards#update		plugins/boards/assets/javascripts/discourse/initializers/boards-keyboard-shortcuts.js:63
+boards	ajax	GET	/boards/api/boards/:param	boards/api/boards#show		plugins/boards/assets/javascripts/discourse/routes/boards-board-card.js:14
+boards	ajax	GET	/boards/api/boards/:param	boards/api/boards#show		plugins/boards/assets/javascripts/discourse/routes/boards-board-configure.js:14
+boards	ajax	GET	/boards/api/boards/:param	boards/api/boards#show		plugins/boards/assets/javascripts/discourse/routes/boards-board.js:19
+boards	ajax	GET	/boards/api/boards	boards/api/boards#index		plugins/boards/assets/javascripts/discourse/routes/boards.js:13
+chat	ajax	GET	/chat/api/search	chat/api/search#index		plugins/chat/assets/javascripts/discourse/components/chat-channel-filter.gjs:116
+chat	ajax	POST	/chat/dismiss-retention-reminder	chat/chat#dismiss_retention_reminder		plugins/chat/assets/javascripts/discourse/components/chat-retention-reminder.gjs:24
+chat	ajax	GET	/chat/api/search	chat/api/search#index		plugins/chat/assets/javascripts/discourse/components/chat-search.gjs:64
+chat	ajax	GET	/chat/api/chatables	chat/api/chatables#index		plugins/chat/assets/javascripts/discourse/components/chat/message-creator/lib/chatables-loader.js:87
+chat	ajax	POST	/slugs	slugs#generate		plugins/chat/assets/javascripts/discourse/components/chat/modal/create-channel.gjs:245
+chat	ajax	POST	/slugs	slugs#generate		plugins/chat/assets/javascripts/discourse/components/chat/routes/channel-settings.gjs:284
+chat	ajax	GET	/chat/api/channels	chat/api/channels#index		plugins/chat/assets/javascripts/discourse/components/upsert-category/chat.gjs:67
+chat	ajax	GET	/chat/api/chatables	chat/api/chatables#index		plugins/chat/assets/javascripts/discourse/initializers/chat-keyboard-shortcuts.js:31
+chat	ajax	GET	/chat/api/chatables	chat/api/chatables#index		plugins/chat/assets/javascripts/discourse/initializers/chat-keyboard-shortcuts.js:485
+chat	ajax	GET	url	dynamic/external		plugins/chat/assets/javascripts/discourse/lib/collection.js:98
+chat	ajax	GET	/hashtags/by-ids	hashtags#by_ids		plugins/chat/assets/javascripts/discourse/lib/group-chat-transcripts.js:305
+chat	wrapper	POST	/chat/admin/export/messages	chat/admin/export#export_messages		plugins/chat/assets/javascripts/discourse/services/chat-admin-api.js:10
+chat	ajax	POST	/chat/admin:param	dynamic/external		plugins/chat/assets/javascripts/discourse/services/chat-admin-api.js:14
+chat	wrapper	GET	/chat/api/channels/:param	chat/api/channels#show		plugins/chat/assets/javascripts/discourse/services/chat-api.js:22
+chat	wrapper	GET	/chat/api/channels/:param/threads/:param/messages	chat/api/channel_thread_messages#index		plugins/chat/assets/javascripts/discourse/services/chat-api.js:26
+chat	wrapper	GET	/chat/api/channels/:param/messages	chat/api/channel_messages#index		plugins/chat/assets/javascripts/discourse/services/chat-api.js:34
+chat	wrapper	POST	/chat/api/channels/:param/messages/:param/flags	chat/api/channels_messages_flags#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:58
+chat	wrapper	GET	/chat/api/channels/:param/threads/:param	chat/api/channel_threads#show		plugins/chat/assets/javascripts/discourse/services/chat-api.js:75
+chat	collection	GET	/chat/api/channels/:param/threads	chat/api/channel_threads#index		plugins/chat/assets/javascripts/discourse/services/chat-api.js:88
+chat	collection	GET	/chat/api/channels	chat/api/channels#index		plugins/chat/assets/javascripts/discourse/services/chat-api.js:103
+chat	wrapper	POST	/chat/api/channels/:param/messages/moves	chat/api/channels_messages_moves#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:131
+chat	wrapper	DELETE	/chat/api/channels/:param	chat/api/channels#destroy		plugins/chat/assets/javascripts/discourse/services/chat-api.js:146
+chat	wrapper	POST	/chat/api/channels	chat/api/channels#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:165
+chat	wrapper	GET	/chat/api/category-chatables/:param/permissions	chat/api/category_chatables#permissions		plugins/chat/assets/javascripts/discourse/services/chat-api.js:176
+chat	ajax	POST	/chat/:param	chat/api/channel_messages#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:194
+chat	wrapper	DELETE	/chat/api/channels/:param/messages/:param/streaming	chat/api/channels_messages_streaming#destroy		plugins/chat/assets/javascripts/discourse/services/chat-api.js:218
+chat	wrapper	DELETE	/chat/api/channels/:param/messages/:param	chat/api/channel_messages#destroy		plugins/chat/assets/javascripts/discourse/services/chat-api.js:230
+chat	wrapper	DELETE	/chat/api/channels/:param/messages	chat/api/channel_messages#bulk_destroy		plugins/chat/assets/javascripts/discourse/services/chat-api.js:240
+chat	wrapper	POST	/chat/api/channels/:param/archives	chat/api/channels_archives#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:257
+chat	wrapper	PUT	/chat/api/channels/:param	chat/api/channels#update		plugins/chat/assets/javascripts/discourse/services/chat-api.js:271
+chat	wrapper	POST	/chat/api/channels/:param/threads	chat/api/channel_threads#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:283
+chat	wrapper	POST	/chat/api/channels/:param/messages/:param/interactions	chat/api/channels_messages_interactions#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:298
+chat	wrapper	PUT	/chat/api/channels/:param/status	chat/api/channels_status#update		plugins/chat/assets/javascripts/discourse/services/chat-api.js:311
+chat	collection	GET	/chat/api/channels/:param/memberships	chat/api/channels_memberships#index		plugins/chat/assets/javascripts/discourse/services/chat-api.js:320
+chat	wrapper	GET	/chat/api/me/channels	chat/api/current_user_channels#index		plugins/chat/assets/javascripts/discourse/services/chat-api.js:336
+chat	wrapper	POST	/chat/api/channels/:param/memberships/me	chat/api/channels_current_user_membership#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:345
+chat	wrapper	DELETE	/chat/api/channels/:param/memberships/me/follows	chat/api/channels_current_user_membership_follows#destroy		plugins/chat/assets/javascripts/discourse/services/chat-api.js:356
+chat	wrapper	PUT	/chat/api/channels/:param/memberships/me	chat/api/channels_current_user_membership#update		plugins/chat/assets/javascripts/discourse/services/chat-api.js:369
+chat	wrapper	DELETE	/chat/api/channels/:param/memberships/me	chat/api/channels_current_user_membership#destroy		plugins/chat/assets/javascripts/discourse/services/chat-api.js:379
+chat	collection	GET	/chat/api/me/threads	chat/api/current_user_threads#index		plugins/chat/assets/javascripts/discourse/services/chat-api.js:394
+chat	wrapper	PUT	/chat/api/channels/:param/notifications-settings/me	chat/api/channels_current_user_notifications_settings#update		plugins/chat/assets/javascripts/discourse/services/chat-api.js:406
+chat	wrapper	PUT	/chat/api/channels/:param/threads/:param/notifications-settings/me	chat/api/channel_threads_current_user_notifications_settings#update		plugins/chat/assets/javascripts/discourse/services/chat-api.js:422
+chat	wrapper	POST	/chat/api/channels/:param/threads/:param/mark-thread-title-prompt-seen/me	chat/api/channel_threads_current_user_title_prompt_seen#update		plugins/chat/assets/javascripts/discourse/services/chat-api.js:435
+chat	ajax	POST	endpoint	dynamic/external		plugins/chat/assets/javascripts/discourse/services/chat-api.js:453
+chat	ajax	PUT	/chat/:param/react/:param	chat/chat#react		plugins/chat/assets/javascripts/discourse/services/chat-api.js:473
+chat	ajax	GET	/chat/:param/:param/reactions-users	chat/chat#message_reactions_users		plugins/chat/assets/javascripts/discourse/services/chat-api.js:483
+chat	wrapper	PUT	/chat/api/channels/:param/messages/:param/restore	chat/api/channel_messages#restore		plugins/chat/assets/javascripts/discourse/services/chat-api.js:496
+chat	ajax	PUT	/chat/:param/:param/rebake	chat/chat#rebake		plugins/chat/assets/javascripts/discourse/services/chat-api.js:508
+chat	wrapper	PUT	/chat/api/channels/:param/messages/:param	chat/api/channel_messages#update		plugins/chat/assets/javascripts/discourse/services/chat-api.js:523
+chat	wrapper	PUT	/chat/api/channels/read	chat/api/channels_read#update_all		plugins/chat/assets/javascripts/discourse/services/chat-api.js:535
+chat	wrapper	GET	/chat/api/chatables	chat/api/chatables#index		plugins/chat/assets/javascripts/discourse/services/chat-api.js:546
+chat	wrapper	PUT	/chat/api/channels/:param/read	chat/api/channels_read#update		plugins/chat/assets/javascripts/discourse/services/chat-api.js:559
+chat	wrapper	PUT	/chat/api/channels/:param/threads/:param/read	chat/api/channels_threads_read#update		plugins/chat/assets/javascripts/discourse/services/chat-api.js:575
+chat	wrapper	PUT	/chat/api/channels/:param/threads/:param	chat/api/channel_threads#update		plugins/chat/assets/javascripts/discourse/services/chat-api.js:589
+chat	ajax	POST	/chat/:param/quote	chat/chat#quote_messages		plugins/chat/assets/javascripts/discourse/services/chat-api.js:599
+chat	wrapper	POST	/chat/api/channels/:param/invites	chat/api/channels_invites#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:614
+chat	wrapper	POST	/chat/api/channels/:param/memberships	chat/api/channels_memberships#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:629
+chat	wrapper	DELETE	/chat/api/channels/:param/memberships/:param	chat/api/channels_memberships#destroy		plugins/chat/assets/javascripts/discourse/services/chat-api.js:642
+chat	wrapper	POST	/chat/api/channels/:param/messages/:param/pin	chat/api/channel_pins#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:646
+chat	wrapper	DELETE	/chat/api/channels/:param/messages/:param/pin	chat/api/channel_pins#destroy		plugins/chat/assets/javascripts/discourse/services/chat-api.js:652
+chat	wrapper	POST	/chat/api/channels/:param/messages/:param/broadcast	chat/api/channel_message_broadcast#create		plugins/chat/assets/javascripts/discourse/services/chat-api.js:658
+chat	wrapper	DELETE	/chat/api/channels/:param/messages/:param/broadcast	chat/api/channel_message_broadcast#destroy		plugins/chat/assets/javascripts/discourse/services/chat-api.js:664
+chat	wrapper	GET	/chat/api/channels/:param/pins	chat/api/channel_pins#index		plugins/chat/assets/javascripts/discourse/services/chat-api.js:670
+chat	wrapper	PUT	/chat/api/channels/:param/pins/read	chat/api/channel_pins#mark_read		plugins/chat/assets/javascripts/discourse/services/chat-api.js:688
+chat	ajax	GET	/chat/api:param	dynamic/external		plugins/chat/assets/javascripts/discourse/services/chat-api.js:692
+chat	ajax	PUT	/chat/api:param	dynamic/external		plugins/chat/assets/javascripts/discourse/services/chat-api.js:699
+chat	ajax	POST	/chat/api:param	dynamic/external		plugins/chat/assets/javascripts/discourse/services/chat-api.js:706
+chat	ajax	DELETE	/chat/api:param	dynamic/external		plugins/chat/assets/javascripts/discourse/services/chat-api.js:713
+chat	ajax	GET	/chat/api/mentions/groups	chat/api/hints#check_group_mentions		plugins/chat/assets/javascripts/discourse/services/chat-composer-warnings-tracker.js:63
+chat	ajax	GET	/chat/api/message-oneboxes	chat/api/message_oneboxes#index		plugins/chat/assets/javascripts/discourse/services/chat-message-oneboxes.js:133
+chat	ajax	POST	/chat/api/direct-message-channels	chat/api/direct_messages#create		plugins/chat/assets/javascripts/discourse/services/chat.js:398
+chat	ajax	GET	/chat/direct_messages	chat/direct_messages#index		plugins/chat/assets/javascripts/discourse/services/chat.js:427
+chat	fetch	GET	baseUrl + "/session/csrf"	dynamic/external		plugins/chat/assets/service-worker/chat-service-worker-extensions.js:44
+chat	fetch	POST	baseUrl + "/chat/" + encodeURIComponent(channelId)	dynamic/external		plugins/chat/assets/service-worker/chat-service-worker-extensions.js:66
+chat	fetch	PUT	baseUrl + "/chat/" + encodeURIComponent(channelId) + "/react/" + encodeURIComponent(messageId)	dynamic/external		plugins/chat/assets/service-worker/chat-service-worker-extensions.js:88
+checklist	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	plugins/checklist/assets/javascripts/discourse/initializers/checklist.js:548
+checklist	ajax	PUT	/checklist/toggle	checklist/checkboxes#toggle		plugins/checklist/assets/javascripts/discourse/initializers/checklist.js:757
+discourse-adplugin	ajax	POST	/ad_plugin/ad_impressions	ad_plugin/ad_impressions#create		plugins/discourse-adplugin/assets/javascripts/discourse/components/ad-component.js:195
+discourse-adplugin	beacon	POST	url	dynamic/external		plugins/discourse-adplugin/assets/javascripts/discourse/components/ad-component.js:219
+discourse-adplugin	ajax	PATCH	url	dynamic/external		plugins/discourse-adplugin/assets/javascripts/discourse/components/ad-component.js:221
+discourse-adplugin	ajax	GET	MAP_URL	dynamic/external		plugins/discourse-adplugin/assets/javascripts/discourse/services/dfp-config.js:57
+discourse-ai	ajax	POST	/admin/plugins/discourse-ai/ai-agents/:param/create-user	discourse_ai/admin/ai_agents#create_user		plugins/discourse-ai/assets/javascripts/discourse/admin/models/ai-agent.js:84
+discourse-ai	ajax	POST	/admin/plugins/discourse-ai/ai-decision-models/test	discourse_ai/admin/ai_decision_models#test		plugins/discourse-ai/assets/javascripts/discourse/admin/models/ai-decision-model.js:22
+discourse-ai	ajax	POST	/admin/plugins/discourse-ai/ai-embeddings/test	discourse_ai/admin/ai_embeddings#test		plugins/discourse-ai/assets/javascripts/discourse/admin/models/ai-embedding.js:32
+discourse-ai	ajax	GET	/admin/plugins/discourse-ai/ai-llms/:param/deletion	discourse_ai/admin/ai_llms#deletion		plugins/discourse-ai/assets/javascripts/discourse/admin/models/ai-llm.js:36
+discourse-ai	ajax	DELETE	/admin/plugins/discourse-ai/ai-llms/:param	discourse_ai/admin/ai_llms#destroy		plugins/discourse-ai/assets/javascripts/discourse/admin/models/ai-llm.js:40
+discourse-ai	ajax	POST	/admin/plugins/discourse-ai/ai-llms/test	discourse_ai/admin/ai_llms#test		plugins/discourse-ai/assets/javascripts/discourse/admin/models/ai-llm.js:47
+discourse-ai	ajax	POST	path	dynamic/external		plugins/discourse-ai/assets/javascripts/discourse/admin/models/ai-mcp-server.js:66
+discourse-ai	ajax	DELETE	/admin/plugins/discourse-ai/ai-mcp-servers/:param/oauth/disconnect	discourse_ai/admin/ai_mcp_servers#oauth_disconnect		plugins/discourse-ai/assets/javascripts/discourse/admin/models/ai-mcp-server.js:74
+discourse-ai	ajax	GET	identity	dynamic/external		plugins/discourse-ai/assets/javascripts/discourse/components/ai-artifact-node-view.gjs:114
+discourse-ai	ajax	GET	/discourse-ai/ai-bot/artifact-shares/eligibility/:param	discourse_ai/ai_bot/artifact_shares#eligibility		plugins/discourse-ai/assets/javascripts/discourse/components/ai-artifact-share.gjs:33
+discourse-ai	ajax	PUT	/posts/:param	posts#update	spec/requests/api/posts_spec.rb:122	plugins/discourse-ai/assets/javascripts/discourse/components/ai-bot-docked-composer.gjs:572
+discourse-ai	ajax	POST	/discourse-ai/ai-moderation/dsa-classifications/:param/suggest	discourse_ai/ai_moderation/dsa_classifications#suggest		plugins/discourse-ai/assets/javascripts/discourse/components/ai-dsa-classification-suggestion.gjs:40
+discourse-ai	ajax	GET	/discourse-ai/embeddings/semantic-search	discourse_ai/embeddings/embeddings#search		plugins/discourse-ai/assets/javascripts/discourse/components/ai-full-page-search.gjs:232
+discourse-ai	ajax	POST	/discourse-ai/ai-helper/suggest	discourse_ai/ai_helper/assistant#suggest		plugins/discourse-ai/assets/javascripts/discourse/components/ai-post-helper-menu.gjs:169
+discourse-ai	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	plugins/discourse-ai/assets/javascripts/discourse/components/ai-post-helper-menu.gjs:247
+discourse-ai	ajax	POST	fetchUrl	dynamic/external		plugins/discourse-ai/assets/javascripts/discourse/components/ai-post-helper-menu.gjs:310
+discourse-ai	ajax	PUT	/discourse-ai/summarization/regen_gist	discourse_ai/summarization/summary#regen_gist		plugins/discourse-ai/assets/javascripts/discourse/components/ai-regen-summaries-buttons.gjs:35
+discourse-ai	ajax	PUT	/discourse-ai/summarization/regen_summary	discourse_ai/summarization/summary#regen_summary		plugins/discourse-ai/assets/javascripts/discourse/components/ai-regen-summaries-buttons.gjs:70
+discourse-ai	ajax	PUT	/review/:param/perform/:param	reviewables#perform		plugins/discourse-ai/assets/javascripts/discourse/components/ai-review-bulk.gjs:247
+discourse-ai	ajax	GET	/review/bulk/summary	discourse_ai/ai_moderation/reviewable_suggestions#summary		plugins/discourse-ai/assets/javascripts/discourse/components/ai-review-scan-summary.gjs:41
+discourse-ai	ajax	POST	/review/bulk/scan	discourse_ai/ai_moderation/reviewable_suggestions#scan		plugins/discourse-ai/assets/javascripts/discourse/components/ai-review-scan-summary.gjs:137
+discourse-ai	ajax	PUT	/u/:param	users#update	spec/requests/api/users_spec.rb:94	plugins/discourse-ai/assets/javascripts/discourse/components/ai-search-discoveries.gjs:280
+discourse-ai	ajax	POST	/discourse-ai/discoveries/continue-convo	discourse_ai/discover/discoveries#continue_convo		plugins/discourse-ai/assets/javascripts/discourse/components/ai-search-discoveries.gjs:323
+discourse-ai	ajax	POST	/discourse-ai/ai-helper/:param	unmatched		plugins/discourse-ai/assets/javascripts/discourse/components/ai-split-topic-suggester.gjs:50
+discourse-ai	ajax	GET	/review/:param	reviewables#show		plugins/discourse-ai/assets/javascripts/discourse/components/ai-tool-approval.gjs:97
+discourse-ai	ajax	PUT	/review/:param/perform/:param	reviewables#perform		plugins/discourse-ai/assets/javascripts/discourse/components/ai-tool-approval.gjs:122
+discourse-ai	ajax	POST	/admin/plugins/discourse-ai/ai-tools/:param/test	discourse_ai/admin/ai_tools#test		plugins/discourse-ai/assets/javascripts/discourse/components/ai-tool-test.gjs:59
+discourse-ai	ajax	POST	/discourse-ai/summarization/channels/:param	discourse_ai/summarization/chat_summary#show		plugins/discourse-ai/assets/javascripts/discourse/components/chat-channel-summary-panel.gjs:219
+discourse-ai	ajax	POST	/discourse-ai/discoveries/continue-convo	discourse_ai/discover/discoveries#continue_convo		plugins/discourse-ai/assets/javascripts/discourse/components/legacy-ai-search-discoveries.gjs:171
+discourse-ai	ajax	POST	`${this.endpoint}.json`	dynamic/external		plugins/discourse-ai/assets/javascripts/discourse/components/modal/ai-artifact-share-modal.gjs:48
+discourse-ai	ajax	PUT	/discourse-ai/ai-bot/artifact-shares/:param	discourse_ai/ai_bot/artifact_shares#update		plugins/discourse-ai/assets/javascripts/discourse/components/modal/ai-artifact-share-modal.gjs:67
+discourse-ai	ajax	DELETE	/discourse-ai/ai-bot/artifact-shares/:param	discourse_ai/ai_bot/artifact_shares#destroy		plugins/discourse-ai/assets/javascripts/discourse/components/modal/ai-artifact-share-modal.gjs:159
+discourse-ai	ajax	POST	/admin/plugins/discourse-ai/ai-secrets	discourse_ai/admin/ai_secrets#create		plugins/discourse-ai/assets/javascripts/discourse/components/modal/ai-secret-create-modal.gjs:22
+discourse-ai	ajax	?	url	dynamic verb		plugins/discourse-ai/assets/javascripts/discourse/components/modal/ai-summary-modal.gjs:148
+discourse-ai	ajax	POST	/admin/plugins/discourse-ai/ai-theme-translations	discourse_ai/admin/ai_theme_translations#create		plugins/discourse-ai/assets/javascripts/discourse/components/modal/ai-theme-translation-modal.gjs:53
+discourse-ai	ajax	GET	/discourse-ai/ai-bot/show-debug-info/:param	discourse_ai/ai_bot/bot#show_debug_info_by_id		plugins/discourse-ai/assets/javascripts/discourse/components/modal/debug-ai-modal.gjs:147
+discourse-ai	ajax	GET	/discourse-ai/ai-bot/post/:param/show-debug-info	discourse_ai/ai_bot/bot#show_debug_info		plugins/discourse-ai/assets/javascripts/discourse/components/modal/debug-ai-modal.gjs:169
+discourse-ai	ajax	POST	/discourse-ai/ai-helper/stream_suggestion	discourse_ai/ai_helper/assistant#stream_suggestion		plugins/discourse-ai/assets/javascripts/discourse/components/modal/diff-modal.gjs:136
+discourse-ai	ajax	POST	/discourse-ai/ai-bot/shared-ai-conversations	discourse_ai/ai_bot/shared_ai_conversations#create		plugins/discourse-ai/assets/javascripts/discourse/components/modal/share-full-topic-modal.gjs:53
+discourse-ai	ajax	DELETE	/discourse-ai/ai-bot/shared-ai-conversations/:param	discourse_ai/ai_bot/shared_ai_conversations#destroy		plugins/discourse-ai/assets/javascripts/discourse/components/modal/share-full-topic-modal.gjs:110
+discourse-ai	ajax	POST	/admin/plugins/discourse-ai/ai-spam/test	discourse_ai/admin/ai_spam#test		plugins/discourse-ai/assets/javascripts/discourse/components/modal/spam-test-modal.gjs:29
+discourse-ai	ajax	POST	/discourse-ai/ai-helper/suggest	discourse_ai/ai_helper/assistant#suggest		plugins/discourse-ai/assets/javascripts/discourse/components/modal/thumbnail-suggestions.gjs:38
+discourse-ai	ajax	POST	/discourse-ai/ai-bot/post/:param/stop-streaming	discourse_ai/ai_bot/bot#stop_streaming_response		plugins/discourse-ai/assets/javascripts/discourse/components/post-menu/ai-cancel-streaming-button.gjs:13
+discourse-ai	ajax	POST	/discourse-ai/ai-bot/post/:param/retry	discourse_ai/ai_bot/bot#retry_response		plugins/discourse-ai/assets/javascripts/discourse/components/post-menu/ai-retry-streaming-button.gjs:34
+discourse-ai	ajax	POST	/discourse-ai/ai-bot/post/:param/stop-streaming	discourse_ai/ai_bot/bot#stop_streaming_response		plugins/discourse-ai/assets/javascripts/discourse/components/post/meta-data/ai-cancel-streaming.gjs:17
+discourse-ai	ajax	GET	/admin/plugins/discourse-ai/rag-document-fragments/files/status	discourse_ai/admin/rag_document_fragments#indexing_status_check		plugins/discourse-ai/assets/javascripts/discourse/components/rag-uploader.gjs:44
+discourse-ai	ajax	DELETE	/discourse-ai/ai-bot/:param/:param	unmatched		plugins/discourse-ai/assets/javascripts/discourse/components/shared-artifacts-list.gjs:193
+discourse-ai	ajax	GET	SHARES_URL	dynamic/external		plugins/discourse-ai/assets/javascripts/discourse/components/shared-artifacts-list.gjs:226
+discourse-ai	ajax	DELETE	/discourse-ai/ai-bot/shared-ai-conversations/:param	discourse_ai/ai_bot/shared_ai_conversations#destroy		plugins/discourse-ai/assets/javascripts/discourse/components/shared-conversations-list.gjs:158
+discourse-ai	ajax	GET	SHARES_URL	dynamic/external		plugins/discourse-ai/assets/javascripts/discourse/components/shared-conversations-list.gjs:171
+discourse-ai	ajax	GET	/admin/plugins/discourse-ai/admin-dashboard-highlights	discourse_ai/admin/admin_dashboard_highlights#show		plugins/discourse-ai/assets/javascripts/discourse/connectors/admin-dashboard-highlights-before-kpis/ai-admin-dashboard-highlight.gjs:41
+discourse-ai	ajax	POST	/discourse-ai/ai-helper/suggest	discourse_ai/ai_helper/assistant#suggest		plugins/discourse-ai/assets/javascripts/discourse/connectors/fast-edit-footer-after/ai-edit-suggestion-button.gjs:34
+discourse-ai	ajax	POST	/discourse-ai/translate/posts/:param	discourse_ai/translation/translation#translate		plugins/discourse-ai/assets/javascripts/discourse/connectors/post-menu-translations-dropdown/ai-post-menu-translation-extras.gjs:50
+discourse-ai	ajax	GET	/discourse-ai/embeddings/quick-search	discourse_ai/embeddings/embeddings#quick_search		plugins/discourse-ai/assets/javascripts/discourse/connectors/search-menu-results-bottom/ai-quick-search.gjs:132
+discourse-ai	ajax	POST	/discourse-ai/ai-helper/suggest_category	discourse_ai/ai_helper/assistant#suggest_category		plugins/discourse-ai/assets/javascripts/discourse/initializers/ai-category-chooser-inline-suggester.js:48
+discourse-ai	ajax	GET	/discourse-ai/concepts/filter/search	discourse_ai/inferred_concepts/concepts#search		plugins/discourse-ai/assets/javascripts/discourse/initializers/ai-concepts-filter.js:10
+discourse-ai	ajax	POST	/discourse-ai/ai-helper/suggest_tags	discourse_ai/ai_helper/assistant#suggest_tags		plugins/discourse-ai/assets/javascripts/discourse/initializers/ai-tag-chooser-inline-suggester.js:53
+discourse-ai	ajax	POST	/discourse-ai/translate/topics/:param	discourse_ai/translation/translation#schedule_topic		plugins/discourse-ai/assets/javascripts/discourse/initializers/ai-translation-topic-admin.gjs:34
+discourse-ai	ajax	GET	/discourse-ai/ai-bot/shared-ai-conversations/preview/:param	discourse_ai/ai_bot/shared_ai_conversations#preview		plugins/discourse-ai/assets/javascripts/discourse/lib/ai-bot-helper.js:61
+discourse-ai	ajax	POST	/discourse-ai/ai-helper/suggest_title	discourse_ai/ai_helper/assistant#suggest_title		plugins/discourse-ai/assets/javascripts/discourse/lib/ai-helper-suggestions.js:16
+discourse-ai	ajax	GET	/filter	list#filter		plugins/discourse-ai/assets/javascripts/discourse/lib/ai-search-cited-topics.js:105
+discourse-ai	ajax	?	fetchURL	dynamic verb		plugins/discourse-ai/assets/javascripts/discourse/lib/ai-topic-summary.js:70
+discourse-ai	ajax	GET	url	dynamic/external		plugins/discourse-ai/assets/javascripts/discourse/lib/copy-conversation.js:35
+discourse-ai	ajax	POST	url	dynamic/external		plugins/discourse-ai/assets/javascripts/discourse/lib/open-topic-from-query.js:7
+discourse-ai	ajax	GET	/review/bulk	discourse_ai/ai_moderation/reviewable_suggestions#index		plugins/discourse-ai/assets/javascripts/discourse/routes/review/bulk.js:23
+discourse-ai	ajax	GET	/discourse-ai/ai-bot/artifact-shares	discourse_ai/ai_bot/artifact_shares#index		plugins/discourse-ai/assets/javascripts/discourse/routes/user-activity/shared-ai-artifacts.js:26
+discourse-ai	ajax	GET	/discourse-ai/ai-bot/shared-ai-conversations	discourse_ai/ai_bot/shared_ai_conversations#index		plugins/discourse-ai/assets/javascripts/discourse/routes/user-activity/shared-ai-conversations.js:26
+discourse-ai	ajax	POST	/discourse-ai/ai-bot/conversations	discourse_ai/ai_bot/conversations#create		plugins/discourse-ai/assets/javascripts/discourse/services/ai-bot-conversations-hidden-submit.js:73
+discourse-ai	ajax	POST	/posts	posts#create	spec/requests/api/posts_spec.rb:42	plugins/discourse-ai/assets/javascripts/discourse/services/ai-bot-docked-submit.js:67
+discourse-ai	ajax	POST	/discourse-ai/ai-bot/post/:param/stop-streaming	discourse_ai/ai_bot/bot#stop_streaming_response		plugins/discourse-ai/assets/javascripts/discourse/services/ai-bot-streaming-state.js:108
+discourse-ai	ajax	GET	/discourse-ai/ai-bot/conversations	discourse_ai/ai_bot/conversations#index		plugins/discourse-ai/assets/javascripts/discourse/services/ai-conversations-sidebar-manager.js:185
+discourse-ai	ajax	PUT	/discourse-ai/ai-bot/conversations/:param/starred	discourse_ai/ai_bot/conversations#update_starred		plugins/discourse-ai/assets/javascripts/discourse/services/ai-conversations-sidebar-manager.js:231
+discourse-ai	ajax	GET	/discourse-ai/credits/status	discourse_ai/ai_credits#status		plugins/discourse-ai/assets/javascripts/discourse/services/ai-credits.js:144
+discourse-ai	ajax	POST	/discourse-ai/discoveries/continue-convo	discourse_ai/discover/discoveries#continue_convo		plugins/discourse-ai/assets/javascripts/discourse/services/ai-search-session.js:334
+discourse-ai	ajax	PUT	/discourse-ai/discoveries/tabs	discourse_ai/discover/discoveries#record_tabs		plugins/discourse-ai/assets/javascripts/discourse/services/ai-search-session.js:553
+discourse-ai	ajax	GET	/discourse-ai/discoveries/recent	discourse_ai/discover/discoveries#recent		plugins/discourse-ai/assets/javascripts/discourse/services/discobot-discoveries.js:153
+discourse-ai	ajax	DELETE	/discourse-ai/discoveries/recent	discourse_ai/discover/discoveries#clear_recent		plugins/discourse-ai/assets/javascripts/discourse/services/discobot-discoveries.js:176
+discourse-ai	ajax	POST	/discourse-ai/discoveries/reply	discourse_ai/discover/discoveries#reply		plugins/discourse-ai/assets/javascripts/discourse/services/discobot-discoveries.js:239
+discourse-ai	ajax	POST	/discourse-ai/discoveries/reply	discourse_ai/discover/discoveries#reply		plugins/discourse-ai/assets/javascripts/discourse/services/legacy-discobot-discoveries.js:101
+discourse-ai	ajax	GET	/discourse-ai/post-image-captions/:param	discourse_ai/post_image_captions#index		plugins/discourse-ai/assets/javascripts/discourse/services/post-image-caption-editor.js:80
+discourse-ai	ajax	PUT	/discourse-ai/post-image-captions/:param/:param	discourse_ai/post_image_captions#update		plugins/discourse-ai/assets/javascripts/discourse/services/post-image-caption-editor.js:86
+discourse-assign	ajax	GET	/assign/members/:param	discourse_assign/assign#group_members		plugins/discourse-assign/assets/javascripts/discourse/controllers/group/assigned.js:55
+discourse-assign	ajax	GET	/assign/members/:param	discourse_assign/assign#group_members		plugins/discourse-assign/assets/javascripts/discourse/controllers/group/assigned.js:83
+discourse-assign	ajax	GET	/assign/members/:param	discourse_assign/assign#group_members		plugins/discourse-assign/assets/javascripts/discourse/routes/group/assigned.js:9
+discourse-assign	ajax	PUT	/assign/unassign	discourse_assign/assign#unassign		plugins/discourse-assign/assets/javascripts/discourse/services/task-actions.js:34
+discourse-assign	ajax	PUT	/assign/assign	discourse_assign/assign#assign		plugins/discourse-assign/assets/javascripts/discourse/services/task-actions.js:74
+discourse-assign	ajax	PUT	path	dynamic/external		plugins/discourse-assign/assets/javascripts/discourse/services/task-actions.js:100
+discourse-assign	ajax	PUT	/assign/assign	discourse_assign/assign#assign		plugins/discourse-assign/assets/javascripts/discourse/services/task-actions.js:116
+discourse-assign	ajax	GET	/assign/suggestions	discourse_assign/assign#suggestions		plugins/discourse-assign/assets/javascripts/discourse/services/task-actions.js:143
+discourse-captcha	ajax	POST	/captcha/:param/create	unmatched		plugins/discourse-captcha/assets/javascripts/pre-initializers/h-captcha.js:41
+discourse-chat-integration	ajax	GET	/chat-transcript/:param	discourse_chat_integration/public#post_transcript		plugins/discourse-chat-integration/assets/javascripts/discourse/routes/transcript.js:23
+discourse-data-explorer	ajax	POST	/admin/plugins/discourse-data-explorer/queries/generate	discourse_data_explorer/query#generate_with_ai		plugins/discourse-data-explorer/assets/javascripts/discourse/components/data-explorer-workflow-ai-query.gjs:73
+discourse-data-explorer	ajax	GET	/session/csrf	blog/review_reader#csrf|session#csrf		plugins/discourse-data-explorer/assets/javascripts/discourse/components/query-result-download-buttons.gjs:85
+discourse-data-explorer	ajax	POST	/admin/plugins/discourse-data-explorer/queries/generate	discourse_data_explorer/query#generate_with_ai		plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/edit.js:331
+discourse-data-explorer	ajax	?	/admin/dashboard/reports/mount	dynamic verb		plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/edit.js:414
+discourse-data-explorer	ajax	POST	/admin/plugins/discourse-data-explorer/queries/:param/run	discourse_data_explorer/query#run		plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/edit.js:580
+discourse-data-explorer	ajax	?	/admin/dashboard/reports/mount	dynamic verb		plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/index.js:115
+discourse-data-explorer	ajax	DELETE	/admin/plugins/discourse-data-explorer/queries/:param	discourse_data_explorer/query#destroy		plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/index.js:141
+discourse-data-explorer	ajax	POST	/admin/plugins/discourse-data-explorer/queries/generate	discourse_data_explorer/query#generate_with_ai		plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/new.js:201
+discourse-data-explorer	ajax	POST	/admin/plugins/discourse-data-explorer/queries/preview	discourse_data_explorer/query#preview		plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/admin-plugins/show/explorer/new.js:255
+discourse-data-explorer	ajax	POST	/g/:param/reports/:param/run	discourse_data_explorer/query#group_reports_run		plugins/discourse-data-explorer/assets/javascripts/discourse/controllers/group/reports/show.js:71
+discourse-data-explorer	builder	GET	/api/data-explorer/queries	discourse_data_explorer/queries#index		plugins/discourse-data-explorer/assets/javascripts/discourse/data/builders/queries.js:10
+discourse-data-explorer	ajax	GET	/admin/plugins/discourse-data-explorer/groups	discourse_data_explorer/query#groups		plugins/discourse-data-explorer/assets/javascripts/discourse/routes/admin-plugins/show/explorer/edit.js:25
+discourse-data-explorer	ajax	GET	/admin/plugins/discourse-data-explorer/schema	discourse_data_explorer/query#schema		plugins/discourse-data-explorer/assets/javascripts/discourse/routes/admin-plugins/show/explorer/edit.js:26
+discourse-data-explorer	ajax	GET	/admin/plugins/discourse-data-explorer/queries/tags	discourse_data_explorer/query#tags		plugins/discourse-data-explorer/assets/javascripts/discourse/routes/admin-plugins/show/explorer/edit.js:29
+discourse-data-explorer	ajax	GET	/admin/plugins/discourse-data-explorer/queries/:param	discourse_data_explorer/query#show		plugins/discourse-data-explorer/assets/javascripts/discourse/routes/admin-plugins/show/explorer/edit.js:30
+discourse-data-explorer	ajax	GET	/admin/plugins/discourse-data-explorer/queries/tags	discourse_data_explorer/query#tags		plugins/discourse-data-explorer/assets/javascripts/discourse/routes/admin-plugins/show/explorer/index.js:29
+discourse-data-explorer	ajax	GET	/admin/plugins/discourse-data-explorer/schema	discourse_data_explorer/query#schema		plugins/discourse-data-explorer/assets/javascripts/discourse/routes/admin-plugins/show/explorer/new.js:8
+discourse-data-explorer	ajax	GET	/admin/plugins/discourse-data-explorer/groups	discourse_data_explorer/query#groups		plugins/discourse-data-explorer/assets/javascripts/discourse/routes/admin-plugins/show/explorer/new.js:11
+discourse-data-explorer	ajax	GET	/admin/plugins/discourse-data-explorer/queries/tags	discourse_data_explorer/query#tags		plugins/discourse-data-explorer/assets/javascripts/discourse/routes/admin-plugins/show/explorer/new.js:12
+discourse-data-explorer	ajax	GET	/g/:param/reports	discourse_data_explorer/query#group_reports_index		plugins/discourse-data-explorer/assets/javascripts/discourse/routes/group/reports/index.js:10
+discourse-data-explorer	ajax	GET	/g/:param/reports/:param	discourse_data_explorer/query#group_reports_show		plugins/discourse-data-explorer/assets/javascripts/discourse/routes/group/reports/show.js:17
+discourse-events	ajax	DELETE	this.pathFor(store, type, { post_id: record.post_id, id: record.id, })	dynamic/external		plugins/discourse-events/assets/javascripts/discourse/adapters/discourse-post-event-nested-adapter.js:9
+discourse-events	ajax	PUT	this.pathFor(store, type, { id, post_id: attrs.post_id })	dynamic/external		plugins/discourse-events/assets/javascripts/discourse/adapters/discourse-post-event-nested-adapter.js:25
+discourse-events	ajax	POST	this.pathFor(store, type, attrs)	dynamic/external		plugins/discourse-events/assets/javascripts/discourse/adapters/discourse-post-event-nested-adapter.js:37
+discourse-events	ajax	?	url	dynamic verb		plugins/discourse-events/assets/javascripts/discourse/components/admin-holidays-list-item.gjs:31
+discourse-events	ajax	GET	/calendar-subscriptions	calendar_subscriptions#show		plugins/discourse-events/assets/javascripts/discourse/components/discourse-post-event/status.gjs:207
+discourse-events	ajax	DELETE	this.#resumeUrl(pauseKey)	dynamic/external		plugins/discourse-events/assets/javascripts/discourse/components/livestream/notification-pause.gjs:54
+discourse-events	ajax	DELETE	this.#resumeUrl(pauseKey)	dynamic/external		plugins/discourse-events/assets/javascripts/discourse/components/livestream/notification-pause.gjs:68
+discourse-events	fetch	DELETE	getURL(this.#resumeUrl(pauseKey))	dynamic/external		plugins/discourse-events/assets/javascripts/discourse/components/livestream/notification-pause.gjs:82
+discourse-events	ajax	POST	`${PAUSE_URL}.json`	dynamic/external		plugins/discourse-events/assets/javascripts/discourse/components/livestream/notification-pause.gjs:104
+discourse-events	ajax	POST	/discourse-post-event/events/:param/bulk-invite	discourse_events/events#bulk_invite		plugins/discourse-events/assets/javascripts/discourse/components/modal/post-event-bulk-invite.gjs:97
+discourse-events	ajax	POST	/discourse-post-event/events/:param/invite	discourse_events/events#invite		plugins/discourse-events/assets/javascripts/discourse/components/modal/post-event-invite-user-or-group.gjs:35
+discourse-events	ajax	GET	/discourse-post-event/events/agenda	discourse_events/events#agenda		plugins/discourse-events/assets/javascripts/discourse/components/upcoming-events-agenda.gjs:138
+discourse-events	ajax	GET	/discourse-post-event/events	discourse_events/events#index	plugins/discourse-events/spec/requests/api/events_spec.rb:12	plugins/discourse-events/assets/javascripts/discourse/components/upcoming-events-list.gjs:129
+discourse-events	ajax	GET	/admin/discourse-calendar/holiday-regions/:param/holidays	admin/discourse_events/holidays#index		plugins/discourse-events/assets/javascripts/discourse/controllers/admin-plugins/show/discourse-events-holidays.js:22
+discourse-events	wrapper	GET	/discourse-post-event/events/:param	discourse_events/events#show		plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:40
+discourse-events	wrapper	GET	/discourse-post-event/events	discourse_events/events#index	plugins/discourse-events/spec/requests/api/events_spec.rb:12	plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:45
+discourse-events	wrapper	GET	/discourse-post-event/events	discourse_events/events#index	plugins/discourse-events/spec/requests/api/events_spec.rb:12	plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:59
+discourse-events	wrapper	GET	/discourse-post-event/events	discourse_events/events#index	plugins/discourse-events/spec/requests/api/events_spec.rb:12	plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:81
+discourse-events	wrapper	GET	/discourse-post-event/events/:param/invitees	discourse_events/invitees#index		plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:86
+discourse-events	wrapper	PUT	/discourse-post-event/events/:param	unmatched		plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:94
+discourse-events	wrapper	PUT	/discourse-post-event/events/:param/invitees/:param	discourse_events/invitees#update		plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:106
+discourse-events	wrapper	DELETE	/discourse-post-event/events/:param/invitees/:param	discourse_events/invitees#destroy		plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:137
+discourse-events	wrapper	POST	/discourse-post-event/events/:param/invitees	discourse_events/invitees#create		plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:162
+discourse-events	ajax	GET	/discourse-post-event:param	dynamic/external		plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:211
+discourse-events	ajax	PUT	/discourse-post-event:param	dynamic/external		plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:218
+discourse-events	ajax	POST	/discourse-post-event:param	dynamic/external		plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:225
+discourse-events	ajax	DELETE	/discourse-post-event:param	dynamic/external		plugins/discourse-events/assets/javascripts/discourse/services/discourse-post-event-api.js:232
+discourse-gamification	ajax	GET	/leaderboard/:param	discourse_gamification/gamification_leaderboard#respond		plugins/discourse-gamification/assets/javascripts/discourse/components/gamification-leaderboard.gjs:98
+discourse-gamification	ajax	GET	/leaderboard/:param	discourse_gamification/gamification_leaderboard#respond		plugins/discourse-gamification/assets/javascripts/discourse/components/gamification-leaderboard.gjs:117
+discourse-gamification	ajax	GET	endpoint	dynamic/external		plugins/discourse-gamification/assets/javascripts/discourse/components/minimal-gamification-leaderboard.gjs:25
+discourse-gamification	ajax	PUT	/admin/plugins/gamification/recalculate-scores	discourse_gamification/admin_gamification_leaderboard#recalculate_scores		plugins/discourse-gamification/assets/javascripts/discourse/components/modal/recalculate-scores-form.gjs:124
+discourse-gamification	ajax	GET	/leaderboard/:param	discourse_gamification/gamification_leaderboard#respond		plugins/discourse-gamification/assets/javascripts/discourse/routes/gamification-leaderboard/by-name.js:9
+discourse-gamification	ajax	GET	/leaderboard	discourse_gamification/gamification_leaderboard#respond		plugins/discourse-gamification/assets/javascripts/discourse/routes/gamification-leaderboard/index.js:9
+discourse-patreon	ajax	GET	/u/:param/patreon_email	patreon/patreon_admin#email		plugins/discourse-patreon/assets/javascripts/discourse/connectors/admin-user-details/patreon.gjs:21
+discourse-policy	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	plugins/discourse-policy/assets/javascripts/discourse/components/modal/policy-builder.gjs:101
+discourse-policy	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	plugins/discourse-policy/assets/javascripts/discourse/components/modal/policy-builder.gjs:150
+discourse-policy	ajax	PUT	/policy/:param	unmatched		plugins/discourse-policy/assets/javascripts/discourse/components/post-policy.gjs:214
+discourse-policy	ajax	GET	/policy/:param	unmatched		plugins/discourse-policy/assets/javascripts/discourse/components/post-policy.gjs:243
+discourse-policy	ajax	GET	/policy/:param	unmatched		plugins/discourse-policy/assets/javascripts/discourse/components/post-policy.gjs:318
+discourse-policy	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	plugins/discourse-policy/assets/javascripts/discourse/components/post-policy.gjs:338
+discourse-post-voting	ajax	DELETE	/post_voting/comments	post_voting/comments#destroy		plugins/discourse-post-voting/assets/javascripts/discourse/components/post-voting-comment-actions.gjs:46
+discourse-post-voting	ajax	PUT	/post_voting/comments	post_voting/comments#update		plugins/discourse-post-voting/assets/javascripts/discourse/components/post-voting-comment-editor.gjs:41
+discourse-post-voting	ajax	DELETE	/post_voting/vote/comment	post_voting/votes#destroy_comment_vote		plugins/discourse-post-voting/assets/javascripts/discourse/components/post-voting-comment.gjs:48
+discourse-post-voting	ajax	POST	/post_voting/vote/comment	post_voting/votes#create_comment_vote		plugins/discourse-post-voting/assets/javascripts/discourse/components/post-voting-comment.gjs:71
+discourse-post-voting	ajax	POST	/post_voting/comments	post_voting/comments#create		plugins/discourse-post-voting/assets/javascripts/discourse/components/post-voting-comments-menu-composer.gjs:35
+discourse-post-voting	ajax	GET	/post_voting/comments	post_voting/comments#load_more_comments		plugins/discourse-post-voting/assets/javascripts/discourse/components/post-voting-comments-menu.gjs:60
+discourse-post-voting	ajax	PUT	/post_voting/comments/flag	post_voting/comments#flag		plugins/discourse-post-voting/assets/javascripts/discourse/lib/post-voting-flag.js:47
+discourse-post-voting	ajax	?	/post_voting/vote	dynamic verb		plugins/discourse-post-voting/assets/javascripts/discourse/lib/post-voting-utilities.js:5
+discourse-post-voting	ajax	GET	/post_voting/voters	post_voting/votes#voters		plugins/discourse-post-voting/assets/javascripts/discourse/lib/post-voting-utilities.js:20
+discourse-reactions	ajax	PUT	/discourse-reactions/posts/:param/custom-reactions/:param/toggle	discourse_reactions/custom_reactions#toggle		plugins/discourse-reactions/assets/javascripts/discourse/models/discourse-reactions-custom-reaction.js:14
+discourse-reactions	ajax	GET	/discourse-reactions/posts/:param	unmatched		plugins/discourse-reactions/assets/javascripts/discourse/models/discourse-reactions-custom-reaction.js:72
+discourse-reactions	ajax	GET	/discourse-reactions/posts/:param/reactions-users-list	discourse_reactions/custom_reactions#reactions_users_list		plugins/discourse-reactions/assets/javascripts/discourse/models/discourse-reactions-custom-reaction.js:99
+discourse-reactions	ajax	GET	/discourse-reactions/posts/:param/reactions-users	discourse_reactions/custom_reactions#post_reactions_users		plugins/discourse-reactions/assets/javascripts/discourse/models/discourse-reactions-custom-reaction.js:110
+discourse-rewind	ajax	GET	/rewinds	discourse_rewind/rewinds#index		plugins/discourse-rewind/assets/javascripts/discourse/components/rewind.gjs:174
+discourse-rewind	ajax	PUT	/rewinds/toggle-share	discourse_rewind/rewinds#toggle_share		plugins/discourse-rewind/assets/javascripts/discourse/components/rewind.gjs:184
+discourse-rewind	ajax	POST	/rewinds/dismiss	discourse_rewind/rewinds#dismiss		plugins/discourse-rewind/assets/javascripts/discourse/services/rewind.js:41
+discourse-solved	ajax	POST	/solution/accept	discourse_solved/answer#accept		plugins/discourse-solved/assets/javascripts/discourse/components/solved-accept-answer-button.gjs:64
+discourse-solved	ajax	POST	/solution/shared_issue	discourse_solved/shared_issue#create		plugins/discourse-solved/assets/javascripts/discourse/components/solved-shared-issue-button.gjs:93
+discourse-solved	ajax	POST	/solution/unaccept	discourse_solved/answer#unaccept		plugins/discourse-solved/assets/javascripts/discourse/components/solved-unaccept-answer-button.gjs:122
+discourse-solved	ajax	GET	/solution/by_user	discourse_solved/solved_topics#by_user		plugins/discourse-solved/assets/javascripts/discourse/routes/user-activity/solved.js:33
+discourse-subscriptions	ajax	GET	/s/contributors	discourse_subscriptions/subscribe#contributors		plugins/discourse-subscriptions/assets/javascripts/discourse/components/campaign-banner.gjs:75
+discourse-subscriptions	ajax	PUT	/s/user/subscriptions/:param	discourse_subscriptions/user/subscriptions#update		plugins/discourse-subscriptions/assets/javascripts/discourse/controllers/user/billing/subscriptions/card.js:46
+discourse-subscriptions	ajax	GET	/s/admin/coupons	discourse_subscriptions/admin/coupons#index		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-coupon.js:6
+discourse-subscriptions	ajax	POST	/s/admin/coupons	discourse_subscriptions/admin/coupons#create		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-coupon.js:24
+discourse-subscriptions	ajax	PUT	/s/admin/coupons	discourse_subscriptions/admin/coupons#update		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-coupon.js:36
+discourse-subscriptions	ajax	DELETE	/s/admin/coupons	discourse_subscriptions/admin/coupons#destroy		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-coupon.js:46
+discourse-subscriptions	ajax	GET	/s/admin/plans	discourse_subscriptions/admin/plans#index		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-plan.js:7
+discourse-subscriptions	ajax	GET	/s/admin/plans/:param	discourse_subscriptions/admin/plans#show		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-plan.js:13
+discourse-subscriptions	ajax	POST	/s/admin/plans	discourse_subscriptions/admin/plans#create		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-plan.js:47
+discourse-subscriptions	ajax	PATCH	/s/admin/plans/:param	discourse_subscriptions/admin/plans#update		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-plan.js:58
+discourse-subscriptions	ajax	GET	/s/admin/products	discourse_subscriptions/admin/products#index		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-product.js:6
+discourse-subscriptions	ajax	GET	/s/admin/products/:param	discourse_subscriptions/admin/products#show		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-product.js:15
+discourse-subscriptions	ajax	DELETE	/s/admin/products/:param	discourse_subscriptions/admin/products#destroy		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-product.js:24
+discourse-subscriptions	ajax	POST	/s/admin/products	discourse_subscriptions/admin/products#create		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-product.js:35
+discourse-subscriptions	ajax	PATCH	/s/admin/products/:param	discourse_subscriptions/admin/products#update		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-product.js:49
+discourse-subscriptions	ajax	GET	/s/admin/subscriptions	discourse_subscriptions/admin/subscriptions#index		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-subscription.js:7
+discourse-subscriptions	ajax	GET	/s/admin/subscriptions	discourse_subscriptions/admin/subscriptions#index		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-subscription.js:21
+discourse-subscriptions	ajax	DELETE	/s/admin/subscriptions/:param	discourse_subscriptions/admin/subscriptions#destroy		plugins/discourse-subscriptions/assets/javascripts/discourse/models/admin-subscription.js:52
+discourse-subscriptions	ajax	GET	/s	discourse_subscriptions/subscribe#index		plugins/discourse-subscriptions/assets/javascripts/discourse/models/product.js:6
+discourse-subscriptions	ajax	GET	/s/:param	discourse_subscriptions/subscribe#show		plugins/discourse-subscriptions/assets/javascripts/discourse/models/subscription.js:6
+discourse-subscriptions	ajax	POST	/s/create	discourse_subscriptions/subscribe#create		plugins/discourse-subscriptions/assets/javascripts/discourse/models/subscription.js:23
+discourse-subscriptions	ajax	POST	/s/finalize	discourse_subscriptions/subscribe#finalize		plugins/discourse-subscriptions/assets/javascripts/discourse/models/transaction.js:5
+discourse-subscriptions	ajax	GET	/s/user/payments	discourse_subscriptions/user/payments#index		plugins/discourse-subscriptions/assets/javascripts/discourse/models/user-payment.js:6
+discourse-subscriptions	ajax	GET	/s/user/subscriptions	discourse_subscriptions/user/subscriptions#index		plugins/discourse-subscriptions/assets/javascripts/discourse/models/user-subscription.js:8
+discourse-subscriptions	ajax	DELETE	/s/user/subscriptions/:param	discourse_subscriptions/user/subscriptions#destroy		plugins/discourse-subscriptions/assets/javascripts/discourse/models/user-subscription.js:47
+discourse-templates	ajax	GET	/discourse_templates	discourse_templates/templates#index		plugins/discourse-templates/assets/javascripts/discourse/components/d-templates/filterable-list.gjs:96
+discourse-templates	ajax	POST	/discourse_templates/:param/use	discourse_templates/templates#use		plugins/discourse-templates/assets/javascripts/discourse/components/d-templates/item.gjs:14
+discourse-templates	ajax	GET	/raw/:param/1	pattern posts#markdown_num		plugins/discourse-templates/assets/javascripts/discourse/connectors/topic-above-posts/discourse-templates-button.gjs:34
+discourse-topic-voting	ajax	POST	url	dynamic/external		plugins/discourse-topic-voting/assets/javascripts/discourse/components/vote-box.gjs:25
+discourse-topic-voting	ajax	GET	/voting/who	discourse_topic_voting/votes#who		plugins/discourse-topic-voting/assets/javascripts/discourse/components/vote-count.gjs:62
+discourse-user-notes	ajax	DELETE	`${path}?user_id=${record.user_id}`	dynamic/external		plugins/discourse-user-notes/assets/javascripts/discourse/adapters/user-note.js:7
+discourse-user-notes	ajax	POST	/user_notes	discourse_user_notes/user_notes#create		plugins/discourse-user-notes/assets/javascripts/discourse/initializers/enable-user-notes.gjs:128
+discourse-workflows	ajax	POST	submitUrl	dynamic/external		plugins/discourse-workflows/assets/javascripts/discourse/components/workflows-form.gjs:152
+discourse-workflows	ajax	GET	url	dynamic/external		plugins/discourse-workflows/assets/javascripts/discourse/components/workflows-form.gjs:230
+discourse-workflows	ajax	POST	/discourse-workflows/modal-responses	discourse_workflows/modal_responses#create		plugins/discourse-workflows/assets/javascripts/discourse/components/workflows-user-modal.gjs:35
+discourse-workflows	ajax	POST	/discourse-workflows/modal-dismissals	discourse_workflows/modal_dismissals#create		plugins/discourse-workflows/assets/javascripts/discourse/components/workflows-user-modal.gjs:62
+discourse-workflows	ajax	POST	/discourse-workflows/trigger-post-button	discourse_workflows/post_button#create		plugins/discourse-workflows/assets/javascripts/discourse/initializers/post-button-workflows.gjs:116
+discourse-workflows	ajax	POST	/discourse-workflows/trigger-topic-admin-button	discourse_workflows/topic_admin_button#create		plugins/discourse-workflows/assets/javascripts/discourse/initializers/topic-admin-button-workflows.gjs:28
+discourse-workflows	ajax	GET	/workflows/form-test/:param	discourse_workflows/forms#test_show		plugins/discourse-workflows/assets/javascripts/discourse/routes/workflows-form-test.js:6
+discourse-workflows	ajax	GET	/workflows/form/:param.json:param	dynamic/external		plugins/discourse-workflows/assets/javascripts/discourse/routes/workflows-form.js:8
+discourse-workflows	ajax	POST	/discourse-workflows/trigger-composer-paused	discourse_workflows/composer_paused#create		plugins/discourse-workflows/assets/javascripts/discourse/services/workflows-composer-paused.js:265
+discourse-workflows	ajax	GET	/admin/plugins/discourse-workflows/node-types	discourse_workflows/node_types#index		plugins/discourse-workflows/assets/javascripts/discourse/services/workflows-node-types.js:57
+discourse-workflows	ajax	POST	/admin/plugins/discourse-workflows/dynamic-node-parameters/options	discourse_workflows/dynamic_node_parameters#options		plugins/discourse-workflows/assets/javascripts/discourse/services/workflows-node-types.js:104
+discourse-workflows	ajax	GET	/admin/plugins/discourse-workflows/variables	discourse_workflows/admin#index|discourse_workflows/variables#index		plugins/discourse-workflows/assets/javascripts/discourse/services/workflows-node-types.js:161
+discourse-zendesk-plugin	ajax	POST	/zendesk-plugin/issues	discourse_zendesk_plugin/issues#create		plugins/discourse-zendesk-plugin/assets/javascripts/discourse-zendesk-plugin/connectors/after-topic-footer-buttons/zendesk-topic-actions.gjs:39
+documentation	ajax	POST	/documentation/indexes/:param/unindexed_topics	documentation/indexes#unindexed_topics		plugins/documentation/assets/javascripts/discourse/lib/doc-index-unindexed-topics.js:97
+live	ajax	POST	/live/calls	live/calls#create		plugins/live/assets/javascripts/discourse/app/services/live-calls.js:50
+live	ajax	POST	/live/rooms/:param/reaction	live/rooms#reaction		plugins/live/assets/javascripts/discourse/app/services/live-reactions.js:44
+live	ajax	GET	/live/rooms	live/rooms#index		plugins/live/assets/javascripts/discourse/app/services/live-rooms.js:529
+live	ajax	POST	/live/rooms/:param/join	live/rooms#join		plugins/live/assets/javascripts/discourse/app/services/live-webrtc.js:1182
+live	ajax	DELETE	/live/rooms/:param/leave	live/rooms#leave		plugins/live/assets/javascripts/discourse/app/services/live-webrtc.js:1193
+live	ajax	DELETE	/live/rooms/:param/leave	live/rooms#leave		plugins/live/assets/javascripts/discourse/app/services/live-webrtc.js:1233
+live	ajax	DELETE	/live/rooms/:param/leave	live/rooms#leave		plugins/live/assets/javascripts/discourse/app/services/live-webrtc.js:1391
+live	ajax	POST	/live/rooms/:param/accept_speak_invitation	live/rooms#accept_speak_invitation		plugins/live/assets/javascripts/discourse/app/services/live-webrtc.js:1596
+live	ajax	DELETE	/live/rooms/:param/invite_to_speak	live/rooms#withdraw_speak_invitation		plugins/live/assets/javascripts/discourse/app/services/live-webrtc.js:1607
+live	ajax	POST	/live/rooms/:param/step_down	live/rooms#step_down		plugins/live/assets/javascripts/discourse/app/services/live-webrtc.js:1618
+live	ajax	POST	/live/rooms/:param/state	live/rooms#state		plugins/live/assets/javascripts/discourse/app/services/live-webrtc.js:1870
+live	ajax	DELETE	/user-status	user_status#clear		plugins/live/assets/javascripts/discourse/app/services/live-webrtc.js:1968
+live	ajax	POST	/live/rooms/:param/toggle_mute	live/rooms#toggle_mute		plugins/live/assets/javascripts/discourse/app/services/live-webrtc.js:2336
+live	ajax	GET	/live/chat_threads/:param	live/chat_threads#show		plugins/live/assets/javascripts/discourse/components/live-back-to-live-room-button.gjs:20
+live	ajax	GET	/live/chat_threads/:param	live/chat_threads#show		plugins/live/assets/javascripts/discourse/components/live-back-to-live-room-button.gjs:56
+live	ajax	DELETE	/live/rooms/:param/kick	live/rooms#kick		plugins/live/assets/javascripts/discourse/components/live-participant-sidebar-context-menu.gjs:298
+live	ajax	?	/live/rooms/:param/request_to_speak	dynamic verb		plugins/live/assets/javascripts/discourse/components/live-participant-sidebar-context-menu.gjs:383
+live	ajax	DELETE	/live/rooms/:param/request_to_speak	live/rooms#withdraw_request_to_speak		plugins/live/assets/javascripts/discourse/components/live-participant-sidebar-context-menu.gjs:400
+live	ajax	POST	/live/rooms/:param/invite_to_speak	live/rooms#invite_to_speak		plugins/live/assets/javascripts/discourse/components/live-participant-sidebar-context-menu.gjs:413
+live	ajax	DELETE	/live/rooms/:param/invite_to_speak	live/rooms#withdraw_speak_invitation		plugins/live/assets/javascripts/discourse/components/live-participant-sidebar-context-menu.gjs:426
+live	ajax	POST	/live/rooms/:param/mute_participant	live/rooms#mute_participant		plugins/live/assets/javascripts/discourse/components/live-participant-sidebar-context-menu.gjs:439
+live	ajax	POST	/live/rooms/:param/memberships	live/room_memberships#create		plugins/live/assets/javascripts/discourse/components/live-participant-sidebar-context-menu.gjs:471
+live	ajax	?	/live/rooms/:param/request_to_speak	dynamic verb		plugins/live/assets/javascripts/discourse/components/live/call-controls.gjs:303
+live	ajax	?	/live/rooms/:param/recording	dynamic verb		plugins/live/assets/javascripts/discourse/components/live/call-controls.gjs:334
+live	ajax	PUT	/live/rooms/:param	live/rooms#update		plugins/live/assets/javascripts/discourse/components/live/speak-queue.gjs:56
+live	ajax	POST	/live/rooms/:param/memberships	live/room_memberships#create		plugins/live/assets/javascripts/discourse/components/live/speak-queue.gjs:80
+live	ajax	DELETE	/live/rooms/:param/request_to_speak	live/rooms#withdraw_request_to_speak		plugins/live/assets/javascripts/discourse/components/live/speak-queue.gjs:92
+live	ajax	DELETE	/live/rooms/:param/request_to_speak	live/rooms#withdraw_request_to_speak		plugins/live/assets/javascripts/discourse/components/live/speak-queue.gjs:104
+live	ajax	POST	/live/rooms	live/rooms#create		plugins/live/assets/javascripts/discourse/components/modal/live-create-room.gjs:17
+live	ajax	POST	/live/rooms/:param/invite_agent	live/rooms#invite_agent		plugins/live/assets/javascripts/discourse/components/modal/live-invite-agent.gjs:48
+live	ajax	GET	/live/agents	live/agents#index		plugins/live/assets/javascripts/discourse/components/modal/live-invite-agent.gjs:64
+live	ajax	GET	/live/rooms/:param/invites/suggestions	live/invites#suggestions		plugins/live/assets/javascripts/discourse/components/modal/live-invite-users.gjs:55
+live	ajax	POST	/live/rooms/:param/invites	live/invites#create		plugins/live/assets/javascripts/discourse/components/modal/live-invite-users.gjs:97
+live	ajax	GET	/live/rooms/:param/memberships	live/room_memberships#index		plugins/live/assets/javascripts/discourse/components/modal/live-room-info.gjs:79
+live	ajax	PUT	/live/rooms/:param	live/rooms#update		plugins/live/assets/javascripts/discourse/components/modal/live-room-info.gjs:104
+live	ajax	DELETE	/live/rooms/:param	live/rooms#destroy		plugins/live/assets/javascripts/discourse/components/modal/live-room-info.gjs:129
+live	ajax	POST	/live/rooms/:param/memberships	live/room_memberships#create		plugins/live/assets/javascripts/discourse/components/modal/live-room-info.gjs:175
+live	ajax	PUT	/live/rooms/:param/memberships/:param	live/room_memberships#update		plugins/live/assets/javascripts/discourse/components/modal/live-room-info.gjs:193
+live	ajax	DELETE	/live/rooms/:param/memberships/:param	live/room_memberships#destroy		plugins/live/assets/javascripts/discourse/components/modal/live-room-info.gjs:206
+live	ajax	?	/live/rooms/:param/request_to_speak	dynamic verb		plugins/live/assets/javascripts/discourse/initializers/live-command-center.js:44
+live	ajax	POST	/live/rooms/:param/flag	live/rooms#flag		plugins/live/assets/javascripts/discourse/lib/live-flag.js:51
+live	ajax	POST	`${this.#roomPath}/chat_message`	dynamic/external		plugins/live/assets/javascripts/discourse/lib/live/chat-panel-state-sync.js:73
+live	ajax	POST	`${this.#roomPath}/chat_session`	dynamic/external		plugins/live/assets/javascripts/discourse/lib/live/chat-panel-state-sync.js:111
+live	ajax	GET	`${this.#roomPath}/chat_session`	dynamic/external		plugins/live/assets/javascripts/discourse/lib/live/chat-panel-state-sync.js:117
+live	ajax	POST	/live/rooms/:param/heartbeat	live/rooms#heartbeat		plugins/live/assets/javascripts/discourse/lib/live/heartbeat-manager.js:75
+live	ajax	DELETE	/live/rooms/:param/leave	live/rooms#leave		plugins/live/assets/javascripts/discourse/lib/live/livekit-coordinator.js:134
+live	ajax	DELETE	/live/rooms/:param/leave	live/rooms#leave		plugins/live/assets/javascripts/discourse/lib/live/livekit-coordinator.js:149
+live	ajax	POST	/live/rooms/:param/livekit_token	live/rooms#livekit_token		plugins/live/assets/javascripts/discourse/lib/live/livekit-coordinator.js:269
+live	ajax	POST	/live/rooms/:param/state	live/rooms#state		plugins/live/assets/javascripts/discourse/lib/live/local-recording-coordinator.js:182
+live	ajax	POST	/live/rooms/:param/state	live/rooms#state		plugins/live/assets/javascripts/discourse/lib/live/local-video-manager.js:758
+live	fetch	GET	nsUrl(file)	dynamic/external		plugins/live/assets/javascripts/discourse/lib/live/noise-suppression.js:28
+live	ajax	POST	/live/rooms/:param/signal	live/rooms#signal		plugins/live/assets/javascripts/discourse/lib/live/signaling.js:73
+live	ajax	POST	/live/rooms/:param/state	live/rooms#state		plugins/live/assets/javascripts/discourse/lib/live/transcription-coordinator.js:318
+live	ajax	GET	/live/rooms/:param	live/rooms#show		plugins/live/assets/javascripts/discourse/routes/live-room.js:21
+poll	ajax	GET	/polls/grouped_poll_results	discourse_poll/polls#grouped_poll_results		plugins/poll/assets/javascripts/discourse/components/modal/poll-breakdown.gjs:61
+poll	ajax	PUT	/polls/vote	discourse_poll/polls#vote		plugins/poll/assets/javascripts/discourse/components/poll.gjs:523
+poll	ajax	GET	/polls/voters	discourse_poll/polls#voters		plugins/poll/assets/javascripts/discourse/components/poll.gjs:702
+poll	ajax	DELETE	/polls/vote	discourse_poll/polls#remove_vote		plugins/poll/assets/javascripts/discourse/components/poll.gjs:766
+poll	ajax	PUT	/polls/toggle_status	discourse_poll/polls#toggle_status		plugins/poll/assets/javascripts/discourse/components/poll.gjs:798
+poll	ajax	POST	/admin/plugins/discourse-data-explorer/queries/:param/run.csv	unmatched		plugins/poll/assets/javascripts/discourse/components/poll.gjs:855
+poll	ajax	GET	/posts/:param	posts#show	spec/requests/api/posts_spec.rb:68	plugins/poll/assets/javascripts/discourse/initializers/extend-for-poll.gjs:103
+styleguide	ajax	GET	/styleguide/design-variables	styleguide/styleguide#design_variables		plugins/styleguide/assets/javascripts/discourse/components/sections/atoms/12-design-variables.gjs:40
+concord	ajax	PUT	/categories/:param	categories#update	spec/requests/api/categories_spec.rb:58	themes/concord/javascripts/discourse/lib/channel-actions.js:181
+concord	ajax	DELETE	/categories/:param	categories#destroy		themes/concord/javascripts/discourse/lib/channel-actions.js:193
+concord	ajax	PUT	/live/rooms/:param	live/rooms#update		themes/concord/javascripts/discourse/lib/channel-actions.js:337
+concord	ajax	DELETE	/live/rooms/:param	live/rooms#destroy		themes/concord/javascripts/discourse/lib/channel-actions.js:350
+concord	ajax	PUT	/topics/reset-new	topics#reset_new		themes/concord/javascripts/discourse/lib/channel-actions.js:448
+concord	ajax	PUT	/topics/bulk	topics#bulk		themes/concord/javascripts/discourse/lib/channel-actions.js:456
+concord	ajax	DELETE	/categories/:param	categories#destroy		themes/concord/javascripts/discourse/lib/channel-actions.js:504
+concord	ajax	GET	/live/rooms/:param/memberships	live/room_memberships#index		themes/concord/javascripts/discourse/lib/channel-creator.js:107
+concord	ajax	POST	/live/rooms/:param/memberships	live/room_memberships#create		themes/concord/javascripts/discourse/lib/channel-creator.js:113
+concord	ajax	POST	/live/rooms	live/rooms#create		themes/concord/javascripts/discourse/lib/channel-creator.js:166
+concord	ajax	POST	/categories	categories#create	spec/requests/api/categories_spec.rb:14	themes/concord/javascripts/discourse/lib/channel-creator.js:187
+concord	ajax	PUT	/t/:param/status	topics#status	spec/requests/api/topics_spec.rb:455	themes/concord/javascripts/discourse/lib/channel-creator.js:217
+concord	ajax	GET	/groups/:param/members	groups#members	spec/requests/api/groups_spec.rb:137	themes/concord/javascripts/discourse/lib/channel-creator.js:250
+concord	ajax	PUT	/categories/:param	categories#update	spec/requests/api/categories_spec.rb:58	themes/concord/javascripts/discourse/lib/channel-privacy.js:168
+concord	ajax	GET	/c/:param/show	categories#show	spec/requests/api/categories_spec.rb:108	themes/concord/javascripts/discourse/lib/channel-privacy.js:180
+concord	ajax	PUT	/live/rooms/:param	live/rooms#update		themes/concord/javascripts/discourse/lib/channel-privacy.js:192
+concord	ajax	GET	/tag/:param/info	tags#info		themes/concord/javascripts/discourse/lib/last-channel.js:110
+concord	ajax	GET	/chat/api/channels/:param/memberships	chat/api/channels_memberships#index		themes/concord/javascripts/discourse/lib/member-list.js:211
+concord	ajax	GET	/directory_items	directory_items#index	spec/requests/api/users_spec.rb:303	themes/concord/javascripts/discourse/lib/member-list.js:222
+concord	ajax	GET	/groups/:param/members	groups#members	spec/requests/api/groups_spec.rb:137	themes/concord/javascripts/discourse/lib/member-list.js:236
+concord	ajax	GET	/chat/api/channels	chat/api/channels#index		themes/concord/javascripts/discourse/lib/open-channels.js:39
+concord	ajax	GET	/admin/themes/:param	admin/themes#show		themes/concord/javascripts/discourse/lib/sidebar-sections.js:124
+concord	ajax	PUT	/admin/themes/:param/setting	admin/themes#update_single_setting		themes/concord/javascripts/discourse/lib/sidebar-sections.js:135
+horizon	ajax	GET	/color-scheme-stylesheet/:param/:param	stylesheets#color_scheme		themes/horizon/javascripts/discourse/components/user-color-palette-selector.gjs:145
+horizon	ajax	GET	/color-scheme-stylesheet/:param/:param	stylesheets#color_scheme		themes/horizon/javascripts/discourse/components/user-color-palette-selector.gjs:148

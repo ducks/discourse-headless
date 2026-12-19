@@ -179,6 +179,9 @@ message_bus_redis_password:
 # skip configuring client id for cloud providers who support no client commands
 message_bus_redis_skip_client_commands: false
 
+# Serve a standalone client instead of building and loading Ember.
+headless: false
+
 # enable Cross-origin Resource Sharing (CORS) directly at the application level
 enable_cors: false
 cors_origin:

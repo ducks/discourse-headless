@@ -40,6 +40,20 @@ RSpec.describe UserApiKeysController do
   end
 
   describe "#new" do
+    it "exposes device authorization capabilities to configured browser clients" do
+      global_setting :enable_cors, true
+      origin = "https://reader.example.com"
+      SiteSetting.cors_origins = origin
+
+      head "/user-api-key/new", headers: { "Origin" => origin }
+
+      expect(response.headers["Access-Control-Allow-Origin"]).to eq(origin)
+      expect(response.headers["Access-Control-Expose-Headers"].split(", ")).to include(
+        "Auth-Api-Version",
+        "Auth-Api-Device-Code",
+      )
+    end
+
     it "supports a head request cleanly" do
       head "/user-api-key/new"
       expect(response.status).to eq(200)

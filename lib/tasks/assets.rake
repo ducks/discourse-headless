@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 task "assets:precompile:build" do
-  if ENV["SKIP_EMBER_CLI_COMPILE"] != "1"
+  if !GlobalSetting.headless && ENV["SKIP_EMBER_CLI_COMPILE"] != "1"
     ember_version = ENV["EMBER_VERSION"] || "5"
 
     raise "Unknown ember version '#{ember_version}'" if !%w[5].include?(ember_version)

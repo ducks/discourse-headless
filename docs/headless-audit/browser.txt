@@ -1,0 +1,1 @@
+Allowed origin GET with XHR header, then Discourse-Logged-In [ 200, 'TypeError' ]

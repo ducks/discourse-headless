@@ -9,16 +9,24 @@ Rails.application.config.assets.enabled = true
 Rails.application.config.assets.version = "2-#{GlobalSetting.asset_url_salt}"
 
 # Add additional assets to the asset load path.
-Rails.application.config.assets.paths.push(
-  "#{Rails.public_path.join("javascripts")}",
-  "#{Rails.root.join("frontend/discourse/dist/assets")}",
-  "#{Rails.root.join("frontend/discourse/dist/@embroider/virtual")}",
-  "#{Rails.root.join("frontend/discourse/scripts")}",
-)
+Rails.application.config.assets.paths << Rails.public_path.join("javascripts").to_s
 
-Rails.application.config.assets.paths.push(
-  *Discourse.plugins.map { |p| "#{Rails.root.join("app/assets/generated/#{p.directory_name}/")}" },
-)
+unless GlobalSetting.headless
+  Rails.application.config.assets.paths.push(
+    Rails.root.join("frontend/discourse/dist/assets").to_s,
+    Rails.root.join("frontend/discourse/dist/@embroider/virtual").to_s,
+  )
+end
+
+Rails.application.config.assets.paths << Rails.root.join("frontend/discourse/scripts").to_s
+
+unless GlobalSetting.headless
+  Rails.application.config.assets.paths.push(
+    *Discourse.plugins.map do |p|
+      "#{Rails.root.join("app/assets/generated/#{p.directory_name}/")}"
+    end,
+  )
+end
 
 # These paths are added automatically by propshaft, but we don't want them
 Rails.application.config.assets.excluded_paths.push(

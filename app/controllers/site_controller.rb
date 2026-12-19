@@ -11,6 +11,32 @@ class SiteController < ApplicationController
     render json: Site.json_for(guardian)
   end
 
+  def bootstrap
+    raise Discourse::NotFound unless request.format.json?
+    if Auth::DefaultCurrentUserProvider.html_layout_disallowed?(request.env)
+      raise Discourse::InvalidAccess
+    end
+
+    response.headers["Cache-Control"] = "private, no-store"
+    if !current_user && request.headers["Discourse-Logged-In"].present?
+      response.headers["Discourse-Logged-Out"] = "1"
+    end
+    guest_positions = TopicTrackingStateSerializer.channel_positions(nil) unless current_user
+    data =
+      @application_layout_preloader
+        .preloaded_data
+        .except("customHTML")
+        .transform_values { |value| JSON.parse(value) }
+    data["topicTrackingStateMeta"] = guest_positions if guest_positions
+    render json: {
+             version: 1,
+             base_url: Discourse.base_url,
+             base_path: Discourse.base_path,
+             locale: I18n.locale,
+             data: data,
+           }
+  end
+
   def settings
     render json: SiteSetting.client_settings_json
   end

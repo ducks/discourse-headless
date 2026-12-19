@@ -152,6 +152,7 @@ Discourse::Application.routes.draw do
       get "emoji"
     end
 
+    get "site/bootstrap" => "site#bootstrap", :defaults => { format: :json }
     get "site/basic-info" => "site#basic_info"
     get "site/statistics" => "site#statistics"
 
@@ -2184,6 +2185,23 @@ Discourse::Application.routes.draw do
     end
 
     namespace :api do
+      get "sessions/current" => "sessions#show"
+      post "sessions" => "session_changes#create"
+      delete "sessions/current" => "session_changes#destroy"
+      resources :event_polls, path: "event-polls", only: :create
+      resources :topic_summaries, path: "topic-summaries", only: %i[index show]
+      resources :discussions, only: %i[show create] do
+        member do
+          get "posts" => "discussion_related_posts#index"
+          get "relationships/posts" => "discussion_post_links#show"
+        end
+      end
+      resources :discussion_posts, path: "discussion-posts", only: %i[show create] do
+        member do
+          post "like" => "discussion_posts#like"
+          delete "like" => "discussion_posts#unlike"
+        end
+      end
       resources :groups, only: :show
     end
 
